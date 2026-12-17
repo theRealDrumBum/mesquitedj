@@ -1,0 +1,34 @@
+SHARED
+======
+
+Brand: Mesquite DJ Co
+Owner: Matt Ward
+Tagline: Boots on the floor. Hands in the air.
+City: Austin, TX
+
+Nav: Home | Weddings | Parties | Lessons | Gallery | About | Check your date
+
+Former name (About and footer only, never the hero):
+Mesquite DJ Co was formerly Reformed Rocker Productions.
+
+Footer contact:
+Austin, Texas
+[PHONE]
+[EMAIL]
+I reply at [RESPONSE TIME].
+
+Service area:
+Austin and the Hill Country first. San Antonio and Dallas by request.
+
+Form fields:
+name, email, phone, event date, venue/city, event type, guest count, message
+
+Event types:
+Country wedding, Wedding, Private party, Corporate, Holiday party, Other
+
+Form success:
+I got it. I will write you back at [RESPONSE TIME] to talk through the date and the night you want.
+
+Check-date band:
+Check your date
+Send the night. I will tell you if I am open.

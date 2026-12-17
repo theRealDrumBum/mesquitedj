@@ -1,1 +1,133 @@
-# mesquitedj
+# Mesquite DJ Co
+
+Static marketing site for Mesquite DJ Co, an Austin wedding and party DJ. Plain HTML, CSS, and JavaScript. No build step. Upload the files to Hostinger `public_html` (or a subdomain folder) and it runs.
+
+Tagline: Boots on the floor. Hands in the air.
+
+## Local preview
+
+Any static server works. From this folder:
+
+```bash
+python3 -m http.server 8080
+```
+
+Then open `http://localhost:8080/`.
+
+Do not open files with `file://` if you can help it. Root-relative paths on `404.html` expect a real host.
+
+## Folder structure
+
+```
+index.html                 Home
+weddings/index.html
+parties/index.html         Private parties, holiday, corporate
+lessons/index.html         First dance lessons
+gallery/index.html         14 past-event photo placeholders
+about/index.html
+contact/index.html         Full booking form
+404.html
+sitemap.xml
+robots.txt
+.htaccess                  Cache, 404, optional HTTPS redirect
+assets/css/styles.css      All design tokens, layout, themes
+assets/js/site.js          Nav, date min, validation, Formspree
+assets/images/             Atmospheric photos (jpg + webp)
+assets/icons/              Favicon and logo SVG
+copy/                      Editable copy source (plain text)
+```
+
+Nav: Home, Weddings, Parties, Lessons, Gallery, About, Check your date.
+
+## Where to edit copy
+
+1. Change the matching file in `copy/`.
+2. Paste the same wording into the HTML between comments like `<!-- COPY:start home.hero -->`.
+
+Live pages are the HTML. The `copy/` folder is the checklist so you do not hunt through markup.
+
+Do not use em dashes in copy or UI text.
+
+### Placeholders to replace with real facts
+
+Never invent client names, venues, awards, or years.
+
+| Placeholder | Where |
+| --- | --- |
+| `[PHONE]` `[EMAIL]` `[RESPONSE TIME]` | Footer, Contact, forms, `copy/shared.txt` |
+| `[PRICE]` | `weddings/index.html` packages and add-ons |
+| `[REVIEW 1]` `[REVIEW 2]` `[REVIEW 3]` | Home |
+| `[PHOTO: MATT WARD]` `[PHOTO: GEAR]` | About |
+| `[PHOTO 1]` through `[PHOTO 14]` | Gallery |
+| `[EVENT TYPE]` `[VENUE / CITY]` | Gallery captions |
+| `YOUR_FORM_ID` | Every booking form `action` |
+| `https://www.mesquitedj.com` | Canonical, Open Graph, JSON-LD, `sitemap.xml`, `robots.txt` |
+
+Former name (About story and footer only, never the hero): "Mesquite DJ Co was formerly Reformed Rocker Productions."
+
+## Prices
+
+Wedding package and add-on prices are `[PRICE]` on `weddings/index.html` and in `copy/weddings.txt`. Change both.
+
+## Photos
+
+Atmospheric images live in `assets/images/`. Prefer a `.webp` plus `.jpg` fallback (already wired with `<picture>`).
+
+- Hero, dance floor, ceremony, cocktail, booth, venue lights: lifestyle brand images. They are not labeled as named past clients.
+- About Matt: keep the marked `[PHOTO: MATT WARD]` block until you have a real photo. Do not drop in a generated lookalike.
+- Gallery: replace each `[PHOTO n]` frame with a real event photo. Keep captions honest.
+
+Men in cowboy boots should wear full-length jeans or dress pants, never shorts.
+
+## Booking form
+
+Every full form posts to:
+
+```
+https://formspree.io/f/YOUR_FORM_ID
+```
+
+Swap `YOUR_FORM_ID` in every HTML file that contains a `data-booking` form (Home, Weddings, Parties, Lessons, Gallery, About, Contact). Search the repo for `YOUR_FORM_ID`.
+
+Until that ID is real, the site still validates the fields and shows the success state so you can demo the form.
+
+Fields: name, email, phone, event date, venue/city, event type, guest count, message. Native date picker. Client-side validation. Honeypot field `_gotcha` for Formspree.
+
+The Home hero card is a short form (date, type, venue). It copies those values into the full form on the same page, or sends them to Contact if JavaScript is off.
+
+Any other Formspree-style endpoint that accepts POST + FormData will work the same way. Change the `action` URL.
+
+## Domain and SEO
+
+Replace `https://www.mesquitedj.com` everywhere it appears:
+
+- `<link rel="canonical">` and Open Graph on each page
+- JSON-LD `url` and `image`
+- `sitemap.xml`
+- `robots.txt`
+
+Add real `telephone` and `email` to the JSON-LD block on `index.html` once those values exist.
+
+Each page already has a unique title, meta description, and Open Graph tags. LocalBusiness-style schema is on Home (`ProfessionalService`, Austin, TX).
+
+## Hostinger
+
+1. In hPanel, point the domain at the site.
+2. Upload the contents of this folder into `public_html` (not an extra wrapping folder, or URLs will nest).
+3. Turn on SSL, then uncomment the HTTPS redirect in `.htaccess`.
+4. Set the Formspree ID and domain placeholders.
+5. Test `/contact/`, `/weddings/`, and a bad URL (should show `404.html`).
+
+No Node, no npm, no database.
+
+## Design notes
+
+Ivory, champagne gold, charcoal, leather/mesquite. Headlines in Marcellus, italic accents in Cormorant Garamond, body in Manrope. Google Fonts only.
+
+Section rooms:
+
+- Weddings: elegant country
+- Parties (top): dark club energy
+- Corporate: clean professional
+
+Subtle motion only. `prefers-reduced-motion` is respected.

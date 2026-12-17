@@ -1,0 +1,15 @@
+GALLERY
+=======
+
+Title: Gallery | Mesquite DJ Co
+Meta: Photos from past weddings and events with Mesquite DJ Co. Placeholders until real photos are added.
+
+Headline: Nights on the floor.
+
+Lead:
+Real photos from past weddings and events go here. Each frame is a placeholder until a real shot is dropped in. No fake client names. No fake venues.
+
+Frames:
+[PHOTO 1] through [PHOTO 14]
+[EVENT TYPE]
+[VENUE / CITY]
