@@ -122,7 +122,7 @@ No Node, no npm, no database.
 
 ## Design notes
 
-Ivory, champagne gold, charcoal, leather/mesquite. Serif headlines (Cormorant Garamond) and sans body (Outfit) from Google Fonts only.
+Ivory, champagne gold, charcoal, leather/mesquite. Headlines in Marcellus, italic accents in Cormorant Garamond, body in Manrope. Google Fonts only.
 
 Section rooms:
 
