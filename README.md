@@ -77,7 +77,7 @@ Atmospheric images live in `assets/images/`. Prefer a `.webp` plus `.jpg` fallba
 - About Matt: keep the marked `[PHOTO: MATT WARD]` block until you have a real photo. Do not drop in a generated lookalike.
 - Gallery: replace each `[PHOTO n]` frame with a real event photo. Keep captions honest.
 
-Men in cowboy boots should wear full-length jeans or dress pants, never shorts.
+Men in cowboy boots should wear full-length jeans or dress pants, never shorts. Bride images should show white cowboy boots with a little rhinestone sparkle.
 
 ## Booking form
 
