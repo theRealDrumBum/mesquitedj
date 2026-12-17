@@ -5,20 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mesquite DJ Co | Wedding and Party DJ in Austin, TX</title>
   <meta name="description" content="Austin wedding and party DJ. Country, EDM, and West Coast Swing. First dance lessons. Boots on the floor. Hands in the air.">
-  <link rel="canonical" href="https://www.mesquitedj.com/">
+  <link rel="canonical" href="https://mesquitedj.co/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mesquite DJ Co">
   <meta property="og:title" content="Mesquite DJ Co | Wedding and Party DJ in Austin, TX">
   <meta property="og:description" content="Austin wedding and party DJ. Country, EDM, and West Coast Swing. First dance lessons. Boots on the floor. Hands in the air.">
-  <meta property="og:url" content="https://www.mesquitedj.com/">
-  <meta property="og:image" content="https://www.mesquitedj.com/assets/images/og.jpg">
+  <meta property="og:url" content="https://mesquitedj.co/">
+  <meta property="og:image" content="https://mesquitedj.co/assets/images/og.jpg">
+  <meta property="og:image:alt" content="Bride in white rhinestone cowboy boots dancing with a groom at a Texas Hill Country wedding">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Mesquite DJ Co | Wedding and Party DJ in Austin, TX">
   <meta name="twitter:description" content="Austin wedding and party DJ. Country, EDM, and West Coast Swing. First dance lessons.">
-  <meta name="twitter:image" content="https://www.mesquitedj.com/assets/images/og.jpg">
+  <meta name="twitter:image" content="https://mesquitedj.co/assets/images/og.jpg">
+  <meta name="twitter:image:alt" content="Bride in white rhinestone cowboy boots dancing with a groom at a Texas Hill Country wedding">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,28 +30,81 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "Mesquite DJ Co",
-    "alternateName": "Reformed Rocker Productions",
-    "description": "Wedding and party DJ in Austin, Texas. Country, EDM, and West Coast Swing. First dance lessons and choreography.",
-    "url": "https://www.mesquitedj.com/",
-    "image": "https://www.mesquitedj.com/assets/images/og.jpg",
-    "priceRange": "$$",
-    "slogan": "Boots on the floor. Hands in the air.",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Austin",
-      "addressRegion": "TX",
-      "addressCountry": "US"
-    },
-    "areaServed": [
-      { "@type": "City", "name": "Austin" },
-      { "@type": "AdministrativeArea", "name": "Texas Hill Country" },
-      { "@type": "City", "name": "San Antonio" },
-      { "@type": "City", "name": "Dallas" }
-    ],
-    "founder": { "@type": "Person", "name": "Matt Ward" },
-    "knowsAbout": ["Wedding DJ", "Country music", "EDM", "West Coast Swing", "First dance lessons"]
+    "@graph": [
+      {
+        "@type": ["LocalBusiness", "EntertainmentBusiness"],
+        "@id": "https://mesquitedj.co/#business",
+        "name": "Mesquite DJ Co",
+        "alternateName": "Reformed Rocker Productions",
+        "description": "Wedding and party DJ in Austin, Texas. Country, EDM, and West Coast Swing. First dance lessons and choreography.",
+        "url": "https://mesquitedj.co/",
+        "image": "https://mesquitedj.co/assets/images/og.jpg",
+        "logo": "https://mesquitedj.co/assets/icons/logo.svg",
+        "email": "matt@mesquitedj.co",
+        "telephone": "+1-512-522-3386",
+        "priceRange": "$$",
+        "slogan": "Boots on the floor. Hands in the air.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Austin",
+          "addressRegion": "TX",
+          "addressCountry": "US"
+        },
+        "areaServed": [
+          { "@type": "City", "name": "Austin" },
+          { "@type": "AdministrativeArea", "name": "Texas Hill Country" },
+          { "@type": "City", "name": "San Antonio" },
+          { "@type": "City", "name": "Dallas" }
+        ],
+        "founder": { "@type": "Person", "name": "Matt Ward" },
+        "knowsAbout": ["Wedding DJ", "Country music", "EDM", "West Coast Swing", "First dance lessons"],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+1-512-522-3386",
+          "email": "matt@mesquitedj.co",
+          "contactType": "customer service",
+          "areaServed": "US",
+          "availableLanguage": "English"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://mesquitedj.co/#website",
+        "url": "https://mesquitedj.co/",
+        "name": "Mesquite DJ Co",
+        "publisher": { "@id": "https://mesquitedj.co/#business" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://mesquitedj.co/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do you only play country?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. I am country-leaning, not country-only. The main styles I DJ are EDM, country, and music for West Coast Swing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you MC?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Announcements, dances, cake, and send-off, without turning it into a radio show."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you teach our first dance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Simple and elegant through a full routine, plus wedding party and parent dance coaching."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -296,12 +352,12 @@
     <!-- COPY:end home.reviews -->
 
     <!-- COPY:start home.faq -->
-    <section class="section band-cream">
+    <section class="section band-cream" id="faq">
       <div class="container faq-grid">
         <div>
           <p class="eyebrow">FAQ</p>
           <h2>Straight answers</h2>
-          <p>More on each service page. If your question is the date, skip this and write me.</p>
+          <p>More on <a href="weddings/">weddings</a>, <a href="parties/">parties</a>, and <a href="lessons/">lessons</a>. If your question is the date, skip this and <a href="contact/">write me</a>.</p>
         </div>
         <div class="faq">
           <details open>
@@ -389,7 +445,7 @@
             </div>
             <div class="form-success" data-success tabindex="-1">
               <h3>I got it.</h3>
-              <p>I will write you back at within 24hrs to talk through the date and the night you want.</p>
+              <p>I will write you back within 24 hours to talk through the date and the night you want.</p>
             </div>
           </form>
         </div>
@@ -406,8 +462,13 @@
         <p class="former-name">Mesquite DJ Co was formerly Reformed Rocker Productions.</p>
       </div>
       <div>
-        <p><strong>Austin, Texas</strong></p>
-        <p>[PHONE]<br>[EMAIL]<br>Reply time: [RESPONSE TIME]</p>
+        <address class="nap">
+          <p><strong>Mesquite DJ Co</strong></p>
+          <p>Austin, Texas</p>
+          <p><a href="tel:+15125223386">(512) 522-3386</a><br>
+          <a href="mailto:matt@mesquitedj.co">matt@mesquitedj.co</a><br>
+          I reply within 24 hours.</p>
+        </address>
       </div>
       <nav aria-label="Footer">
         <p><a href="weddings/">Weddings</a><br>

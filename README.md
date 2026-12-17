@@ -29,7 +29,8 @@ contact/index.html         Full booking form
 404.html
 sitemap.xml
 robots.txt
-.htaccess                  Cache, 404, optional HTTPS redirect
+llms.txt                   Plain facts for AI / chat crawlers
+.htaccess                  Cache, 404, HTTPS and www-to-apex redirect (commented)
 assets/css/styles.css      All design tokens, layout, themes
 assets/js/site.js          Nav, date min, validation, Formspree
 assets/images/             Atmospheric photos (jpg + webp)
@@ -54,14 +55,18 @@ Never invent client names, venues, awards, or years.
 
 | Placeholder | Where |
 | --- | --- |
-| `[PHONE]` `[EMAIL]` `[RESPONSE TIME]` | Footer, Contact, forms, `copy/shared.txt` |
 | `[PRICE]` | `weddings/index.html` packages and add-ons |
 | `[REVIEW 1]` `[REVIEW 2]` `[REVIEW 3]` | Home |
 | `[PHOTO: MATT WARD]` `[PHOTO: GEAR]` | About |
 | `[PHOTO 1]` through `[PHOTO 14]` | Gallery |
 | `[EVENT TYPE]` `[VENUE / CITY]` | Gallery captions |
 | `YOUR_FORM_ID` | Every booking form `action` |
-| `https://www.mesquitedj.com` | Canonical, Open Graph, JSON-LD, `sitemap.xml`, `robots.txt` |
+
+Live contact (already in footer, Contact, schema, and `llms.txt`):
+
+- Email: `matt@mesquitedj.co`
+- Phone: `(512) 522-3386` (Google Voice), `tel:+15125223386`
+- Reply: within 24 hours
 
 Former name (About story and footer only, never the hero): "Mesquite DJ Co was formerly Reformed Rocker Productions."
 
@@ -99,24 +104,34 @@ Any other Formspree-style endpoint that accepts POST + FormData will work the sa
 
 ## Domain and SEO
 
-Replace `https://www.mesquitedj.com` everywhere it appears:
+Canonical host is **https://mesquitedj.co** (apex, no `www`). That is the intended public domain. It is wired in:
 
-- `<link rel="canonical">` and Open Graph on each page
-- JSON-LD `url` and `image`
-- `sitemap.xml`
-- `robots.txt`
+- `<link rel="canonical">`, Open Graph, and Twitter cards on each page
+- LocalBusiness / EntertainmentBusiness JSON-LD (`url`, `image`, `email`, `telephone`, Austin TX, area served, former name Reformed Rocker Productions)
+- FAQPage JSON-LD on Home and Weddings (matches visible FAQ text)
+- `sitemap.xml`, `robots.txt`, and `llms.txt`
 
-Add real `telephone` and `email` to the JSON-LD block on `index.html` once those values exist.
+If Hostinger also serves `www.mesquitedj.co`, 301 it to the apex. Uncomment the rewrite block in `.htaccess` after SSL is on. If the live domain ever changes, search-replace `https://mesquitedj.co` in those files.
 
-Each page already has a unique title, meta description, and Open Graph tags. LocalBusiness-style schema is on Home (`ProfessionalService`, Austin, TX).
+Each page has a unique title, meta description, Open Graph, Twitter card, and canonical URL. Visible NAP (name, Austin, phone, email) is in the footer and on Contact. Images have alt text. Pages link to each other from body copy, nav, and footer.
+
+`llms.txt` is a plain-facts file at the site root for AI and chat crawlers (who, where, services, contact, differentiators). It is not a ranking trick. Keep it honest. No invented reviews, awards, or years.
+
+Paid ads are not required. Organic search and AI/chat discovery are the plan.
+
+### After the site is live on https://mesquitedj.co
+
+1. **Google Search Console.** Add the apex property `https://mesquitedj.co`, verify (HTML file or DNS), submit `https://mesquitedj.co/sitemap.xml`. Use URL Inspection on Home, Weddings, and Contact.
+2. **Bing Webmaster Tools.** Import the Search Console property or add the site, then submit the same sitemap.
+3. **Google Business Profile.** Create or claim the Austin, TX listing for Mesquite DJ Co. Match the site NAP: Austin, `(512) 522-3386`, `https://mesquitedj.co`. Categories such as DJ service / event DJ. Do not invent reviews or hours you do not keep.
 
 ## Hostinger
 
-1. In hPanel, point the domain at the site.
+1. In hPanel, point **mesquitedj.co** at the site (apex). Add a `www` CNAME or alias only if you will 301 it to the apex.
 2. Upload the contents of this folder into `public_html` (not an extra wrapping folder, or URLs will nest).
-3. Turn on SSL, then uncomment the HTTPS redirect in `.htaccess`.
-4. Set the Formspree ID and domain placeholders.
-5. Test `/contact/`, `/weddings/`, and a bad URL (should show `404.html`).
+3. Turn on SSL, then uncomment the HTTPS and www-to-apex rewrite in `.htaccess`.
+4. Set the Formspree ID (`YOUR_FORM_ID`).
+5. Test `/contact/`, `/weddings/`, `/llms.txt`, `/sitemap.xml`, and a bad URL (should show `404.html`).
 
 No Node, no npm, no database.
 

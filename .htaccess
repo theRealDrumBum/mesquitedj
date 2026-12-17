@@ -1,8 +1,10 @@
-# Hostinger Apache. Uncomment HTTPS redirect after SSL is on.
+# Hostinger Apache. Canonical host is https://mesquitedj.co (no www).
+# Uncomment after SSL is on so HTTP and www both 301 to the apex.
 
 # RewriteEngine On
-# RewriteCond %{HTTPS} !=on
-# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# RewriteCond %{HTTPS} !=on [OR]
+# RewriteCond %{HTTP_HOST} ^www\.mesquitedj\.co$ [NC]
+# RewriteRule ^ https://mesquitedj.co%{REQUEST_URI} [L,R=301]
 
 ErrorDocument 404 /404.html
 

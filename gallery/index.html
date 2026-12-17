@@ -3,20 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gallery | Mesquite DJ Co</title>
+  <title>Wedding and Event Gallery | Mesquite DJ Co</title>
   <meta name="description" content="Photos from past weddings and events with Mesquite DJ Co in Austin. Placeholders until real photos are added.">
-  <link rel="canonical" href="https://www.mesquitedj.com/gallery/">
+  <link rel="canonical" href="https://mesquitedj.co/gallery/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mesquite DJ Co">
-  <meta property="og:title" content="Gallery | Mesquite DJ Co">
+  <meta property="og:title" content="Wedding and Event Gallery | Mesquite DJ Co">
   <meta property="og:description" content="Photos from past weddings and events with Mesquite DJ Co. Placeholders until real photos are added.">
-  <meta property="og:url" content="https://www.mesquitedj.com/gallery/">
-  <meta property="og:image" content="https://www.mesquitedj.com/assets/images/og.jpg">
+  <meta property="og:url" content="https://mesquitedj.co/gallery/">
+  <meta property="og:image" content="https://mesquitedj.co/assets/images/og.jpg">
+  <meta property="og:image:alt" content="Packed dance floor with hands in the air">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Gallery | Mesquite DJ Co">
+  <meta name="twitter:title" content="Wedding and Event Gallery | Mesquite DJ Co">
   <meta name="twitter:description" content="Past weddings and events. Placeholders until real photos are added.">
-  <meta name="twitter:image" content="https://www.mesquitedj.com/assets/images/og.jpg">
+  <meta name="twitter:image" content="https://mesquitedj.co/assets/images/og.jpg">
+  <meta name="twitter:image:alt" content="Packed dance floor with hands in the air">
   <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,12 +30,40 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+    "@type": ["LocalBusiness", "EntertainmentBusiness"],
+    "@id": "https://mesquitedj.co/#business",
     "name": "Mesquite DJ Co",
     "alternateName": "Reformed Rocker Productions",
-    "url": "https://www.mesquitedj.com/gallery/",
-    "image": "https://www.mesquitedj.com/assets/images/og.jpg",
-    "address": { "@type": "PostalAddress", "addressLocality": "Austin", "addressRegion": "TX", "addressCountry": "US" }
+    "description": "Wedding and party DJ in Austin, Texas. Country, EDM, and West Coast Swing. First dance lessons and choreography.",
+    "url": "https://mesquitedj.co/gallery/",
+    "image": "https://mesquitedj.co/assets/images/og.jpg",
+    "logo": "https://mesquitedj.co/assets/icons/logo.svg",
+    "email": "matt@mesquitedj.co",
+    "telephone": "+1-512-522-3386",
+    "priceRange": "$$",
+    "slogan": "Boots on the floor. Hands in the air.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Austin",
+      "addressRegion": "TX",
+      "addressCountry": "US"
+    },
+    "areaServed": [
+      { "@type": "City", "name": "Austin" },
+      { "@type": "AdministrativeArea", "name": "Texas Hill Country" },
+      { "@type": "City", "name": "San Antonio" },
+      { "@type": "City", "name": "Dallas" }
+    ],
+    "founder": { "@type": "Person", "name": "Matt Ward" },
+    "knowsAbout": ["Wedding DJ", "Country music", "EDM", "West Coast Swing", "First dance lessons"],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+1-512-522-3386",
+      "email": "matt@mesquitedj.co",
+      "contactType": "customer service",
+      "areaServed": "US",
+      "availableLanguage": "English"
+    }
   }
   </script>
 </head>
@@ -149,7 +182,7 @@
         <div>
           <p class="eyebrow">Your night next</p>
           <h2>Check your date</h2>
-          <p class="lede">I reply at [RESPONSE TIME].</p>
+          <p class="lede">I reply within 24 hours.</p>
         </div>
         <div class="form-wrap">
           <form class="form" data-booking action="https://formspree.io/f/YOUR_FORM_ID" method="post" novalidate>
@@ -178,7 +211,7 @@
               <div class="field" style="grid-column: 1 / -1;"><label class="field-label" for="message">Message</label><textarea id="message" name="message" rows="4" required></textarea><p class="field-error">Please add a short note about the night.</p></div>
               <div style="grid-column: 1 / -1;"><button class="btn btn-gold" type="submit">Send inquiry</button><p class="small-print" data-form-status hidden></p></div>
             </div>
-            <div class="form-success" data-success tabindex="-1"><h3>I got it.</h3><p>I will write you back at [RESPONSE TIME] to talk through the date and the night you want.</p></div>
+            <div class="form-success" data-success tabindex="-1"><h3>I got it.</h3><p>I will write you back within 24 hours to talk through the date and the night you want.</p></div>
           </form>
         </div>
       </div>
@@ -193,8 +226,13 @@
         <p class="former-name">Mesquite DJ Co was formerly Reformed Rocker Productions.</p>
       </div>
       <div>
-        <p><strong>Austin, Texas</strong></p>
-        <p>[PHONE]<br>[EMAIL]<br>Reply time: [RESPONSE TIME]</p>
+        <address class="nap">
+          <p><strong>Mesquite DJ Co</strong></p>
+          <p>Austin, Texas</p>
+          <p><a href="tel:+15125223386">(512) 522-3386</a><br>
+          <a href="mailto:matt@mesquitedj.co">matt@mesquitedj.co</a><br>
+          I reply within 24 hours.</p>
+        </address>
       </div>
       <nav aria-label="Footer">
         <p><a href="../">Home</a><br>

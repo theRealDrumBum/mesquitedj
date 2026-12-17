@@ -1154,6 +1154,20 @@ p {
   color: var(--gold-bright);
 }
 
+address.nap {
+  font-style: normal;
+  margin: 1rem 0;
+}
+
+address.nap p {
+  margin: 0 0 0.5rem;
+}
+
+.site-footer address.nap p:last-child,
+.check-layout address.nap p:last-child {
+  margin-bottom: 0;
+}
+
 .former-name {
   color: var(--muted-light);
   font-size: 0.9rem;
