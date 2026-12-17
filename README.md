@@ -20,25 +20,29 @@ Do not open files with `file://` if you can help it. Root-relative paths on `404
 
 ```
 index.html                 Home
+index.md                   Markdown twin (also about/, contact/, weddings/, ...)
 weddings/index.html
 parties/index.html         Private parties, holiday, corporate
 lessons/index.html         First dance lessons
 gallery/index.html         14 past-event photo placeholders
 about/index.html
 contact/index.html         Full booking form
+terms/index.html           Plain site terms (not a booking contract)
 404.html
 sitemap.xml
-robots.txt
+robots.txt                 Allow + Content-Signal search=yes, ai-train=no
 llms.txt                   Plain facts for AI / chat crawlers
-.htaccess                  Cache, 404, HTTPS and www-to-apex redirect (commented)
+.well-known/mcp/server-card.json   SEP-1649 MCP server card
+.htaccess                  Cache, 404, Markdown negotiation, Link header, HTTPS (commented)
 assets/css/styles.css      All design tokens, layout, themes
-assets/js/site.js          Nav, date min, validation, Formspree
+assets/js/site.js          Nav, date min, validation, Formspree, WebMCP tools
 assets/images/             Atmospheric photos (jpg + webp)
 assets/icons/              Favicon and logo SVG
 copy/                      Editable copy source (plain text)
+copy/social-profiles.txt   Instagram / Facebook / Google Business URLs to fill
 ```
 
-Nav: Home, Weddings, Parties, Lessons, Gallery, About, Check your date.
+Nav: Home, Weddings, Parties, Lessons, Gallery, About, Check your date. Footer also links Contact and Terms.
 
 ## Where to edit copy
 
@@ -61,6 +65,7 @@ Never invent client names, venues, awards, or years.
 | `[PHOTO 1]` through `[PHOTO 14]` | Gallery |
 | `[EVENT TYPE]` `[VENUE / CITY]` | Gallery captions |
 | `YOUR_FORM_ID` | Every booking form `action` |
+| `PLACEHOLDER_NOT_LIVE` sameAs | JSON-LD social/directory URLs. Fill from `copy/social-profiles.txt`. Do not invent live profile URLs. |
 
 Live contact (already in footer, Contact, schema, and `llms.txt`):
 
@@ -107,9 +112,13 @@ Any other Formspree-style endpoint that accepts POST + FormData will work the sa
 Canonical host is **https://mesquitedj.co** (apex, no `www`). That is the intended public domain. It is wired in:
 
 - `<link rel="canonical">`, Open Graph, and Twitter cards on each page
-- LocalBusiness / EntertainmentBusiness JSON-LD (`url`, `image`, `email`, `telephone`, Austin TX, area served, former name Reformed Rocker Productions)
+- LocalBusiness / EntertainmentBusiness JSON-LD (`url`, `image`, `email`, `telephone`, Austin TX, area served, former name Reformed Rocker Productions, `sameAs` placeholders until real profiles exist)
 - FAQPage JSON-LD on Home and Weddings (matches visible FAQ text)
-- `sitemap.xml`, `robots.txt`, and `llms.txt`
+- `sitemap.xml` (every URL has `lastmod`), `robots.txt` (Content-Signal `search=yes, ai-train=no`), and `llms.txt`
+- WebMCP tools `check_date` and `send_inquiry` (JS `registerTool` plus form `toolname` / `tooldescription`)
+- `/.well-known/mcp/server-card.json` (SEP-1649): name, version, endpoint, capabilities
+- Markdown twins of key pages; Apache serves them when `Accept: text/markdown`
+- Homepage `Link` header (RFC 8288) pointing at `/llms.txt` and `/index.md`
 
 If Hostinger also serves `www.mesquitedj.co`, 301 it to the apex. Uncomment the rewrite block in `.htaccess` after SSL is on. If the live domain ever changes, search-replace `https://mesquitedj.co` in those files.
 
@@ -127,13 +136,45 @@ Paid ads are not required. Organic search and AI/chat discovery are the plan.
 
 ## Hostinger
 
-1. In hPanel, point **mesquitedj.co** at the site (apex). Add a `www` CNAME or alias only if you will 301 it to the apex.
-2. Upload the contents of this folder into `public_html` (not an extra wrapping folder, or URLs will nest).
-3. Turn on SSL, then uncomment the HTTPS and www-to-apex rewrite in `.htaccess`.
-4. Set the Formspree ID (`YOUR_FORM_ID`).
-5. Test `/contact/`, `/weddings/`, `/llms.txt`, `/sitemap.xml`, and a bad URL (should show `404.html`).
+No Node, no npm, no database. Static files only. Hostinger still honors `.htaccess` for headers and content negotiation.
 
-No Node, no npm, no database.
+### Hidden files (required)
+
+hPanel File Manager hides names that start with a dot unless you turn on **Show hidden files**. FTP/SFTP clients often skip them too. If these two do not land in `public_html`, agent and crawler features break:
+
+| Must exist on the server | What it does |
+| --- | --- |
+| `public_html/.htaccess` | Security headers, Markdown `Accept` negotiation, homepage `Link` header, MIME types, optional HTTPS redirect |
+| `public_html/.well-known/mcp/server-card.json` | SEP-1649 MCP server card at `https://mesquitedj.co/.well-known/mcp/server-card.json` (HTTP 200) |
+| `public_html/.well-known/.htaccess` | Lets Apache serve the `.well-known` directory |
+
+Upload the **contents** of this repo into `public_html`, including those dot paths. Do not wrap them in an extra folder. After upload, confirm in File Manager (hidden files on):
+
+- `.htaccess` sits next to `index.html`
+- `.well-known/mcp/server-card.json` is present (folder `.well-known`, then `mcp`)
+
+If File Manager still blocks the folder, create `.well-known/mcp/` by hand and upload `server-card.json` into it.
+
+### Steps
+
+1. In hPanel, point **mesquitedj.co** at the site (apex). Add a `www` CNAME or alias only if you will 301 it to the apex.
+2. Upload everything in this folder into `public_html`, including `.htaccess` and `.well-known/`.
+3. Turn on SSL, then uncomment the HTTPS and www-to-apex rewrite in `.htaccess` (leave `RewriteEngine On` as it already is; that engine is also used for Markdown negotiation).
+4. Set the Formspree ID (`YOUR_FORM_ID`).
+5. Paste live Instagram / Facebook / Google Business URLs into `copy/social-profiles.txt` and replace `PLACEHOLDER_NOT_LIVE` in JSON-LD. Do not invent profiles.
+6. Test in a browser: `/`, `/about/`, `/contact/`, `/terms/`.
+7. Test with curl (from your machine, after DNS and SSL):
+
+```bash
+curl -sI https://mesquitedj.co/ | grep -i Link
+curl -sI -H "Accept: text/markdown" https://mesquitedj.co/
+curl -sI https://mesquitedj.co/.well-known/mcp/server-card.json
+curl -s https://mesquitedj.co/robots.txt
+```
+
+Expect: homepage `Link` pointing at `/llms.txt` and `/index.md`; Markdown responses with `Content-Type: text/markdown`; server card HTTP 200 and `application/json`; robots `Content-Signal: search=yes, ai-train=no`.
+
+Also hit `/contact/`, `/weddings/`, `/llms.txt`, `/sitemap.xml`, and a bad URL (should show `404.html`).
 
 ## Design notes
 

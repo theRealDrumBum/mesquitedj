@@ -1,8 +1,14 @@
 # Canonical host: https://mesquitedj.co
 # Point Search Console and Bing Webmaster at that apex. 301 www to the apex in .htaccess after SSL.
 # Plain facts for AI crawlers: /llms.txt
+#
+# Content-Signal (https://contentsignals.org/):
+# search = yes  -> building a search index and showing results is allowed
+# ai-train = no -> do not use this site to train or fine-tune AI models
+# ai-input is unset (no preference expressed here). Agents may still read /llms.txt.
 
 User-agent: *
+Content-Signal: search=yes, ai-train=no
 Allow: /
 
 User-agent: GPTBot

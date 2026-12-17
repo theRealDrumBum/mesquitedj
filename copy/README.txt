@@ -24,6 +24,12 @@ Live contact (do not revert to placeholders):
   Email matt@mesquitedj.co
   Canonical domain https://mesquitedj.co
 
+Social / directory URLs (Instagram, Facebook, Google Business, and others)
+live in copy/social-profiles.txt. JSON-LD sameAs is PLACEHOLDER_NOT_LIVE
+until those are filled. Do not invent live profile URLs.
+
+Site terms: copy/terms.txt and terms/index.html.
+
 Do not invent client names, venues, awards, or years.
 
 Bride photos: white cowboy boots with a little rhinestone sparkle. Men in boots wear full-length jeans or dress pants, never shorts.

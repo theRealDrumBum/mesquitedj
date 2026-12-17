@@ -1,0 +1,37 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "name": "co.mesquitedj/website",
+  "title": "Mesquite DJ Co",
+  "version": "1.0.0",
+  "description": "Austin wedding DJ. WebMCP tools to check a date or inquire.",
+  "websiteUrl": "https://mesquitedj.co/",
+  "documentationUrl": "https://mesquitedj.co/llms.txt",
+  "iconUrl": "https://mesquitedj.co/assets/icons/logo.svg",
+  "endpoint": "https://mesquitedj.co/",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "co.mesquitedj/website",
+    "title": "Mesquite DJ Co",
+    "version": "1.0.0"
+  },
+  "transport": {
+    "type": "webmcp",
+    "endpoint": "https://mesquitedj.co/"
+  },
+  "remotes": [
+    {
+      "type": "webmcp",
+      "url": "https://mesquitedj.co/"
+    }
+  ],
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "authentication": {
+    "required": false,
+    "schemes": []
+  },
+  "instructions": "This is a static Hostinger site. Tools are registered in the browser with WebMCP (navigator.modelContext / document.modelContext and form toolname attributes). There is no Streamable HTTP MCP daemon. Open https://mesquitedj.co/ and use check_date or send_inquiry, or email matt@mesquitedj.co."
+}

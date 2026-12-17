@@ -1,0 +1,5 @@
+# Hostinger / Apache: allow RFC 8615 well-known files (dot directory).
+<IfModule mod_authz_core.c>
+  Require all granted
+</IfModule>
+Options -Indexes

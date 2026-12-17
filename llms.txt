@@ -45,6 +45,13 @@ Main styles: EDM, country, and music for West Coast Swing. Country-leaning, not 
 - [Gallery](https://mesquitedj.co/gallery/): Past-event photos (placeholders until real photos are added)
 - [About](https://mesquitedj.co/about/): Matt Ward and former name
 - [Contact](https://mesquitedj.co/contact/): Check your date
+- [Terms](https://mesquitedj.co/terms/): Plain site terms, not a booking contract
+
+Markdown versions of key pages: request `Accept: text/markdown`, or open `/index.md`, `/about/index.md`, `/contact/index.md`, `/weddings/index.md`, `/terms/index.md`.
+
+WebMCP tools on the HTML pages: `check_date` and `send_inquiry`. Filling a form is not a booking.
+
+MCP server card (SEP-1649): https://mesquitedj.co/.well-known/mcp/server-card.json
 
 ## Optional
 
