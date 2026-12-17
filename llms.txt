@@ -1,8 +1,8 @@
 # Mesquite DJ Co
 
-> Austin, Texas wedding and party DJ. Country, EDM, and West Coast Swing. First dance lessons.
+> Country wedding DJ in Austin and the Texas Hill Country. Country, EDM, West Coast Swing, Top 40, and party classics for every audience. First dance lessons.
 
-Mesquite DJ Co is a DJ and MC business based in Austin, TX. Owner: Matt Ward. The business was formerly Reformed Rocker Productions.
+Mesquite DJ Co is a DJ and MC business based in Austin, TX. Owner: Matt Ward, who DJs as DJ Warden. The business was formerly Reformed Rocker Productions.
 
 Tagline: Boots on the floor. Hands in the air.
 
@@ -14,11 +14,13 @@ Tagline: Boots on the floor. Hands in the air.
 - Tel: +1-512-522-3386
 - Instagram: https://www.instagram.com/mesquitedjco/ (@mesquitedjco)
 - Location: Austin, Texas, United States
-- Reply: within 24 hours
+- Reply: the goal is within 24 hours
 
 ## Service area
 
-Austin and the Texas Hill Country first. San Antonio and Dallas by request.
+Austin and the Texas Hill Country first. San Antonio and Dallas by request. Wedding packages include travel within 50 miles of Austin. Beyond that, travel is quoted, starting at $1.50 per mile round trip.
+
+Regular coverage includes Round Rock, Cedar Park, Georgetown, Leander, Liberty Hill, Pflugerville, Hutto, Dripping Springs, Kyle, Buda, and New Braunfels.
 
 ## Services
 
@@ -27,7 +29,48 @@ Austin and the Texas Hill Country first. San Antonio and Dallas by request.
 - Corporate events
 - First dance lessons and choreography, including wedding party and parent dances
 
-Main styles: EDM, country, and music for West Coast Swing. Country-leaning, not country-only. Every audience welcome.
+Music: country, EDM, West Coast Swing, Top 40, and party classics. Country-leaning, not country-only. Every audience welcome.
+
+## Prices
+
+Starting prices. The exact quote depends on the date, the venue, and the hours.
+
+Wedding packages:
+
+- Reception, from $1,795: up to 5 hours, DJ and MC, pro sound for up to 200 guests, wireless handheld mic for toasts, dance floor lighting, planning call and timeline help, setup and teardown, travel within 50 miles of Austin.
+- Full Wedding Day, from $2,495 (most popular): up to 6 hours, everything in Reception plus ceremony sound with a lapel mic for the officiant, cocktail hour music, and a separate ceremony setup so there is no gap while gear moves.
+- Signature, from $3,295: up to 7 hours, everything in Full Wedding Day plus room uplighting, the 3-session first dance lesson package, priority planning, and extra speaker coverage for large or split spaces.
+
+Wedding add-ons:
+
+- Ceremony sound only: $400
+- Extra hour: $250
+- Uplighting upgrade: $350
+- First dance lesson, single session: $150
+- First dance package, 3 sessions with choreography: $395
+- Wedding party or parent dance coaching session: $150
+- Travel beyond 50 miles from Austin: quoted, starting at $1.50 per mile round trip
+
+First dance lessons:
+
+- Single session: $150
+- First dance package, 3 sessions: $395
+- Full choreographed routine package, 4 sessions, edited music cut included: $595
+- Wedding party or parent dance coaching: $150 per session
+
+Parties and corporate:
+
+- Private parties and EDM birthdays: from $895 for up to 4 hours, $200 per extra hour
+- Corporate and holiday events: from $1,295 for up to 4 hours, $250 per extra hour
+- Friday and Sunday dates may price lower than peak Saturdays.
+
+## Booking
+
+- A 30% retainer reserves the date. The balance is due 14 days before the event.
+- Every booking gets a written contract.
+- Backup gear comes to every event.
+- Setup and teardown are included.
+- Filling the form is an inquiry, not a booking.
 
 ## Differentiators
 
@@ -39,16 +82,16 @@ Main styles: EDM, country, and music for West Coast Swing. Country-leaning, not 
 
 ## Pages
 
-- [Home](https://mesquitedj.co/): Overview and date inquiry
-- [Weddings](https://mesquitedj.co/weddings/): Wedding DJ, MC, and wedding FAQ
-- [Parties](https://mesquitedj.co/parties/): Private parties, holiday, and corporate
-- [Lessons](https://mesquitedj.co/lessons/): First dance lessons
+- [Home](https://mesquitedj.co/): Overview, reviews, and date inquiry
+- [Weddings](https://mesquitedj.co/weddings/): Wedding packages, add-ons, booking terms, and wedding FAQ
+- [Parties](https://mesquitedj.co/parties/): Private parties, holiday, and corporate, with starting rates
+- [Lessons](https://mesquitedj.co/lessons/): First dance lessons and lesson prices
 - [Gallery](https://mesquitedj.co/gallery/): Real photos from past weddings and events
 - [About](https://mesquitedj.co/about/): Matt Ward and former name
 - [Contact](https://mesquitedj.co/contact/): Check your date
 - [Terms](https://mesquitedj.co/terms/): Plain site terms, not a booking contract
 
-Markdown versions of key pages: request `Accept: text/markdown`, or open `/index.md`, `/about/index.md`, `/contact/index.md`, `/weddings/index.md`, `/terms/index.md`.
+Markdown versions of key pages: request `Accept: text/markdown`, or open `/index.md`, `/weddings/index.md`, `/parties/index.md`, `/lessons/index.md`, `/gallery/index.md`, `/about/index.md`, `/contact/index.md`, `/terms/index.md`.
 
 WebMCP tools on the HTML pages: `check_date` and `send_inquiry`. Filling a form is not a booking.
 

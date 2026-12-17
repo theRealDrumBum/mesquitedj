@@ -6,7 +6,9 @@ A form fill is an inquiry, not a booking. A date is held only when Matt confirms
 
 ## Service area
 
-Austin and the Hill Country first. San Antonio and Dallas by request.
+Austin and the Hill Country first. San Antonio and Dallas by request. Wedding packages include travel within 50 miles of Austin. Beyond that it is quoted, starting at $1.50 per mile round trip.
+
+Home turf covers Round Rock, Cedar Park, Georgetown, Leander, Liberty Hill, Pflugerville, Hutto, Dripping Springs, Kyle, Buda, and New Braunfels.
 
 ## Contact
 
@@ -19,9 +21,19 @@ Austin and the Hill Country first. San Antonio and Dallas by request.
 
 ## What to send
 
-Name, email, phone, event date, venue or city, event type, guest count, and a short note.
+Required: name, email, event date, venue or city, event type, and guest count.
+
+Optional: phone, budget range ($1,500-$2,000, $2,000-$2,500, $2,500-$3,500, $3,500+, or not sure), how you heard about Mesquite DJ Co, and a short note.
 
 Event types: Country wedding, Wedding, Private party, Corporate, Holiday party, Other.
+
+## Booking
+
+- A 30% retainer reserves the date. The balance is due 14 days before the event.
+- Every booking gets a written contract.
+- Backup gear comes to every event.
+- Setup and teardown are included.
+- My goal is to answer every inquiry within 24 hours.
 
 Agents: use WebMCP `check_date` or `send_inquiry` on the HTML page, or email the same facts.
 

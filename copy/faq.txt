@@ -1,26 +1,56 @@
 FAQ
 ===
 
-Do you only play country?
-No. I am country-leaning, not country-only. The main styles I DJ are EDM, country, and music for West Coast Swing. Your people still get the songs that make them stay on the floor.
+The FAQ on Home and Weddings is also in each page's FAQPage JSON-LD. The
+visible answer and the JSON-LD answer must be the same words.
 
-What does a dancer bring to a DJ booth?
-I can see who is actually dancing, not just who is standing near the speakers. I know when a two-step will fill the floor, when a West Coast Swing song will light up the dancers in the room, and when the night wants a drop.
+HOME
+----
+
+Do you only play country?
+No. I am country-leaning, not country-only. I play country, EDM, West Coast Swing, Top 40, and party classics.
 
 Do you MC?
-Yes. I run announcements, grand entrance, dances, cake, and send-off without making it a radio show.
+Yes. Announcements, dances, cake, and send-off, without turning it into a radio show.
 
 Can you teach our first dance?
-Yes. Simple and elegant through a full routine. I also coach the wedding party and parent dances.
+Yes. Simple and elegant through a full routine, plus wedding party and parent dance coaching.
 
-How far do you travel?
-Austin and the Hill Country are home base. San Antonio and Dallas by request.
+Can we send a do-not-play list?
+Yes. Send it with your must-plays. If a song is on your do-not-play list, I do not play it, even when a guest asks.
 
-How fast do you reply?
-Within 24 hours.
+WEDDINGS
+--------
+
+Do you only play country?
+No. I am country-leaning, not country-only. I play country, EDM, West Coast Swing, Top 40, and party classics. Your people still get the songs that make them stay on the floor.
 
 Do you only do country weddings?
 I specialize in country weddings and I serve every audience.
 
+Do you MC?
+Yes. I run the announcements and the formal dances so you can stay with your people.
+
+Can we send must-play and do-not-play lists?
+Yes. Send both. If a song is on your do-not-play list, I do not play it, even when a guest asks. I will tell you if a must-play will empty the floor, and you make the call.
+
+How far ahead should we book?
+Nine to twelve months out is a good window for most dates. If yours is sooner, ask anyway. I will tell you straight if I am open.
+
+Do you bring backup gear?
+Yes. Backup equipment comes to every event.
+
+SPARE ANSWERS (not on a page yet)
+---------------------------------
+
+What does a dancer bring to a DJ booth?
+I can see who is actually dancing, not just who is standing near the speakers. Two-steppers need a beat they can travel on. Waltzers need a real waltz. Swing dancers want room to play, and the line dance crowd wants the version they learned. If you have never taken a lesson, you will not notice any of that. You will just notice the floor stays full.
+
+How far do you travel?
+Austin and the Hill Country are home base. Wedding packages include travel within 50 miles of Austin. Beyond that, travel is quoted, starting at $1.50 per mile round trip. San Antonio and Dallas by request.
+
+How fast do you reply?
+My goal is to answer every inquiry within 24 hours.
+
 Is lighting included?
-Pro audio and lighting are part of how I work the room. Package details and add-ons live on the Weddings page.
+Dance floor lighting is in every wedding package. Room uplighting is included in the Signature package. The uplighting upgrade add-on is $350.

@@ -34,8 +34,11 @@
     if (!input.getAttribute("min")) input.setAttribute("min", iso);
   });
 
+  // Inquiry fields that can be prefilled from the URL or by a WebMCP tool.
+  var PREFILL_FIELDS = ["event-date", "event-type", "venue", "name", "email", "phone", "guest-count", "budget", "heard-from", "message"];
+
   var params = new URLSearchParams(window.location.search);
-  ["event-date", "event-type", "venue", "name", "email", "phone", "guest-count", "message"].forEach(
+  PREFILL_FIELDS.forEach(
     function (key) {
       var val = params.get(key);
       if (!val) return;
@@ -186,8 +189,15 @@
         venue: (form.querySelector('[name="venue"]') || {}).value || "",
         event_type: (form.querySelector('[name="event-type"]') || {}).value || "",
         guest_count: (form.querySelector('[name="guest-count"]') || {}).value || "",
+        budget_range: (form.querySelector('[name="budget"]') || {}).value || "",
+        heard_from: (form.querySelector('[name="heard-from"]') || {}).value || "",
         message: (form.querySelector('[name="message"]') || {}).value || "",
       };
+      // Phone, budget, how they heard, and message are optional. Leave blank
+      // ones out so the email only lists what the person filled in.
+      ["phone", "budget_range", "heard_from", "message"].forEach(function (key) {
+        if (!String(payload[key]).trim()) delete payload[key];
+      });
 
       var controller = typeof AbortController === "function" ? new AbortController() : null;
       var timer = controller ? window.setTimeout(function () { controller.abort(); }, 20000) : null;
@@ -215,6 +225,34 @@
         });
     });
   });
+
+  // Sticky mobile bar (Call / Check your date). It slides away whenever an
+  // inquiry form is on screen or has focus, so it cannot cover the send button.
+  var mobileBar = document.querySelector("[data-mobile-bar]");
+  if (mobileBar) {
+    var barForms = document.querySelectorAll("form[data-booking], form.date-card");
+    if (barForms.length && "IntersectionObserver" in window) {
+      var formsInView = [];
+      var barObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var at = formsInView.indexOf(entry.target);
+          if (entry.isIntersecting && at === -1) formsInView.push(entry.target);
+          if (!entry.isIntersecting && at !== -1) formsInView.splice(at, 1);
+        });
+        mobileBar.classList.toggle("is-hidden", formsInView.length > 0);
+      });
+      barForms.forEach(function (form) {
+        barObserver.observe(form);
+      });
+    }
+    document.addEventListener("focusin", function (event) {
+      var inForm = event.target && event.target.closest && event.target.closest("form");
+      mobileBar.classList.toggle("is-typing", !!inForm);
+    });
+    document.addEventListener("focusout", function () {
+      mobileBar.classList.remove("is-typing");
+    });
+  }
 
   document.querySelectorAll("[data-filter]").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -271,7 +309,7 @@
         return "Filled the inquiry form on this page. It is not sent until a person submits it. Matt replies within 24 hours at matt@mesquitedj.co or (512) 522-3386.";
       }
       var params = new URLSearchParams();
-      ["event-date", "event-type", "venue", "name", "email", "phone", "guest-count", "message"].forEach(function (key) {
+      PREFILL_FIELDS.forEach(function (key) {
         if (values[key]) params.set(key, String(values[key]));
       });
       var qs = params.toString();
@@ -313,12 +351,14 @@
           properties: {
             name: { type: "string", description: "Person inquiring" },
             email: { type: "string", description: "Reply email" },
-            phone: { type: "string", description: "Phone number" },
+            phone: { type: "string", description: "Phone number. Optional." },
             "event-date": { type: "string", description: "Event date as YYYY-MM-DD" },
             venue: { type: "string", description: "Venue or city" },
             "event-type": { type: "string", description: "Kind of event" },
             "guest-count": { type: "string", description: "Approximate guest count" },
-            message: { type: "string", description: "Note about the night" }
+            budget: { type: "string", description: "Budget range. Optional. One of: $1,500-$2,000, $2,000-$2,500, $2,500-$3,500, $3,500+, Not sure." },
+            "heard-from": { type: "string", description: "How the person heard about Mesquite DJ Co. Optional." },
+            message: { type: "string", description: "Note about the night. Optional." }
           },
           required: ["event-date"]
         },

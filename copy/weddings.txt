@@ -2,13 +2,16 @@ WEDDINGS
 ========
 
 Title: Wedding DJ in Austin, TX | Mesquite DJ Co
-Meta: Country-leaning wedding DJ in Austin and the Hill Country. Ceremony, cocktail, reception, MC, and first dance lessons. EDM, country, and West Coast Swing.
+Meta: Country wedding DJ and MC in Austin and the Hill Country. Packages from $1,795. Ceremony sound, cocktail hour, reception, and first dance lessons.
 
 Eyebrow: Elegant country
 Headline: Your people came to dance.
 
+Keyword line (directly under the headline):
+Wedding DJ and MC in Austin and the Texas Hill Country. Ceremony sound, cocktail hour, and reception.
+
 Lead:
-I specialize in country weddings and I serve every audience. The main styles I DJ are EDM, country, and music for West Coast Swing. Ceremony through last song, with an MC who keeps the night on time.
+I specialize in country weddings and I serve every audience. I play country, EDM, West Coast Swing, Top 40, and party classics. Ceremony through last song, with an MC who keeps the night on time.
 
 Ceremony:
 Clear vows. I run ceremony sound so everyone hears you, then I stay out of the way.
@@ -20,22 +23,63 @@ Reception:
 This is the job. I read the floor, call the dances, and keep boots and heels moving.
 
 MC:
-Grand entrance, parent dances, first dance, cake, bouquet or garter if you want it, send-off. Short, clear, warm.
+Grand entrance, parent dances, first dance, cake, bouquet or garter if you want it, send-off. Short, clear, warm. You will not need to grab a microphone unless you want to.
 
 Timeline:
-We build the night in order so you are not guessing from the sweetheart table.
+I build the timeline with you so you are not guessing from the sweetheart table. I keep the cues, you keep the dance.
 
-Packages (placeholder prices):
-1. Ceremony and cocktail | [PRICE]
-2. Reception | [PRICE]
-3. Full wedding day | [PRICE]
+Planning (From the first call to the last song.):
+1. The call. A free call about your music, your people, and the day you want. If the venue is local, I will come see the room.
+2. The plan. Timeline, special requests, and a check-in with your planner and venue so nobody is guessing.
+3. The music. A playlist built around your taste. I suggest songs that fit, read your do-not-play list, and lock the songs for the big moments.
+4. The day. I arrive early, set up, and sound check before guests walk in. Then I run the timeline you and I built.
+
+Packages (Three ways to hire the night.):
+Starting prices. I send an exact quote once I know the date, the venue, and the hours.
+
+1. Reception | From $1,795 | Up to 5 hours
+   - DJ and MC
+   - Pro sound for up to 200 guests
+   - Wireless handheld mic for toasts
+   - Dance floor lighting
+   - Planning call and timeline help
+   - Setup and teardown
+   - Travel within 50 miles of Austin
+
+2. Full Wedding Day | From $2,495 | Up to 6 hours | Most popular
+   - Everything in Reception
+   - Ceremony sound with a lapel mic for your officiant
+   - Cocktail hour music
+   - A separate ceremony setup, so there is no gap while gear moves
+
+3. Signature | From $3,295 | Up to 7 hours
+   - Everything in Full Wedding Day
+   - Room uplighting
+   - First dance lesson package, 3 sessions
+   - Priority planning
+   - Extra speaker coverage for large or split spaces
 
 Add-ons:
-- First dance lesson or choreography | [PRICE]
-- Wedding party and parent dance coaching | [PRICE]
-- Extra hour | [PRICE]
-- Lighting upgrade | [PRICE]
-- Ceremony sound only | [PRICE]
+- Ceremony sound only | $400
+- Extra hour | $250
+- Uplighting upgrade | $350
+- First dance lesson, single session | $150
+- First dance package, 3 sessions with choreography | $395
+- Wedding party or parent dance coaching session | $150
+- Travel beyond 50 miles from Austin | Quoted, starting at $1.50 per mile round trip
+
+Booking (How booking works.):
+- Retainer and balance: A 30% retainer reserves the date. The balance is due 14 days before the event.
+- Contract: Every booking gets a written contract.
+- Backup gear: Backup gear comes to every event.
+- Setup and teardown: Setup and teardown are included.
+- Travel: Travel within 50 miles of Austin is included. Beyond that it is quoted, starting at $1.50 per mile round trip.
+- Reply: My goal is to answer every inquiry within 24 hours.
+Insurance: nothing is published. If a venue asks for a certificate and a policy is in place, add one true line. Until then, no claim.
 
 First dance lessons:
-Simple and elegant through a full routine. Featured in detail on the Lessons page.
+Simple and elegant through a full routine. My partner and I teach it, and we coach the wedding party and parent dances too. You do not have to hire a separate studio if you do not want to.
+A single session is $150. The 3-session first dance package is $395, and it is included in the Signature package.
+(Partner name to add when provided. Do not invent one.)
+
+FAQ: see copy/faq.txt

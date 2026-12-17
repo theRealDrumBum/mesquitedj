@@ -3,6 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T4FC52QW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <title>Terms | Mesquite DJ Co</title>
   <meta name="description" content="Plain terms for the Mesquite DJ Co website. Not a booking contract. Austin, Texas.">
   <link rel="canonical" href="https://mesquitedj.co/terms/">
@@ -13,12 +19,16 @@
   <meta property="og:description" content="Plain terms for the Mesquite DJ Co website. Not a booking contract.">
   <meta property="og:url" content="https://mesquitedj.co/terms/">
   <meta property="og:image" content="https://mesquitedj.co/assets/images/og.jpg">
-  <meta property="og:image:alt" content="Bride in white rhinestone cowboy boots dancing with a groom at a Texas Hill Country wedding">
+  <meta property="og:image:alt" content="Bride in white rhinestone cowboy boots dancing with a groom under string lights at a Texas Hill Country wedding">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Terms | Mesquite DJ Co">
   <meta name="twitter:description" content="Plain terms for the Mesquite DJ Co website. Not a booking contract.">
   <meta name="twitter:image" content="https://mesquitedj.co/assets/images/og.jpg">
+  <meta name="twitter:image:alt" content="Bride in white rhinestone cowboy boots dancing with a groom under string lights at a Texas Hill Country wedding">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16.png">
@@ -26,16 +36,84 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Marcellus&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=photos-1">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=launch-1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms",
-    "url": "https://mesquitedj.co/terms/",
-    "description": "Plain terms for the Mesquite DJ Co website. Not a booking contract.",
-    "isPartOf": { "@id": "https://mesquitedj.co/#website" },
-    "about": { "@id": "https://mesquitedj.co/#business" }
+    "@graph": [
+      {
+        "@type": [
+          "LocalBusiness",
+          "ProfessionalService",
+          "EntertainmentBusiness"
+        ],
+        "@id": "https://mesquitedj.co/#business",
+        "name": "Mesquite DJ Co",
+        "alternateName": "Reformed Rocker Productions",
+        "description": "Country wedding DJ in Austin and the Texas Hill Country. Country, EDM, West Coast Swing, Top 40, and party classics. First dance lessons and choreography.",
+        "url": "https://mesquitedj.co/",
+        "image": "https://mesquitedj.co/assets/images/og.jpg",
+        "logo": "https://mesquitedj.co/assets/icons/avatar-512.png",
+        "email": "matt@mesquitedj.co",
+        "telephone": "+1-512-522-3386",
+        "priceRange": "$$",
+        "slogan": "Boots on the floor. Hands in the air.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Austin",
+          "addressRegion": "TX",
+          "addressCountry": "US"
+        },
+        "areaServed": [
+          {
+            "@type": "City",
+            "name": "Austin"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Texas Hill Country"
+          }
+        ],
+        "founder": {
+          "@type": "Person",
+          "@id": "https://mesquitedj.co/about/#person",
+          "name": "Matt Ward"
+        },
+        "knowsAbout": [
+          "Wedding DJ",
+          "Wedding MC",
+          "Country music",
+          "EDM",
+          "West Coast Swing",
+          "Top 40",
+          "Party classics",
+          "First dance lessons"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+1-512-522-3386",
+          "email": "matt@mesquitedj.co",
+          "contactType": "customer service",
+          "areaServed": "US",
+          "availableLanguage": "English"
+        },
+        "sameAs": [
+          "https://www.instagram.com/mesquitedjco/"
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "name": "Terms",
+        "url": "https://mesquitedj.co/terms/",
+        "description": "Plain terms for the Mesquite DJ Co website. Not a booking contract.",
+        "isPartOf": {
+          "@id": "https://mesquitedj.co/#website"
+        },
+        "about": {
+          "@id": "https://mesquitedj.co/#business"
+        }
+      }
+    ]
   }
   </script>
 </head>
@@ -44,7 +122,10 @@
   <header class="site-header" data-header>
     <div class="header-inner">
       <a class="logo" href="../">
-        <img class="logo-mark" src="../assets/logos/header-lockup.png" width="1100" height="330" alt="Mesquite DJ Co">
+        <picture>
+          <source type="image/webp" srcset="../assets/logos/header-lockup-660.webp">
+          <img class="logo-mark" src="../assets/logos/header-lockup.png" width="1100" height="330" alt="Mesquite DJ Co">
+        </picture>
       </a>
       <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav class="site-nav" id="site-nav" data-nav aria-label="Primary">
@@ -65,13 +146,15 @@
     <section class="hero page-hero">
       <div class="hero-media">
         <picture>
-          <source type="image/webp" srcset="../assets/images/venue-lights.webp">
+          <source type="image/webp" media="(max-width: 700px)" srcset="../assets/images/heroes/venue-lights-800.webp">
+          <source type="image/webp" srcset="../assets/images/heroes/venue-lights.webp">
           <img src="../assets/images/venue-lights.jpg" width="1280" height="720" alt="Hill Country venue at dusk with string lights over live oaks" fetchpriority="high">
         </picture>
       </div>
       <div class="container">
         <p class="eyebrow">The website</p>
         <h1>Plain <em>terms</em>.</h1>
+        <p class="hero-sub">Website terms for Mesquite DJ Co, a wedding and party DJ in Austin, Texas.</p>
         <p class="lede">A short, honest note about this site. It is not a booking contract, not a DJ service agreement, and not legal advice.</p>
       </div>
     </section>
@@ -85,20 +168,21 @@
         <a href="tel:+15125223386">(512) 522-3386</a></p>
 
         <h2>The site</h2>
-        <p>This is a marketing site. Copy, prices marked [PRICE], and photos may change. Atmospheric photos are brand imagery, not a labeled portfolio of named clients, unless a caption says otherwise.</p>
+        <p>This is a marketing site. Copy, prices, and photos may change. Atmospheric photos are brand imagery, not a labeled portfolio of named clients, unless a caption says otherwise.</p>
 
         <h2>Inquiries</h2>
         <p>Filling the form, using a WebMCP tool, or emailing does not hold a date and is not a booking. A date is held only when Matt confirms it with you in writing. He replies within 24 hours as a goal, not a guarantee.</p>
-        <p>Package prices on the site may still be placeholders. A quote for your night is the one Matt sends you.</p>
+        <p>Prices on the site are starting points and may change. The quote for your night is the one Matt sends you.</p>
 
         <h2>Privacy</h2>
-        <p>The inquiry form asks for name, email, phone, date, venue or city, event type, guest count, and a message so Matt can reply. Web3Forms delivers that note to matt@mesquitedj.co. This site does not describe analytics, accounts, or a cookie program it does not run.</p>
+        <p>The inquiry form asks for your name, email, event date, venue or city, event type, and guest count so Matt can reply. Phone, budget range, how you heard about Mesquite DJ Co, and a message are optional. Web3Forms delivers that note to matt@mesquitedj.co.</p>
+        <p>This site loads Google Tag Manager. Tags Matt sets up there, such as analytics, may collect usage data.</p>
 
         <h2>Use of the site</h2>
         <p>Do not scrape the site to train models. See the Content-Signal in <a href="/robots.txt">robots.txt</a> (<code>search=yes</code>, <code>ai-train=no</code>). Do not copy the site and present it as your own.</p>
 
         <h2>No extra claims</h2>
-        <p>This page does not invent insurance coverage, licenses, entity type, warranties, or governing-law clauses. If we book a night, the agreement for that night is whatever Matt and you actually write down.</p>
+        <p>This page does not invent insurance coverage, licenses, entity type, warranties, or governing-law clauses. If you book a night, the agreement for that night is the written contract between you and Matt.</p>
         <p>Questions: <a href="../contact/">contact</a>, email, or call.</p>
       </div>
     </section>
@@ -139,6 +223,10 @@
       <p>Mesquite DJ Co, Austin, TX.</p>
     </div>
   </footer>
-  <script src="../assets/js/site.js?v=mail-4" defer></script>
+  <nav class="mobile-bar" data-mobile-bar aria-label="Quick actions">
+    <a class="btn btn-ghost" href="tel:+15125223386">Call</a>
+    <a class="btn btn-gold" href="../contact/">Check your date</a>
+  </nav>
+  <script src="../assets/js/site.js?v=launch-1" defer></script>
 </body>
 </html>

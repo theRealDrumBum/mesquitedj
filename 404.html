@@ -3,9 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T4FC52QW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <title>Page not found | Mesquite DJ Co</title>
   <meta name="description" content="That page is missing. Head home or check your date with Mesquite DJ Co.">
   <meta name="robots" content="noindex">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mesquite DJ Co">
+  <meta property="og:title" content="Page not found | Mesquite DJ Co">
+  <meta property="og:description" content="That page is missing. Head home or check your date with Mesquite DJ Co.">
+  <meta property="og:image" content="https://mesquitedj.co/assets/images/og.jpg">
+  <meta property="og:image:alt" content="Bride in white rhinestone cowboy boots dancing with a groom under string lights at a Texas Hill Country wedding">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16.png">
@@ -13,14 +25,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Marcellus&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=photos-1">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=launch-1">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header is-fixed" data-header>
     <div class="header-inner">
       <a class="logo" href="/">
-        <img class="logo-mark" src="/assets/logos/header-lockup.png" width="1100" height="330" alt="Mesquite DJ Co">
+        <picture>
+          <source type="image/webp" srcset="/assets/logos/header-lockup-660.webp">
+          <img class="logo-mark" src="/assets/logos/header-lockup.png" width="1100" height="330" alt="Mesquite DJ Co">
+        </picture>
       </a>
       <a class="nav-cta" href="/contact/">Check your date</a>
     </div>
@@ -68,5 +83,9 @@
       <p>Mesquite DJ Co, Austin, TX.</p>
     </div>
   </footer>
+  <nav class="mobile-bar" data-mobile-bar aria-label="Quick actions">
+    <a class="btn btn-ghost" href="tel:+15125223386">Call</a>
+    <a class="btn btn-gold" href="/contact/">Check your date</a>
+  </nav>
 </body>
 </html>

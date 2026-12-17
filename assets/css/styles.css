@@ -538,6 +538,17 @@ p {
   max-width: 14ch;
 }
 
+/* Keyword line that sits directly under the slogan H1. */
+.hero-sub {
+  margin: -0.3rem 0 0.9rem;
+  max-width: 36rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2.1vw, 1.3rem);
+  line-height: 1.4;
+  color: var(--champagne);
+  text-shadow: 0 2px 20px rgba(10, 8, 6, 0.55);
+}
+
 @media (min-width: 960px) {
   .hero-grid {
     grid-template-columns: 1.15fr 0.85fr;
@@ -582,6 +593,13 @@ p {
 .date-card .field-label,
 .check-band .form .field-label {
   color: var(--champagne);
+}
+
+.field-label .optional {
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  opacity: 0.8;
 }
 
 .check-band .form .field-error {
@@ -835,6 +853,10 @@ p {
   overflow: hidden;
 }
 
+.frame-note {
+  margin: 0.6rem 0 0;
+}
+
 .band-dark {
   background: var(--charcoal);
   color: var(--ivory);
@@ -905,6 +927,40 @@ p {
   color: var(--gold-bright);
 }
 
+.package .price .from {
+  display: block;
+  margin-bottom: 0.1rem;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.package.featured .price .from {
+  color: var(--muted-light);
+}
+
+.package-meta {
+  margin: -0.35rem 0 0.8rem;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.package-badge {
+  align-self: flex-start;
+  margin: 0 0 0.7rem;
+  padding: 0.22rem 0.7rem;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--charcoal);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
 .package ul {
   margin: 0 0 1.2rem;
   padding-left: 1.1rem;
@@ -913,6 +969,10 @@ p {
 
 .package li {
   margin: 0.3rem 0;
+}
+
+.package > p:last-child {
+  margin-bottom: 0;
 }
 
 .addon-list {
@@ -931,66 +991,92 @@ p {
   border-bottom: 1px solid var(--line-soft);
 }
 
-/* Reviews / placeholders */
+.addon-list li span {
+  flex: 1;
+}
+
+.addon-list li strong {
+  max-width: 55%;
+  text-align: right;
+}
+
+/* What every booking comes with */
+
+.assure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.1rem 1.5rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.assure-list li {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.98rem;
+}
+
+.assure-list li span {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--gold-deep);
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.band-dark .assure-list li span {
+  color: var(--gold);
+}
+
+.assure-note {
+  margin: 1.5rem 0 0;
+}
+
+.band-dark a:hover {
+  color: var(--gold-bright);
+}
+
+/* Reviews */
 
 .review-grid {
   display: grid;
   gap: 1rem;
 }
 
-.review,
-.ph-frame,
-.ph-portrait {
+.review {
+  display: flex;
+  flex-direction: column;
   background: var(--white);
-  border: 1px dashed var(--gold-deep);
+  border: 1px solid var(--line-soft);
   border-radius: var(--radius);
-  padding: 1.2rem;
+  padding: 1.4rem 1.35rem 1.2rem;
   margin: 0;
   width: 100%;
 }
 
-.review q,
-.ph-kicker {
+.review q {
   display: block;
+  flex: 1;
   font-family: var(--font-display);
-  font-size: 1.35rem;
-  line-height: 1.3;
-  margin-bottom: 0.6rem;
+  font-size: 1.15rem;
+  line-height: 1.45;
+  margin-bottom: 1rem;
 }
 
-.ph-photo {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 4 / 3;
-  background:
-    linear-gradient(180deg, rgba(22, 19, 16, 0.04), rgba(22, 19, 16, 0.1)),
-    repeating-linear-gradient(
-      -45deg,
-      transparent,
-      transparent 12px,
-      rgba(201, 163, 90, 0.08) 12px,
-      rgba(201, 163, 90, 0.08) 13px
-    );
-  color: var(--gold-deep);
-  font-weight: 650;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-size: 0.85rem;
-  border-radius: 8px;
-  margin-bottom: 0.75rem;
-}
-
-.ph-portrait {
-  min-height: 22rem;
-  display: grid;
-  place-items: center;
-  text-align: center;
-}
-
-.ph-caption {
-  margin: 0;
+.review footer {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: 0.86rem;
+}
+
+.review footer strong {
+  display: block;
+  color: var(--ink);
+  font-size: 0.98rem;
 }
 
 /* FAQ */
@@ -1191,7 +1277,11 @@ p {
 
   .split.two,
   .check-layout,
-  .faq-grid {
+  .faq-grid,
+  .step-grid.four,
+  .package-grid.two,
+  .package-grid.four,
+  .assure-list {
     grid-template-columns: 1fr 1fr;
   }
 
@@ -1201,8 +1291,18 @@ p {
 }
 
 @media (min-width: 960px) {
-  .card-grid.four {
+  .card-grid.four,
+  .step-grid.four,
+  .package-grid.four {
     grid-template-columns: repeat(4, 1fr);
+  }
+
+  .assure-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .assure-list.five {
+    grid-template-columns: repeat(5, 1fr);
   }
 
   .gallery-grid {
@@ -1394,6 +1494,50 @@ address.nap p {
   }
 }
 
+/* Sticky call and check-date bar. Phones and small tablets only. */
+
+.mobile-bar {
+  display: none;
+}
+
+@media (max-width: 879px) {
+  .mobile-bar {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 38;
+    display: grid;
+    grid-template-columns: 1fr 1.7fr;
+    gap: 0.6rem;
+    padding: 0.6rem 0.8rem calc(0.6rem + env(safe-area-inset-bottom, 0px));
+    background: rgba(16, 14, 12, 0.96);
+    border-top: 1px solid rgba(201, 163, 90, 0.3);
+    transition: transform var(--ease), visibility 0s;
+  }
+
+  .mobile-bar .btn {
+    width: 100%;
+    min-height: 2.85rem;
+  }
+
+  .mobile-bar .btn:hover {
+    transform: none;
+  }
+
+  /* Slides away while an inquiry form is on screen or being typed in,
+     so it never sits on top of the send button. */
+  .mobile-bar.is-hidden,
+  .mobile-bar.is-typing {
+    transform: translateY(110%);
+    visibility: hidden;
+    transition: transform var(--ease), visibility 0s linear 220ms;
+  }
+
+  /* Room under the footer so the bar never covers the last line. */
+  .site-footer {
+    padding-bottom: calc(5.6rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 /* Motion */
 
 .reveal {
@@ -1417,7 +1561,10 @@ address.nap p {
   }
 
   .reveal,
-  .btn {
+  .btn,
+  .mobile-bar,
+  .mobile-bar.is-hidden,
+  .mobile-bar.is-typing {
     animation: none;
     transition: none;
   }
@@ -1445,6 +1592,7 @@ address.nap p {
   .date-card,
   .check-band,
   .btn,
+  .mobile-bar,
   .site-footer nav {
     display: none !important;
   }

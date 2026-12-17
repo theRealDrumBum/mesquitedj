@@ -3,6 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T4FC52QW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <title>Wedding and Event Gallery | Mesquite DJ Co</title>
   <meta name="description" content="Real photos from past weddings and events with Mesquite DJ Co in Austin. Dance floors, the booth, and the rig.">
   <link rel="canonical" href="https://mesquitedj.co/gallery/">
@@ -13,7 +19,7 @@
   <meta property="og:description" content="Real photos from past weddings and events with Mesquite DJ Co. Dance floors, the booth, and the rig.">
   <meta property="og:url" content="https://mesquitedj.co/gallery/">
   <meta property="og:image" content="https://mesquitedj.co/assets/images/og.jpg">
-  <meta property="og:image:alt" content="Packed dance floor with hands in the air">
+  <meta property="og:image:alt" content="Bride in white rhinestone cowboy boots dancing with a groom under string lights at a Texas Hill Country wedding">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
   <meta property="og:image:type" content="image/jpeg">
@@ -22,7 +28,7 @@
   <meta name="twitter:title" content="Wedding and Event Gallery | Mesquite DJ Co">
   <meta name="twitter:description" content="Real photos from past weddings and events. Dance floors, the booth, and the rig.">
   <meta name="twitter:image" content="https://mesquitedj.co/assets/images/og.jpg">
-  <meta name="twitter:image:alt" content="Packed dance floor with hands in the air">
+  <meta name="twitter:image:alt" content="Bride in white rhinestone cowboy boots dancing with a groom under string lights at a Texas Hill Country wedding">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16.png">
@@ -30,48 +36,71 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Marcellus&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=photos-1">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=launch-1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": ["LocalBusiness", "EntertainmentBusiness"],
-    "@id": "https://mesquitedj.co/#business",
-    "name": "Mesquite DJ Co",
-    "alternateName": "Reformed Rocker Productions",
-    "description": "Wedding and party DJ in Austin, Texas. Country, EDM, and West Coast Swing. First dance lessons and choreography.",
-    "url": "https://mesquitedj.co/gallery/",
-    "image": "https://mesquitedj.co/assets/images/og.jpg",
-    "logo": "https://mesquitedj.co/assets/icons/avatar-512.png",
-    "email": "matt@mesquitedj.co",
-    "telephone": "+1-512-522-3386",
-    "priceRange": "$$",
-    "slogan": "Boots on the floor. Hands in the air.",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Austin",
-      "addressRegion": "TX",
-      "addressCountry": "US"
-    },
-    "areaServed": [
-      { "@type": "City", "name": "Austin" },
-      { "@type": "AdministrativeArea", "name": "Texas Hill Country" },
-      { "@type": "City", "name": "San Antonio" },
-      { "@type": "City", "name": "Dallas" }
-    ],
-    "founder": { "@type": "Person", "name": "Matt Ward" },
-    "knowsAbout": ["Wedding DJ", "Country music", "EDM", "West Coast Swing", "First dance lessons"],
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "telephone": "+1-512-522-3386",
-      "email": "matt@mesquitedj.co",
-      "contactType": "customer service",
-      "areaServed": "US",
-      "availableLanguage": "English"
-    },
-    "sameAs": [
-      "https://www.instagram.com/mesquitedjco/",
-      "PLACEHOLDER_NOT_LIVE: Facebook page URL. See copy/social-profiles.txt.",
-      "PLACEHOLDER_NOT_LIVE: Google Business Profile URL. See copy/social-profiles.txt."
+    "@graph": [
+      {
+        "@type": [
+          "LocalBusiness",
+          "ProfessionalService",
+          "EntertainmentBusiness"
+        ],
+        "@id": "https://mesquitedj.co/#business",
+        "name": "Mesquite DJ Co",
+        "alternateName": "Reformed Rocker Productions",
+        "description": "Country wedding DJ in Austin and the Texas Hill Country. Country, EDM, West Coast Swing, Top 40, and party classics. First dance lessons and choreography.",
+        "url": "https://mesquitedj.co/",
+        "image": "https://mesquitedj.co/assets/images/og.jpg",
+        "logo": "https://mesquitedj.co/assets/icons/avatar-512.png",
+        "email": "matt@mesquitedj.co",
+        "telephone": "+1-512-522-3386",
+        "priceRange": "$$",
+        "slogan": "Boots on the floor. Hands in the air.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Austin",
+          "addressRegion": "TX",
+          "addressCountry": "US"
+        },
+        "areaServed": [
+          {
+            "@type": "City",
+            "name": "Austin"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Texas Hill Country"
+          }
+        ],
+        "founder": {
+          "@type": "Person",
+          "@id": "https://mesquitedj.co/about/#person",
+          "name": "Matt Ward"
+        },
+        "knowsAbout": [
+          "Wedding DJ",
+          "Wedding MC",
+          "Country music",
+          "EDM",
+          "West Coast Swing",
+          "Top 40",
+          "Party classics",
+          "First dance lessons"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+1-512-522-3386",
+          "email": "matt@mesquitedj.co",
+          "contactType": "customer service",
+          "areaServed": "US",
+          "availableLanguage": "English"
+        },
+        "sameAs": [
+          "https://www.instagram.com/mesquitedjco/"
+        ]
+      }
     ]
   }
   </script>
@@ -81,7 +110,10 @@
   <header class="site-header" data-header>
     <div class="header-inner">
       <a class="logo" href="../">
-        <img class="logo-mark" src="../assets/logos/header-lockup.png" width="1100" height="330" alt="Mesquite DJ Co">
+        <picture>
+          <source type="image/webp" srcset="../assets/logos/header-lockup-660.webp">
+          <img class="logo-mark" src="../assets/logos/header-lockup.png" width="1100" height="330" alt="Mesquite DJ Co">
+        </picture>
       </a>
       <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav class="site-nav" id="site-nav" data-nav aria-label="Primary">
@@ -102,13 +134,15 @@
     <section class="hero page-hero">
       <div class="hero-media">
         <picture>
-          <source type="image/webp" srcset="../assets/images/events/couples-under-string-lights.webp">
+          <source type="image/webp" media="(max-width: 700px)" srcset="../assets/images/heroes/couples-under-string-lights-800.webp">
+          <source type="image/webp" srcset="../assets/images/heroes/couples-under-string-lights.webp">
           <img src="../assets/images/events/couples-under-string-lights.jpg" width="1024" height="768" alt="Couples dancing in boots and cowboy hats under string lights in an open-air pavilion" fetchpriority="high">
         </picture>
       </div>
       <div class="container">
         <p class="eyebrow">Past nights</p>
         <h1>Nights on the <em>floor</em>.</h1>
+        <p class="hero-sub">Real wedding and event DJ photos from Austin and the Hill Country.</p>
         <p class="lede">Real photos from weddings and events I have played. No stock crowds. No staged floors.</p>
       </div>
     </section>
@@ -126,56 +160,56 @@
           <figure class="shot" data-event-kind="floor">
             <picture>
               <source type="image/webp" srcset="../assets/images/events/hands-up-from-the-booth.webp">
-              <img src="../assets/images/events/hands-up-from-the-booth.jpg" width="1024" height="768" alt="Guests dancing with their arms raised in a white brick room washed in pink light, seen from behind the DJ booth">
+              <img src="../assets/images/events/hands-up-from-the-booth.jpg" width="1024" height="768" alt="Guests dancing with their arms raised in a white brick room washed in pink light, seen from behind the DJ booth" loading="lazy" decoding="async">
             </picture>
             <figcaption><strong>Hands in the air</strong>The view from the booth with the floor full.</figcaption>
           </figure>
           <figure class="shot" data-event-kind="booth">
             <picture>
               <source type="image/webp" srcset="../assets/images/events/booth-mid-night.webp">
-              <img src="../assets/images/events/booth-mid-night.jpg" width="768" height="1024" alt="DJ controller, laptop, and lighting pad in a white booth, with guests posing on the dance floor behind" loading="lazy">
+              <img src="../assets/images/events/booth-mid-night.jpg" width="768" height="1024" alt="DJ controller, laptop, and lighting pad in a white booth, with guests posing on the dance floor behind" loading="lazy" decoding="async">
             </picture>
             <figcaption><strong>The booth</strong>Controller, laptop, and lighting control, all within reach.</figcaption>
           </figure>
           <figure class="shot" data-event-kind="floor">
             <picture>
               <source type="image/webp" srcset="../assets/images/events/couples-under-string-lights.webp">
-              <img src="../assets/images/events/couples-under-string-lights.jpg" width="1024" height="768" alt="Couples dancing in boots and cowboy hats under string lights and chandeliers in an open-air pavilion">
+              <img src="../assets/images/events/couples-under-string-lights.jpg" width="1024" height="768" alt="Couples dancing in boots and cowboy hats under string lights and chandeliers in an open-air pavilion" loading="lazy" decoding="async">
             </picture>
             <figcaption><strong>Couples on the floor</strong>Boots, hats, and string lights in an open-air pavilion.</figcaption>
           </figure>
           <figure class="shot" data-event-kind="ceremony">
             <picture>
               <source type="image/webp" srcset="../assets/images/events/ceremony-under-the-trees.webp">
-              <img src="../assets/images/events/ceremony-under-the-trees.jpg" width="1024" height="682" alt="Outdoor wedding ceremony under large trees, the couple raising their joined hands at a draped wooden arbor while seated guests look on" loading="lazy">
+              <img src="../assets/images/events/ceremony-under-the-trees.jpg" width="1024" height="682" alt="Outdoor wedding ceremony under large trees, the couple raising their joined hands at a draped wooden arbor while seated guests look on" loading="lazy" decoding="async">
             </picture>
             <figcaption><strong>Ceremony</strong>Cheers for the couple under the trees. Photo: Pearce Ward Photography.</figcaption>
           </figure>
           <figure class="shot" data-event-kind="booth">
             <picture>
               <source type="image/webp" srcset="../assets/images/events/hands-on-the-decks.webp">
-              <img src="../assets/images/events/hands-on-the-decks.jpg" width="1024" height="682" alt="Close view of hands working a DJ controller beside a laptop and lighting pad" loading="lazy">
+              <img src="../assets/images/events/hands-on-the-decks.jpg" width="1024" height="682" alt="Close view of hands working a DJ controller beside a laptop and lighting pad" loading="lazy" decoding="async">
             </picture>
             <figcaption><strong>On the decks</strong>Hands on the controller, mid-set.</figcaption>
           </figure>
           <figure class="shot" data-event-kind="floor">
             <picture>
               <source type="image/webp" srcset="../assets/images/events/line-dance-at-dusk.webp">
-              <img src="../assets/images/events/line-dance-at-dusk.jpg" width="1024" height="620" alt="Guests in dresses and boots line dancing outdoors at dusk under strings of lights" loading="lazy">
+              <img src="../assets/images/events/line-dance-at-dusk.jpg" width="1024" height="620" alt="Guests in dresses and boots line dancing outdoors at dusk under strings of lights" loading="lazy" decoding="async">
             </picture>
             <figcaption><strong>Line dance at dusk</strong>Rows of guests dancing outside under the lights.</figcaption>
           </figure>
           <figure class="shot" data-event-kind="booth">
             <picture>
               <source type="image/webp" srcset="../assets/images/events/booth-and-towers.webp">
-              <img src="../assets/images/events/booth-and-towers.jpg" width="500" height="375" alt="White DJ booth flanked by two white towers topped with moving-head lights, set up in a rustic open-air pavilion" loading="lazy">
+              <img src="../assets/images/events/booth-and-towers.jpg" width="500" height="375" alt="White DJ booth flanked by two white towers topped with moving-head lights, set up in a rustic open-air pavilion" loading="lazy" decoding="async">
             </picture>
             <figcaption><strong>The setup</strong>Booth, light towers, and moving heads, ready before guests arrive.</figcaption>
           </figure>
           <figure class="shot" data-event-kind="booth">
             <picture>
               <source type="image/webp" srcset="../assets/images/events/behind-the-booth.webp">
-              <img src="../assets/images/events/behind-the-booth.jpg" width="1024" height="768" alt="A DJ in a suit at the booth under blue and purple light, laptop open, guests dancing in the background" loading="lazy">
+              <img src="../assets/images/events/behind-the-booth.jpg" width="1024" height="768" alt="A DJ in a suit at the booth under blue and purple light, laptop open, guests dancing in the background" loading="lazy" decoding="async">
             </picture>
             <figcaption><strong>Behind the booth</strong>Blue and purple wash while the floor moves.</figcaption>
           </figure>
@@ -201,7 +235,7 @@
             <div class="form-fields form-grid two">
               <div class="field"><label class="field-label" for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required><p class="field-error">Please add your name.</p></div>
               <div class="field"><label class="field-label" for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><p class="field-error">Please add a valid email.</p></div>
-              <div class="field"><label class="field-label" for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" required><p class="field-error">Please add a phone number with at least 10 digits.</p></div>
+              <div class="field"><label class="field-label" for="phone">Phone <span class="optional">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel"><p class="field-error">That number looks short. Use at least 10 digits, or leave it blank.</p></div>
               <div class="field"><label class="field-label" for="event-date">Event date</label><input id="event-date" name="event-date" type="date" required><p class="field-error">Please choose a date from today forward.</p></div>
               <div class="field"><label class="field-label" for="venue">Venue or city</label><input id="venue" name="venue" type="text" required><p class="field-error">Please add a venue or city.</p></div>
               <div class="field">
@@ -218,7 +252,19 @@
                 <p class="field-error">Please choose an event type.</p>
               </div>
               <div class="field"><label class="field-label" for="guest-count">Guest count</label><input id="guest-count" name="guest-count" type="number" min="1" required><p class="field-error">Please add a guest count of 1 or more.</p></div>
-              <div class="field" style="grid-column: 1 / -1;"><label class="field-label" for="message">Message</label><textarea id="message" name="message" rows="4" required></textarea><p class="field-error">Please add a short note about the night.</p></div>
+              <div class="field">
+                <label class="field-label" for="budget">Budget range <span class="optional">(optional)</span></label>
+                <select id="budget" name="budget">
+                  <option value="">Choose one</option>
+                  <option>$1,500-$2,000</option>
+                  <option>$2,000-$2,500</option>
+                  <option>$2,500-$3,500</option>
+                  <option>$3,500+</option>
+                  <option>Not sure</option>
+                </select>
+              </div>
+              <div class="field" style="grid-column: 1 / -1;"><label class="field-label" for="heard-from">How did you hear about Mesquite DJ Co? <span class="optional">(optional)</span></label><input id="heard-from" name="heard-from" type="text" autocomplete="off"></div>
+              <div class="field" style="grid-column: 1 / -1;"><label class="field-label" for="message">Message <span class="optional">(optional)</span></label><textarea id="message" name="message" rows="4"></textarea></div>
               <div style="grid-column: 1 / -1;"><button class="btn btn-gold" type="submit">Send inquiry</button><p class="small-print" data-form-status hidden></p></div>
             </div>
             <div class="form-success" data-success tabindex="-1"><h3>I got it.</h3><p>I will write you back within 24 hours to talk through the date and the night you want.</p></div>
@@ -260,6 +306,10 @@
       <p>Mesquite DJ Co, Austin, TX.</p>
     </div>
   </footer>
-  <script src="../assets/js/site.js?v=mail-4" defer></script>
+  <nav class="mobile-bar" data-mobile-bar aria-label="Quick actions">
+    <a class="btn btn-ghost" href="tel:+15125223386">Call</a>
+    <a class="btn btn-gold" href="#check-date">Check your date</a>
+  </nav>
+  <script src="../assets/js/site.js?v=launch-1" defer></script>
 </body>
 </html>

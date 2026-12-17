@@ -2,7 +2,7 @@ SHARED
 ======
 
 Brand: Mesquite DJ Co
-Owner: Matt Ward
+Owner: Matt Ward (DJs as DJ Warden)
 Tagline: Boots on the floor. Hands in the air.
 City: Austin, TX
 
@@ -10,10 +10,18 @@ Nav: Home | Weddings | Parties | Lessons | Gallery | About | Check your date
 
 Footer also: Contact | Terms
 
-Social profile URLs: see copy/social-profiles.txt (Instagram is live, the rest are placeholders)
+Social profile URLs: see copy/social-profiles.txt (Instagram is live, the rest are not live yet)
 
-Former name (About and footer only, never the hero):
+Former name (About, footer, and the Home reviews note, never the hero):
 Mesquite DJ Co was formerly Reformed Rocker Productions.
+
+Genres (same list, same order, everywhere):
+country, EDM, West Coast Swing, Top 40, and party classics
+
+Voice:
+First person, Matt. "I", not "we". Use "we" only after my partner has been introduced in that section
+(first dance lessons), or when a customer is speaking (FAQ questions, reviews).
+Partner name is not on the site yet. Add it when provided. Do not invent one.
 
 Footer contact:
 Mesquite DJ Co
@@ -26,8 +34,15 @@ I reply within 24 hours.
 Service area:
 Austin and the Hill Country first. San Antonio and Dallas by request.
 
+Sticky mobile bar (phones and small tablets only):
+Call | Check your date
+
 Form fields:
-name, email, phone, event date, venue/city, event type, guest count, message
+Required: name, email, event date, venue/city, event type, guest count
+Optional: phone, budget range, how did you hear about Mesquite DJ Co, message
+
+Budget range choices:
+$1,500-$2,000, $2,000-$2,500, $2,500-$3,500, $3,500+, Not sure
 
 Event types:
 Country wedding, Wedding, Private party, Corporate, Holiday party, Other
@@ -38,3 +53,39 @@ I got it. I will write you back within 24 hours to talk through the date and the
 Check-date band:
 Check your date
 Send the night. I will tell you if I am open.
+
+Every booking:
+- Contract: Every booking gets a written contract.
+- Backup gear: Backup gear comes to every event.
+- Setup and teardown: Setup and teardown are included.
+- Travel: Wedding packages include travel within 50 miles of Austin. Beyond that it is quoted, starting at $1.50 per mile round trip.
+- Reply: My goal is to answer every inquiry within 24 hours.
+- Retainer and balance (Weddings and Contact): A 30% retainer reserves the date. The balance is due 14 days before the event.
+
+PRICES (keep every page, copy file, Markdown twin, and llms.txt on these exact numbers)
+---------------------------------------------------------------------------------------
+
+Wedding packages:
+Reception | From $1,795 | Up to 5 hours
+Full Wedding Day | From $2,495 | Up to 6 hours | Most popular
+Signature | From $3,295 | Up to 7 hours
+
+Wedding add-ons:
+Ceremony sound only | $400
+Extra hour | $250
+Uplighting upgrade | $350
+First dance lesson, single session | $150
+First dance package, 3 sessions with choreography | $395
+Wedding party or parent dance coaching session | $150
+Travel beyond 50 miles from Austin | Quoted, starting at $1.50 per mile round trip
+
+Lessons:
+Single session | $150
+First dance package, 3 sessions | $395
+Full choreographed routine, 4 sessions, edited music cut included | $595
+Party and parent coaching | $150 per session
+
+Parties:
+Private parties and EDM birthdays | From $895 for up to 4 hours | $200 per extra hour
+Corporate and holiday events | From $1,295 for up to 4 hours | $250 per extra hour
+Friday and Sunday dates may price lower than peak Saturdays.

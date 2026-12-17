@@ -6,11 +6,15 @@ Meta: Check date availability with Mesquite DJ Co, Austin wedding and party DJ. 
 
 Headline: Check your date.
 
+Keyword line (directly under the headline):
+Book a wedding or party DJ in Austin and the Texas Hill Country.
+
 Lead:
 Tell me the night, the room, and the kind of event. I will write you back within 24 hours.
 
 Service area:
-Austin and the Hill Country first. San Antonio and Dallas by request.
+Austin and the Hill Country first. San Antonio and Dallas by request. If the date is open, the next step is a call about music, timeline, and whether lessons belong in the plan.
+Home turf covers Round Rock, Cedar Park, Georgetown, Leander, Liberty Hill, Pflugerville, Hutto, Dripping Springs, Kyle, Buda, and New Braunfels.
 
 Visible contact:
 Mesquite DJ Co
@@ -19,5 +23,18 @@ Austin, Texas
 matt@mesquitedj.co
 Instagram @mesquitedjco  https://www.instagram.com/mesquitedjco/
 
+See weddings, parties, and lessons for how a night is built and what it starts at.
+
 Form fields:
-Name, email, phone, event date, venue or city, event type, guest count, message.
+Required: name, email, event date, venue or city, event type, guest count.
+Optional: phone, budget range, how did you hear about Mesquite DJ Co, message.
+Budget range choices: $1,500-$2,000 | $2,000-$2,500 | $2,500-$3,500 | $3,500+ | Not sure
+
+Booking (How booking works.):
+- Retainer and balance: A 30% retainer reserves the date. The balance is due 14 days before the event.
+- Contract: Every booking gets a written contract.
+- Backup gear: Backup gear comes to every event.
+- Setup and teardown: Setup and teardown are included.
+- Travel: Wedding packages include travel within 50 miles of Austin. Beyond that it is quoted, starting at $1.50 per mile round trip.
+- Reply: My goal is to answer every inquiry within 24 hours.
+Insurance: nothing is published. If a venue asks for a certificate and a policy is in place, add one true line. Until then, no claim.
