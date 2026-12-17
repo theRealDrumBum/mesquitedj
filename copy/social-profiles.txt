@@ -1,23 +1,26 @@
 SOCIAL AND DIRECTORY PROFILE URLS
 =================================
 
-JSON-LD sameAs on the live HTML pages is a placeholder until Matt pastes
-real, live profile URLs. The strings currently in schema are marked
-PLACEHOLDER_NOT_LIVE on purpose. They are not Instagram, Facebook, or
-Google listings. Do not invent profile URLs. Do not publish a guess.
+Instagram is live: @mesquitedjco. It is in every page's JSON-LD sameAs,
+in the footer, on Contact, and under the Gallery photos.
+
+Facebook and Google Business are still placeholders in JSON-LD sameAs
+until Matt pastes real, live profile URLs. Those strings are marked
+PLACEHOLDER_NOT_LIVE on purpose. They are not real listings. Do not
+invent profile URLs. Do not publish a guess.
 
 When you have a live URL:
 
 1. Paste it in the matching blank below.
 2. Replace the matching PLACEHOLDER_NOT_LIVE string in every page's
    JSON-LD sameAs array (search the repo for PLACEHOLDER_NOT_LIVE).
-3. You can also add a visible footer icon later. Schema first is enough.
+3. Add a visible footer link the way Instagram is done.
 
-Required if the profile exists (used in sameAs today as placeholders):
+Required if the profile exists:
 
-  Instagram:
-    [INSTAGRAM_URL]
-    Example shape once live: https://www.instagram.com/yourhandle/
+  Instagram (live):
+    https://www.instagram.com/mesquitedjco/
+    Handle: @mesquitedjco
 
   Facebook:
     [FACEBOOK_URL]

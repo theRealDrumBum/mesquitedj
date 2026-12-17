@@ -21,5 +21,6 @@ Pro audio and lighting. The booth should sound clean and look warm, not like a r
 - [Terms](https://mesquitedj.co/terms/)
 - Email: <matt@mesquitedj.co>
 - Phone: (512) 522-3386
+- Instagram: [@mesquitedjco](https://www.instagram.com/mesquitedjco/)
 
-Photos of Matt and the booth are marked placeholders on the HTML page until real photos exist. Do not use a generated lookalike.
+The booth photos on the HTML page are real. More are in the [Gallery](https://mesquitedj.co/gallery/).

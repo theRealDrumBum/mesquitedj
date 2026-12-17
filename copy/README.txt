@@ -14,10 +14,9 @@ Placeholders you should replace with real facts, never invented ones:
 
   [PRICE]
   [REVIEW 1] [REVIEW 2] [REVIEW 3]
-  [PHOTO: MATT WARD]
-  [PHOTO 1] through [PHOTO 14] on the Gallery page
-  [EVENT TYPE]
-  [VENUE / CITY]
+
+Gallery and About photos are real now. They live in assets/images/events/.
+Captions are in copy/gallery.txt.
 
 Live contact (do not revert to placeholders):
   Phone (512) 522-3386, tel:+15125223386
@@ -25,8 +24,9 @@ Live contact (do not revert to placeholders):
   Canonical domain https://mesquitedj.co
 
 Social / directory URLs (Instagram, Facebook, Google Business, and others)
-live in copy/social-profiles.txt. JSON-LD sameAs is PLACEHOLDER_NOT_LIVE
-until those are filled. Do not invent live profile URLs.
+live in copy/social-profiles.txt. Instagram is live (@mesquitedjco). The
+other JSON-LD sameAs entries are PLACEHOLDER_NOT_LIVE until they are
+filled. Do not invent live profile URLs.
 
 Site terms: copy/terms.txt and terms/index.html.
 

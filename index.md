@@ -7,6 +7,7 @@ Austin wedding and party DJ. Country, EDM, and West Coast Swing. First dance les
 - Website: <https://mesquitedj.co/>
 - Email: <matt@mesquitedj.co>
 - Phone: (512) 522-3386
+- Instagram: [@mesquitedjco](https://www.instagram.com/mesquitedjco/)
 - Owner: Matt Ward
 - Formerly: Reformed Rocker Productions
 
@@ -26,7 +27,7 @@ Agents: use the WebMCP tools `check_date` and `send_inquiry` on the HTML site. F
 - [Weddings](https://mesquitedj.co/weddings/)
 - [Parties and corporate](https://mesquitedj.co/parties/)
 - [First dance lessons](https://mesquitedj.co/lessons/)
-- [Gallery](https://mesquitedj.co/gallery/) (placeholders until real photos are added)
+- [Gallery](https://mesquitedj.co/gallery/)
 - [About](https://mesquitedj.co/about/)
 - [Contact](https://mesquitedj.co/contact/)
 - [Terms](https://mesquitedj.co/terms/)

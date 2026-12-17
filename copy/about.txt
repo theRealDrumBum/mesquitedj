@@ -18,6 +18,7 @@ I am a competitive country and West Coast Swing dancer. I used to run Austin Cou
 Gear:
 Pro audio and lighting. The booth should sound clean and look warm, not like a rental pile.
 
-Photos:
-[PHOTO: MATT WARD] marked placeholder. Do not use a generated lookalike.
-[PHOTO: GEAR] marked placeholder.
+Photos (real, in assets/images/events/):
+Story: behind-the-booth. At the booth under blue and purple light.
+Gear: booth-mid-night. Controller, laptop, and lighting pad.
+Do not use a generated lookalike of Matt.

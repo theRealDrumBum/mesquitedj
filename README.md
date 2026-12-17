@@ -24,7 +24,7 @@ index.md                   Markdown twin (also about/, contact/, weddings/, ...)
 weddings/index.html
 parties/index.html         Private parties, holiday, corporate
 lessons/index.html         First dance lessons
-gallery/index.html         14 past-event photo placeholders
+gallery/index.html         Real past-event photos with filters
 about/index.html
 contact/index.html         Full booking form
 terms/index.html           Plain site terms (not a booking contract)
@@ -37,12 +37,13 @@ llms.txt                   Plain facts for AI / chat crawlers
 assets/css/styles.css      All design tokens, layout, themes
 assets/js/site.js          Nav, date min, validation, inquiry submit, WebMCP tools
 assets/images/             Atmospheric photos (jpg + webp)
+assets/images/events/      Real event photos (jpg + webp)
 assets/icons/              Favicon, apple touch icon, and avatars
 assets/logos/              Header lockup and source logo files
-inquiry.php                Booking form mailer to matt@mesquitedj.co
-mail-config.example.php    SMTP settings template. Copy to mail-config.php on the server.
+inquiry.php                Older SMTP mailer. The forms no longer post to it.
+mail-config.example.php    SMTP settings template for inquiry.php. Unused by the forms.
 copy/                      Editable copy source (plain text)
-copy/social-profiles.txt   Instagram / Facebook / Google Business URLs to fill
+copy/social-profiles.txt   Instagram (live), Facebook / Google Business URLs to fill
 ```
 
 Nav: Home, Weddings, Parties, Lessons, Gallery, About, Check your date. Footer also links Contact and Terms.
@@ -64,16 +65,13 @@ Never invent client names, venues, awards, or years.
 | --- | --- |
 | `[PRICE]` | `weddings/index.html` packages and add-ons |
 | `[REVIEW 1]` `[REVIEW 2]` `[REVIEW 3]` | Home |
-| `[PHOTO: MATT WARD]` `[PHOTO: GEAR]` | About |
-| `[PHOTO 1]` through `[PHOTO 14]` | Gallery |
-| `[EVENT TYPE]` `[VENUE / CITY]` | Gallery captions |
-| Inquiry mail | `inquiry.php` sends to `matt@mesquitedj.co` with the server file `mail-config.php` |
-| `PLACEHOLDER_NOT_LIVE` sameAs | JSON-LD social/directory URLs. Fill from `copy/social-profiles.txt`. Do not invent live profile URLs. |
+| `PLACEHOLDER_NOT_LIVE` sameAs | JSON-LD Facebook and Google Business URLs. Fill from `copy/social-profiles.txt`. Do not invent live profile URLs. Instagram is already live. |
 
 Live contact (already in footer, Contact, schema, and `llms.txt`):
 
 - Email: `matt@mesquitedj.co`
 - Phone: `(512) 522-3386` (Google Voice), `tel:+15125223386`
+- Instagram: `@mesquitedjco`, `https://www.instagram.com/mesquitedjco/` (footer, Contact, Gallery, JSON-LD `sameAs`)
 - Reply: within 24 hours
 
 Former name (About story and footer only, never the hero): "Mesquite DJ Co was formerly Reformed Rocker Productions."
@@ -84,17 +82,20 @@ Wedding package and add-on prices are `[PRICE]` on `weddings/index.html` and in 
 
 ## Photos
 
-Atmospheric images live in `assets/images/`. Prefer a `.webp` plus `.jpg` fallback (already wired with `<picture>`).
+Atmospheric images live in `assets/images/`. Real event photos live in `assets/images/events/`. Prefer a `.webp` plus `.jpg` fallback (already wired with `<picture>`).
 
-- Hero, dance floor, ceremony, cocktail, booth, venue lights: lifestyle brand images. They are not labeled as named past clients.
-- About Matt: keep the marked `[PHOTO: MATT WARD]` block until you have a real photo. Do not drop in a generated lookalike.
-- Gallery: replace each `[PHOTO n]` frame with a real event photo. Keep captions honest.
+- Hero, dance floor, ceremony, cocktail, venue lights: lifestyle brand images. They are not labeled as named past clients.
+- Real photos are used in the Gallery, both About frames, the Gallery and Contact heroes, the Weddings MC section, and the Home "Why Matt" section.
+- About Matt: do not drop in a generated lookalike.
+- Gallery: each photo is a `<figure class="shot">` with `data-event-kind` set to `floor`, `booth`, or `ceremony` for the filter buttons. To add one, copy a figure, point it at the new files, and set real `width` and `height`. Keep captions honest. File names and captions do not name clients or venues.
 
 Men in cowboy boots should wear full-length jeans or dress pants, never shorts. Jeans should cover the boot shafts, not bunch high on the calf. Bride images should show white cowboy boots with a little rhinestone sparkle. On first-dance photos, the gown should drape over the boot shafts so only the toe shows.
 
 ## Booking form
 
-Every full form sends the note to `matt@mesquitedj.co` through FormSubmit. The site deploys from Git, so the form does not depend on a server password file. The page shows “I got it” only when FormSubmit returns `success` of `true` or `"true"`. Any other response, including HTTP 200 with `success: "false"`, leaves the form filled in and shows an error. The first FormSubmit send asks `matt@` to click Activate Form.
+Every full form sends the note to `matt@mesquitedj.co` through [Web3Forms](https://web3forms.com). The browser posts straight to `https://api.web3forms.com/submit`, so nothing depends on PHP, SMTP, or a server password file. The page shows “I got it” only when Web3Forms returns `success: true`. Any other response leaves the form filled in and shows an error.
+
+The Web3Forms access key is the hidden `access_key` input in each of the seven forms. It is a public alias for the inbox, not a password, and it is safe to commit. To change it, create a form at web3forms.com with `matt@mesquitedj.co` as the recipient, then search-replace the key across the HTML files. If the key is missing or malformed the forms show the send error without calling Web3Forms. The free plan allows 250 inquiries a month. Web3Forms only accepts posts from a browser, so test from the page, not with curl.
 
 Fields: name, email, phone, event date, venue/city, event type, guest count, message. Native date picker. Client-side validation. Honeypot field `_gotcha`.
 
@@ -129,7 +130,7 @@ Paid ads are not required. Organic search and AI/chat discovery are the plan.
 
 ## Hostinger
 
-No Node, no npm, no database. Static files plus `inquiry.php`. Hostinger still honors `.htaccess` for headers and content negotiation.
+No Node, no npm, no database. Static files. Hostinger still honors `.htaccess` for headers and content negotiation.
 
 ### Hidden files (required)
 
@@ -153,8 +154,8 @@ If File Manager still blocks the folder, create `.well-known/mcp/` by hand and u
 1. In hPanel, point **mesquitedj.co** at the site (apex). Add a `www` CNAME or alias only if you will 301 it to the apex.
 2. Upload everything in this folder into `public_html`, including `.htaccess` and `.well-known/`.
 3. Turn on SSL, then uncomment the HTTPS and www-to-apex rewrite in `.htaccess` (leave `RewriteEngine On` as it already is; that engine is also used for Markdown negotiation).
-4. Send a test from `/contact/`. If FormSubmit asks for activation, open that message at `matt@mesquitedj.co`, click Activate Form, then send the test again. Confirm the page shows “I got it” only after that successful send, and check the inbox and spam.
-5. Paste live Instagram / Facebook / Google Business URLs into `copy/social-profiles.txt` and replace `PLACEHOLDER_NOT_LIVE` in JSON-LD. Do not invent profiles.
+4. Send a test from `/contact/` in a browser. Confirm the page shows “I got it” and the note arrives at `matt@mesquitedj.co`. Check spam on the first send.
+5. Paste live Facebook / Google Business URLs into `copy/social-profiles.txt` and replace `PLACEHOLDER_NOT_LIVE` in JSON-LD. Do not invent profiles. Instagram is already in.
 6. Test in a browser: `/`, `/about/`, `/contact/`, `/terms/`.
 7. Test with curl (from your machine, after DNS and SSL):
 

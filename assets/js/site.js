@@ -128,8 +128,17 @@
     }
   }
 
+  // Web3Forms relays each inquiry to matt@mesquitedj.co. The access key is a
+  // public alias for that inbox, not a password, so it lives in the page HTML.
+  var INQUIRY_ENDPOINT = "https://api.web3forms.com/submit";
+  var SEND_FAILED = "Something did not send. Your note is still here. Email me at matt@mesquitedj.co or try again.";
+
+  function accessKeyOk(value) {
+    return /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(value);
+  }
+
   function deliveryConfirmed(data) {
-    return !!(data && (data.success === true || data.success === "true"));
+    return !!(data && data.success === true);
   }
 
   document.querySelectorAll("form[data-booking]").forEach(function (form) {
@@ -150,11 +159,16 @@
         showFormError(form, submit, submitLabel, "Something did not send. Email me at matt@mesquitedj.co or try again.");
         return;
       }
+      var accessKey = ((form.querySelector('[name="access_key"]') || {}).value || "").trim();
+      if (!accessKeyOk(accessKey)) {
+        showFormError(form, submit, submitLabel, SEND_FAILED);
+        return;
+      }
       if (status) {
         status.hidden = false;
         status.classList.remove("is-error");
         status.removeAttribute("role");
-        status.textContent = "Sending your inquiry. This can take a minute.";
+        status.textContent = "Sending your inquiry.";
       }
       if (submit) {
         submit.disabled = true;
@@ -163,6 +177,8 @@
 
       var email = (form.querySelector('[name="email"]') || {}).value || "";
       var payload = {
+        access_key: accessKey,
+        subject: (form.querySelector('[name="subject"]') || {}).value || "Mesquite DJ Co date inquiry",
         name: (form.querySelector('[name="name"]') || {}).value || "",
         email: email,
         phone: (form.querySelector('[name="phone"]') || {}).value || "",
@@ -171,17 +187,12 @@
         event_type: (form.querySelector('[name="event-type"]') || {}).value || "",
         guest_count: (form.querySelector('[name="guest-count"]') || {}).value || "",
         message: (form.querySelector('[name="message"]') || {}).value || "",
-        _subject: (form.querySelector('[name="_subject"]') || {}).value || "Mesquite DJ Co date inquiry",
-        _replyto: email,
-        _template: "table",
-        _captcha: "false",
-        _honey: "",
       };
 
       var controller = typeof AbortController === "function" ? new AbortController() : null;
-      var timer = controller ? window.setTimeout(function () { controller.abort(); }, 90000) : null;
+      var timer = controller ? window.setTimeout(function () { controller.abort(); }, 20000) : null;
 
-      fetch("https://formsubmit.co/ajax/matt@mesquitedj.co", {
+      fetch(INQUIRY_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload),
@@ -192,25 +203,15 @@
             var data = null;
             try { data = JSON.parse(text); } catch (err) { data = null; }
             if (!res.ok || !deliveryConfirmed(data)) {
-              var fail = new Error("submit failed");
-              fail.formMessage = data && data.message ? String(data.message) : "";
-              throw fail;
+              throw new Error("submit failed");
             }
             if (timer) window.clearTimeout(timer);
             successBox(form);
           });
         })
-        .catch(function (err) {
+        .catch(function () {
           if (timer) window.clearTimeout(timer);
-          var activation = err && err.formMessage && /activat/i.test(err.formMessage);
-          showFormError(
-            form,
-            submit,
-            submitLabel,
-            activation
-              ? "This did not send. Check matt@mesquitedj.co for an Activate Form email, including spam, click that link, then send again."
-              : "Something did not send. Your note is still here. Email me at matt@mesquitedj.co or try again."
-          );
+          showFormError(form, submit, submitLabel, SEND_FAILED);
         });
     });
   });

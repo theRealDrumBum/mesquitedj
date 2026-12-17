@@ -10,7 +10,7 @@ Nav: Home | Weddings | Parties | Lessons | Gallery | About | Check your date
 
 Footer also: Contact | Terms
 
-Social profile URLs: see copy/social-profiles.txt (placeholders until live)
+Social profile URLs: see copy/social-profiles.txt (Instagram is live, the rest are placeholders)
 
 Former name (About and footer only, never the hero):
 Mesquite DJ Co was formerly Reformed Rocker Productions.
@@ -20,6 +20,7 @@ Mesquite DJ Co
 Austin, Texas
 (512) 522-3386
 matt@mesquitedj.co
+Instagram @mesquitedjco  https://www.instagram.com/mesquitedjco/
 I reply within 24 hours.
 
 Service area:
