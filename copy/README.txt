@@ -23,3 +23,5 @@ Placeholders you should replace with real facts, never invented ones:
   [VENUE / CITY]
 
 Do not invent client names, venues, awards, or years.
+
+Bride photos: white cowboy boots with a little rhinestone sparkle. Men in boots wear full-length jeans or dress pants, never shorts.
