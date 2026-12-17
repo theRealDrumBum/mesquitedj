@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Marcellus&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/styles.css?v=mail-3">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -396,8 +396,12 @@
           <p class="small-print">About Matt: <a href="about/">About</a>. Write or call: <a href="contact/">Contact</a>. Site terms: <a href="terms/">Terms</a>.</p>
         </div>
         <div class="form-wrap" id="booking-form">
-          <form class="form light-success" data-booking action="/inquiry.php" method="post" novalidate toolname="send_inquiry" tooldescription="Start a booking inquiry with Mesquite DJ Co. Fills the form. Does not send until a person submits.">
+          <form class="form light-success" data-booking action="https://formsubmit.co/matt@mesquitedj.co" method="post" novalidate toolname="send_inquiry" tooldescription="Start a booking inquiry with Mesquite DJ Co. Fills the form. Does not send until a person submits.">
             <input type="hidden" name="_subject" value="Mesquite DJ Co date inquiry">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_honey" value="">
+            <input type="hidden" name="_next" value="https://mesquitedj.co/contact/">
             <p class="hp" aria-hidden="true"><label>Leave blank <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
             <div class="form-fields">
               <div class="form-grid two">
@@ -495,6 +499,6 @@
       <p>Mesquite DJ Co, Austin, TX. Atmospheric photos on this site are brand imagery, not a labeled portfolio of named clients.</p>
     </div>
   </footer>
-  <script src="assets/js/site.js?v=mail-2" defer></script>
+  <script src="assets/js/site.js?v=mail-3" defer></script>
 </body>
 </html>

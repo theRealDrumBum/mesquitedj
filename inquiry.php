@@ -261,6 +261,9 @@ $body = "New date inquiry from mesquitedj.co\n\n"
 
 set_time_limit(40);
 
+// The live forms deliver through FormSubmit in the browser. This endpoint
+// stays available for a direct post, and it must not report success unless
+// mail was actually accepted.
 $sent = deliver_inquiry($subject, $body, $name, $email);
 if (!$sent) {
     respond(502, ['ok' => false, 'error' => 'mail']);

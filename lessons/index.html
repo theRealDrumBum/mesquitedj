@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Marcellus&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=mail-3">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -157,8 +157,12 @@
           <p class="lede">Lessons can stand alone or sit next to DJ work. I reply within 24 hours.</p>
         </div>
         <div class="form-wrap">
-          <form class="form" data-booking action="/inquiry.php" method="post" novalidate toolname="send_inquiry" tooldescription="Start a booking inquiry with Mesquite DJ Co. Fills the form. Does not send until a person submits.">
+          <form class="form" data-booking action="https://formsubmit.co/matt@mesquitedj.co" method="post" novalidate toolname="send_inquiry" tooldescription="Start a booking inquiry with Mesquite DJ Co. Fills the form. Does not send until a person submits.">
             <input type="hidden" name="_subject" value="Mesquite DJ Co lesson inquiry">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_honey" value="">
+            <input type="hidden" name="_next" value="https://mesquitedj.co/contact/">
             <p class="hp" aria-hidden="true"><label>Leave blank <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
             <div class="form-fields form-grid two">
               <div class="field"><label class="field-label" for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required><p class="field-error">Please add your name.</p></div>
@@ -221,6 +225,6 @@
       <p>Mesquite DJ Co, Austin, TX.</p>
     </div>
   </footer>
-  <script src="../assets/js/site.js?v=mail-2" defer></script>
+  <script src="../assets/js/site.js?v=mail-3" defer></script>
 </body>
 </html>

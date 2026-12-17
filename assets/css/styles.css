@@ -1284,6 +1284,17 @@ address.nap p {
   color: var(--muted);
 }
 
+[data-form-status].is-error {
+  color: var(--danger);
+  font-weight: 600;
+  margin-top: 0.75rem;
+}
+
+.band-dark [data-form-status].is-error,
+.form.light-success [data-form-status].is-error {
+  color: var(--danger);
+}
+
 .band-dark .small-print {
   color: var(--muted-light);
 }

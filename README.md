@@ -94,7 +94,7 @@ Men in cowboy boots should wear full-length jeans or dress pants, never shorts. 
 
 ## Booking form
 
-Every full form posts to `/inquiry.php`. That script delivers the note to `matt@mesquitedj.co` through Google Workspace SMTP. This host cannot open the domain MX on port 25, and Hostinger `mail()` can report success while dropping a message addressed to the same domain. Copy `mail-config.example.php` to `mail-config.php` on the server and put a Google app password in it. The form reports success only after Gmail accepts the message. `mail-config.php` stays off git.
+Every full form sends the note to `matt@mesquitedj.co` through FormSubmit. The site deploys from Git, so the form does not depend on a server password file. The page shows “I got it” only when FormSubmit returns `success` of `true` or `"true"`. Any other response, including HTTP 200 with `success: "false"`, leaves the form filled in and shows an error. The first FormSubmit send asks `matt@` to click Activate Form.
 
 Fields: name, email, phone, event date, venue/city, event type, guest count, message. Native date picker. Client-side validation. Honeypot field `_gotcha`.
 
@@ -153,7 +153,7 @@ If File Manager still blocks the folder, create `.well-known/mcp/` by hand and u
 1. In hPanel, point **mesquitedj.co** at the site (apex). Add a `www` CNAME or alias only if you will 301 it to the apex.
 2. Upload everything in this folder into `public_html`, including `.htaccess` and `.well-known/`.
 3. Turn on SSL, then uncomment the HTTPS and www-to-apex rewrite in `.htaccess` (leave `RewriteEngine On` as it already is; that engine is also used for Markdown negotiation).
-4. In Google Account security, turn on 2-Step Verification for `matt@` and create an app password. Copy `mail-config.example.php` to `public_html/mail-config.php` and put that app password in it. Then send a test from `/contact/` and check `matt@`, including spam.
+4. Send a test from `/contact/`. If FormSubmit asks for activation, open that message at `matt@mesquitedj.co`, click Activate Form, then send the test again. Confirm the page shows “I got it” only after that successful send, and check the inbox and spam.
 5. Paste live Instagram / Facebook / Google Business URLs into `copy/social-profiles.txt` and replace `PLACEHOLDER_NOT_LIVE` in JSON-LD. Do not invent profiles.
 6. Test in a browser: `/`, `/about/`, `/contact/`, `/terms/`.
 7. Test with curl (from your machine, after DNS and SSL):
