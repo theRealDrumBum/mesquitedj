@@ -39,8 +39,9 @@ assets/js/site.js          Nav, date min, validation, inquiry submit, WebMCP too
 assets/images/             Atmospheric photos (jpg + webp)
 assets/icons/              Favicon, apple touch icon, and avatars
 assets/logos/              Header lockup and source logo files
-inquiry.php                Booking form mailer to matt@mesquitedj.co
-mail-config.example.php    SMTP settings template. Copy to mail-config.php on the server.
+inquiry.php                Validates the form, then posts to the Apps Script web app
+inquiry-config.php         Committed Apps Script URL (placeholder until you deploy)
+apps-script/Code.gs        Paste this into Google Apps Script as matt@
 copy/                      Editable copy source (plain text)
 copy/social-profiles.txt   Instagram / Facebook / Google Business URLs to fill
 ```
@@ -67,7 +68,7 @@ Never invent client names, venues, awards, or years.
 | `[PHOTO: MATT WARD]` `[PHOTO: GEAR]` | About |
 | `[PHOTO 1]` through `[PHOTO 14]` | Gallery |
 | `[EVENT TYPE]` `[VENUE / CITY]` | Gallery captions |
-| Inquiry mail | `inquiry.php` sends to `matt@mesquitedj.co` with the server file `mail-config.php` |
+| Inquiry mail | `inquiry.php` posts to a Google Apps Script web app that emails `matt@mesquitedj.co`. Put the `/exec` URL in `inquiry-config.php` and commit it. |
 | `PLACEHOLDER_NOT_LIVE` sameAs | JSON-LD social/directory URLs. Fill from `copy/social-profiles.txt`. Do not invent live profile URLs. |
 
 Live contact (already in footer, Contact, schema, and `llms.txt`):
@@ -94,11 +95,50 @@ Men in cowboy boots should wear full-length jeans or dress pants, never shorts. 
 
 ## Booking form
 
-Every full form sends the note to `matt@mesquitedj.co` through FormSubmit. The site deploys from Git, so the form does not depend on a server password file. The page shows “I got it” only when FormSubmit returns `success` of `true` or `"true"`. Any other response, including HTTP 200 with `success: "false"`, leaves the form filled in and shows an error. The first FormSubmit send asks `matt@` to click Activate Form.
+Every full form posts to `/inquiry.php`. That script validates the fields, then POSTs JSON to a Google Apps Script web app. The script, running as `matt@mesquitedj.co`, emails the note to that inbox. The page shows “I got it” only when `/inquiry.php` returns `{"ok":true}` after the Apps Script accepts the send. Any other response leaves the form filled in and shows an error. The site deploys from Git only. No Hostinger password file.
 
 Fields: name, email, phone, event date, venue/city, event type, guest count, message. Native date picker. Client-side validation. Honeypot field `_gotcha`.
 
 The Home hero card is a short form (date, type, venue). It copies those values into the full form on the same page, or sends them to Contact if JavaScript is off.
+
+Hostinger `mail()`, outbound port 25, FormSubmit, and a server-only `mail-config.php` are not used. Those paths either drop mail for this Google Workspace domain or need a file that Git deploys never write.
+
+### Create the Apps Script (once)
+
+Sign in to Google as **matt@mesquitedj.co**. The script must send from that mailbox.
+
+1. Open [script.google.com](https://script.google.com).
+2. **New project**. Name it `Mesquite DJ Co inquiries`.
+3. Delete the starter `myFunction` code.
+4. Paste the full contents of `apps-script/Code.gs` from this repo.
+5. **Save** (disk icon or Ctrl/Cmd+S).
+6. **Deploy** → **New deployment**.
+7. Click the gear next to **Select type** → **Web app**.
+8. Description: `Inquiry mailer`.
+9. **Execute as:** Me (`matt@mesquitedj.co`).
+10. **Who has access:** Anyone.
+11. **Deploy**.
+12. Google asks for permission. Choose the `matt@mesquitedj.co` account → **Allow** (it needs to send email).
+13. Copy the **Web app URL**. It looks like `https://script.google.com/macros/s/AKfycb…/exec`.
+
+If you change `Code.gs` later, use **Deploy** → **Manage deployments** → the pencil → **New version**, or the live `/exec` URL keeps serving the old code.
+
+### Put the URL in Git
+
+1. Open `inquiry-config.php`.
+2. Replace `YOUR_APPS_SCRIPT_WEB_APP_URL` with the `/exec` URL from the deploy dialog. Keep the quotes.
+
+```php
+return [
+    'apps_script_url' => 'https://script.google.com/macros/s/AKfycbYOUR_ID/exec',
+];
+```
+
+3. Commit and push. Hostinger Git deploy picks it up. Do not put an app password or mailbox password in this repo.
+4. Open the `/exec` URL in a browser. You should see JSON `{"ok":false,"service":"mesquitedj-inquiry","error":"POST only"}`. If you get a Google sign-in page, the web app is not set to **Anyone**.
+5. Send a test from `/contact/`. Check `matt@mesquitedj.co`, including spam. Reply goes to the visitor.
+
+Until the placeholder is replaced, `/inquiry.php` returns 503 and the form shows an error. It does not pretend the note sent.
 
 ## Domain and SEO
 
@@ -153,7 +193,7 @@ If File Manager still blocks the folder, create `.well-known/mcp/` by hand and u
 1. In hPanel, point **mesquitedj.co** at the site (apex). Add a `www` CNAME or alias only if you will 301 it to the apex.
 2. Upload everything in this folder into `public_html`, including `.htaccess` and `.well-known/`.
 3. Turn on SSL, then uncomment the HTTPS and www-to-apex rewrite in `.htaccess` (leave `RewriteEngine On` as it already is; that engine is also used for Markdown negotiation).
-4. Send a test from `/contact/`. If FormSubmit asks for activation, open that message at `matt@mesquitedj.co`, click Activate Form, then send the test again. Confirm the page shows “I got it” only after that successful send, and check the inbox and spam.
+4. Finish the Apps Script steps under Booking form, commit the `/exec` URL in `inquiry-config.php`, then send a test from `/contact/`. Confirm the page shows “I got it” only after that successful send, and check `matt@mesquitedj.co` including spam.
 5. Paste live Instagram / Facebook / Google Business URLs into `copy/social-profiles.txt` and replace `PLACEHOLDER_NOT_LIVE` in JSON-LD. Do not invent profiles.
 6. Test in a browser: `/`, `/about/`, `/contact/`, `/terms/`.
 7. Test with curl (from your machine, after DNS and SSL):

@@ -129,7 +129,7 @@
   }
 
   function deliveryConfirmed(data) {
-    return !!(data && (data.success === true || data.success === "true"));
+    return !!(data && data.ok === true);
   }
 
   document.querySelectorAll("form[data-booking]").forEach(function (form) {
@@ -142,6 +142,7 @@
         return;
       }
 
+      var action = form.getAttribute("action") || "";
       var submit = form.querySelector('[type="submit"]');
       var status = form.querySelector("[data-form-status]");
       var submitLabel = submit ? submit.textContent : "";
@@ -150,66 +151,52 @@
         showFormError(form, submit, submitLabel, "Something did not send. Email me at matt@mesquitedj.co or try again.");
         return;
       }
+      if (!action || action.indexOf("YOUR_") !== -1) {
+        showFormError(form, submit, submitLabel, "Something did not send. Email me at matt@mesquitedj.co or try again.");
+        return;
+      }
       if (status) {
         status.hidden = false;
         status.classList.remove("is-error");
         status.removeAttribute("role");
-        status.textContent = "Sending your inquiry. This can take a minute.";
+        status.textContent = "Sending your inquiry…";
       }
       if (submit) {
         submit.disabled = true;
         submit.textContent = "Sending…";
       }
 
-      var email = (form.querySelector('[name="email"]') || {}).value || "";
-      var payload = {
-        name: (form.querySelector('[name="name"]') || {}).value || "",
-        email: email,
-        phone: (form.querySelector('[name="phone"]') || {}).value || "",
-        event_date: (form.querySelector('[name="event-date"]') || {}).value || "",
-        venue: (form.querySelector('[name="venue"]') || {}).value || "",
-        event_type: (form.querySelector('[name="event-type"]') || {}).value || "",
-        guest_count: (form.querySelector('[name="guest-count"]') || {}).value || "",
-        message: (form.querySelector('[name="message"]') || {}).value || "",
-        _subject: (form.querySelector('[name="_subject"]') || {}).value || "Mesquite DJ Co date inquiry",
-        _replyto: email,
-        _template: "table",
-        _captcha: "false",
-        _honey: "",
-      };
-
       var controller = typeof AbortController === "function" ? new AbortController() : null;
-      var timer = controller ? window.setTimeout(function () { controller.abort(); }, 90000) : null;
+      var timer = controller ? window.setTimeout(function () { controller.abort(); }, 30000) : null;
 
-      fetch("https://formsubmit.co/ajax/matt@mesquitedj.co", {
+      fetch(action, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(payload),
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
         signal: controller ? controller.signal : undefined,
       })
         .then(function (res) {
           return res.text().then(function (text) {
             var data = null;
-            try { data = JSON.parse(text); } catch (err) { data = null; }
+            try {
+              data = text ? JSON.parse(text) : null;
+            } catch (err) {
+              data = null;
+            }
             if (!res.ok || !deliveryConfirmed(data)) {
-              var fail = new Error("submit failed");
-              fail.formMessage = data && data.message ? String(data.message) : "";
-              throw fail;
+              throw new Error("submit failed");
             }
             if (timer) window.clearTimeout(timer);
             successBox(form);
           });
         })
-        .catch(function (err) {
+        .catch(function () {
           if (timer) window.clearTimeout(timer);
-          var activation = err && err.formMessage && /activat/i.test(err.formMessage);
           showFormError(
             form,
             submit,
             submitLabel,
-            activation
-              ? "This did not send. Check matt@mesquitedj.co for an Activate Form email, including spam, click that link, then send again."
-              : "Something did not send. Your note is still here. Email me at matt@mesquitedj.co or try again."
+            "Something did not send. Your note is still here. Email me at matt@mesquitedj.co or try again."
           );
         });
     });
