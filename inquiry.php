@@ -1,18 +1,19 @@
 <?php
 /**
  * Booking inquiry. Posts from the site forms land here and deliver to
- * matt@mesquitedj.co on Google Workspace.
+ * matt@mesquitedj.co through Google Workspace SMTP.
  *
- * Hostinger mail() can report success while dropping mail for this domain,
- * because the domain is on the Hostinger account and the real MX is Google.
- * FormSubmit needs an Activate Form click and often takes longer than this
- * host will wait. Delivery therefore speaks SMTP to the domain MX and only
- * reports success after that server accepts the message.
+ * This host cannot open the domain MX on port 25, Hostinger mail() can report
+ * success while dropping mail for the same domain, and FormSubmit is not a
+ * reliable handoff from this server. Authenticated SMTP on port 465 is
+ * reachable, so delivery uses that and reports success only after Gmail
+ * accepts the message.
+ *
+ * Credentials live in mail-config.php beside this file. That file is not in git.
  */
 
 const RECIPIENT = 'matt@mesquitedj.co';
-const MAIL_DOMAIN = 'mesquitedj.co';
-const FROM_ADDRESS = 'website@mesquitedj.co';
+const CONFIG_FILE = __DIR__ . '/mail-config.php';
 
 const EVENT_TYPES = [
     'Country wedding',
@@ -61,15 +62,26 @@ function header_safe(string $value): string
     return str_replace(["\r", "\n", '<', '>', '"'], '', $value);
 }
 
-function mx_hosts(): array
+function mail_config(): ?array
 {
-    $hosts = [];
-    $weights = [];
-    if (getmxrr(MAIL_DOMAIN, $hosts, $weights) && $hosts) {
-        array_multisort($weights, SORT_ASC, $hosts);
-        return $hosts;
+    if (!is_file(CONFIG_FILE)) {
+        return null;
     }
-    return ['smtp.google.com'];
+    $config = require CONFIG_FILE;
+    if (!is_array($config)) {
+        return null;
+    }
+    $user = trim((string) ($config['username'] ?? ''));
+    $pass = preg_replace('/\s+/', '', (string) ($config['password'] ?? '')) ?? '';
+    if ($user === '' || $pass === '' || $pass === 'app-password-here') {
+        return null;
+    }
+    return [
+        'host' => trim((string) ($config['host'] ?? 'smtp.gmail.com')) ?: 'smtp.gmail.com',
+        'port' => (int) ($config['port'] ?? 465) ?: 465,
+        'username' => $user,
+        'password' => $pass,
+    ];
 }
 
 function smtp_read($fp): string
@@ -104,22 +116,16 @@ function smtp_cmd($fp, string $command, array $ok): bool
     return in_array(smtp_code(smtp_read($fp)), $ok, true);
 }
 
-function smtp_deliver_one(string $host, string $subject, string $body, string $replyName, string $replyEmail): bool
+function smtp_send(array $config, string $subject, string $body, string $replyName, string $replyEmail): bool
 {
+    $target = 'ssl://' . $config['host'] . ':' . $config['port'];
     $errno = 0;
     $errstr = '';
-    $fp = @stream_socket_client(
-        'tcp://' . $host . ':25',
-        $errno,
-        $errstr,
-        12,
-        STREAM_CLIENT_CONNECT
-    );
+    $fp = @stream_socket_client($target, $errno, $errstr, 15, STREAM_CLIENT_CONNECT);
     if ($fp === false) {
         return false;
     }
-
-    stream_set_timeout($fp, 12);
+    stream_set_timeout($fp, 15);
 
     $fail = static function () use ($fp): bool {
         fclose($fp);
@@ -129,28 +135,21 @@ function smtp_deliver_one(string $host, string $subject, string $body, string $r
     if (!smtp_cmd($fp, '', [220])) {
         return $fail();
     }
-    if (!smtp_cmd($fp, 'EHLO ' . MAIL_DOMAIN, [250])) {
+    if (!smtp_cmd($fp, 'EHLO mesquitedj.co', [250])) {
+        return $fail();
+    }
+    if (!smtp_cmd($fp, 'AUTH LOGIN', [334])) {
+        return $fail();
+    }
+    if (!smtp_cmd($fp, base64_encode($config['username']), [334])) {
+        return $fail();
+    }
+    if (!smtp_cmd($fp, base64_encode($config['password']), [235])) {
         return $fail();
     }
 
-    $crypto = STREAM_CRYPTO_METHOD_TLS_CLIENT;
-    if (defined('STREAM_CRYPTO_METHOD_TLSv1_2_CLIENT')) {
-        $crypto = STREAM_CRYPTO_METHOD_TLSv1_2_CLIENT;
-        if (defined('STREAM_CRYPTO_METHOD_TLSv1_3_CLIENT')) {
-            $crypto |= STREAM_CRYPTO_METHOD_TLSv1_3_CLIENT;
-        }
-    }
-
-    if (!smtp_cmd($fp, 'STARTTLS', [220])) {
-        return $fail();
-    }
-    if (!@stream_socket_enable_crypto($fp, true, $crypto)) {
-        return $fail();
-    }
-    if (!smtp_cmd($fp, 'EHLO ' . MAIL_DOMAIN, [250])) {
-        return $fail();
-    }
-    if (!smtp_cmd($fp, 'MAIL FROM:<' . FROM_ADDRESS . '>', [250])) {
+    $from = $config['username'];
+    if (!smtp_cmd($fp, 'MAIL FROM:<' . $from . '>', [250])) {
         return $fail();
     }
     if (!smtp_cmd($fp, 'RCPT TO:<' . RECIPIENT . '>', [250, 251])) {
@@ -162,11 +161,11 @@ function smtp_deliver_one(string $host, string $subject, string $body, string $r
 
     $reply = header_safe($replyName) . ' <' . header_safe($replyEmail) . '>';
     $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
-    $messageId = sprintf('<%s@%s>', bin2hex(random_bytes(12)), MAIL_DOMAIN);
+    $messageId = sprintf('<%s@mesquitedj.co>', bin2hex(random_bytes(12)));
     $headers = [
         'Date: ' . date('r'),
         'Message-ID: ' . $messageId,
-        'From: Mesquite DJ Co <' . FROM_ADDRESS . '>',
+        'From: Mesquite DJ Co <' . $from . '>',
         'To: ' . RECIPIENT,
         'Reply-To: ' . $reply,
         'Subject: ' . $encodedSubject,
@@ -183,7 +182,7 @@ function smtp_deliver_one(string $host, string $subject, string $body, string $r
         }
     }
     $written = fwrite($fp, implode("\r\n", $lines) . "\r\n.\r\n");
-    if ($written === false || !in_array(smtp_code(smtp_read($fp)), [250], true)) {
+    if ($written === false || smtp_code(smtp_read($fp)) !== 250) {
         return $fail();
     }
 
@@ -194,12 +193,11 @@ function smtp_deliver_one(string $host, string $subject, string $body, string $r
 
 function deliver_inquiry(string $subject, string $body, string $replyName, string $replyEmail): bool
 {
-    foreach (mx_hosts() as $host) {
-        if (smtp_deliver_one($host, $subject, $body, $replyName, $replyEmail)) {
-            return true;
-        }
+    $config = mail_config();
+    if ($config === null) {
+        return false;
     }
-    return false;
+    return smtp_send($config, $subject, $body, $replyName, $replyEmail);
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {

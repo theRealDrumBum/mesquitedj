@@ -40,6 +40,7 @@ assets/images/             Atmospheric photos (jpg + webp)
 assets/icons/              Favicon, apple touch icon, and avatars
 assets/logos/              Header lockup and source logo files
 inquiry.php                Booking form mailer to matt@mesquitedj.co
+mail-config.example.php    SMTP settings template. Copy to mail-config.php on the server.
 copy/                      Editable copy source (plain text)
 copy/social-profiles.txt   Instagram / Facebook / Google Business URLs to fill
 ```
@@ -66,7 +67,7 @@ Never invent client names, venues, awards, or years.
 | `[PHOTO: MATT WARD]` `[PHOTO: GEAR]` | About |
 | `[PHOTO 1]` through `[PHOTO 14]` | Gallery |
 | `[EVENT TYPE]` `[VENUE / CITY]` | Gallery captions |
-| Inquiry mail | `inquiry.php` sends to `matt@mesquitedj.co` |
+| Inquiry mail | `inquiry.php` sends to `matt@mesquitedj.co` with the server file `mail-config.php` |
 | `PLACEHOLDER_NOT_LIVE` sameAs | JSON-LD social/directory URLs. Fill from `copy/social-profiles.txt`. Do not invent live profile URLs. |
 
 Live contact (already in footer, Contact, schema, and `llms.txt`):
@@ -93,7 +94,7 @@ Men in cowboy boots should wear full-length jeans or dress pants, never shorts. 
 
 ## Booking form
 
-Every full form posts to `/inquiry.php`. That script delivers the note to `matt@mesquitedj.co`. Mail for this domain is Google Workspace, and Hostinger `mail()` can report success while dropping a message addressed to the same domain. Delivery therefore sends the message to the domain MX (`SMTP.GOOGLE.COM`) and reports success only after Google accepts it.
+Every full form posts to `/inquiry.php`. That script delivers the note to `matt@mesquitedj.co` through Google Workspace SMTP. This host cannot open the domain MX on port 25, and Hostinger `mail()` can report success while dropping a message addressed to the same domain. Copy `mail-config.example.php` to `mail-config.php` on the server and put a Google app password in it. The form reports success only after Gmail accepts the message. `mail-config.php` stays off git.
 
 Fields: name, email, phone, event date, venue/city, event type, guest count, message. Native date picker. Client-side validation. Honeypot field `_gotcha`.
 
@@ -152,7 +153,7 @@ If File Manager still blocks the folder, create `.well-known/mcp/` by hand and u
 1. In hPanel, point **mesquitedj.co** at the site (apex). Add a `www` CNAME or alias only if you will 301 it to the apex.
 2. Upload everything in this folder into `public_html`, including `.htaccess` and `.well-known/`.
 3. Turn on SSL, then uncomment the HTTPS and www-to-apex rewrite in `.htaccess` (leave `RewriteEngine On` as it already is; that engine is also used for Markdown negotiation).
-4. Send a test from `/contact/`. Check `matt@mesquitedj.co`, including spam. The form shows success only after Google accepts the message.
+4. In Google Account security, turn on 2-Step Verification for `matt@` and create an app password. Copy `mail-config.example.php` to `public_html/mail-config.php` and put that app password in it. Then send a test from `/contact/` and check `matt@`, including spam.
 5. Paste live Instagram / Facebook / Google Business URLs into `copy/social-profiles.txt` and replace `PLACEHOLDER_NOT_LIVE` in JSON-LD. Do not invent profiles.
 6. Test in a browser: `/`, `/about/`, `/contact/`, `/terms/`.
 7. Test with curl (from your machine, after DNS and SSL):
