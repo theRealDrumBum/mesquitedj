@@ -134,7 +134,7 @@
           var status = form.querySelector("[data-form-status]");
           if (status) {
             status.hidden = false;
-            status.textContent = "Something did not send. Email me at [EMAIL] or try again.";
+            status.textContent = "Something did not send. Email me at matt@mesquitedj.co or try again.";
           }
         });
     });

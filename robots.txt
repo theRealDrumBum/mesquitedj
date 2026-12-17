@@ -1,4 +1,35 @@
+# Canonical host: https://mesquitedj.co
+# Point Search Console and Bing Webmaster at that apex. 301 www to the apex in .htaccess after SSL.
+# Plain facts for AI crawlers: /llms.txt
+
 User-agent: *
 Allow: /
 
-Sitemap: https://www.mesquitedj.com/sitemap.xml
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Anthropic-AI
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://mesquitedj.co/sitemap.xml

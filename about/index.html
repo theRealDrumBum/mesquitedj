@@ -3,20 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About Matt Ward | Mesquite DJ Co</title>
+  <title>About Matt Ward | Austin DJ | Mesquite DJ Co</title>
   <meta name="description" content="Matt Ward is the DJ behind Mesquite DJ Co in Austin, Texas. Competitive country and West Coast Swing dancer. Formerly Austin Country Dancing.">
-  <link rel="canonical" href="https://www.mesquitedj.com/about/">
+  <link rel="canonical" href="https://mesquitedj.co/about/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mesquite DJ Co">
-  <meta property="og:title" content="About Matt Ward | Mesquite DJ Co">
+  <meta property="og:title" content="About Matt Ward | Austin DJ | Mesquite DJ Co">
   <meta property="og:description" content="Matt Ward is the DJ behind Mesquite DJ Co in Austin, Texas. Competitive country and West Coast Swing dancer.">
-  <meta property="og:url" content="https://www.mesquitedj.com/about/">
-  <meta property="og:image" content="https://www.mesquitedj.com/assets/images/og.jpg">
+  <meta property="og:url" content="https://mesquitedj.co/about/">
+  <meta property="og:image" content="https://mesquitedj.co/assets/images/og.jpg">
+  <meta property="og:image:alt" content="Hill Country venue at dusk with string lights over live oaks">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="About Matt Ward | Mesquite DJ Co">
+  <meta name="twitter:title" content="About Matt Ward | Austin DJ | Mesquite DJ Co">
   <meta name="twitter:description" content="Austin DJ. Competitive country and West Coast Swing dancer.">
-  <meta name="twitter:image" content="https://www.mesquitedj.com/assets/images/og.jpg">
+  <meta name="twitter:image" content="https://mesquitedj.co/assets/images/og.jpg">
+  <meta name="twitter:image:alt" content="Hill Country venue at dusk with string lights over live oaks">
   <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,12 +30,37 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Matt Ward",
-    "jobTitle": "DJ and MC",
-    "worksFor": { "@type": "ProfessionalService", "name": "Mesquite DJ Co", "alternateName": "Reformed Rocker Productions" },
-    "address": { "@type": "PostalAddress", "addressLocality": "Austin", "addressRegion": "TX", "addressCountry": "US" },
-    "url": "https://www.mesquitedj.com/about/"
+    "@graph": [
+      {
+        "@type": ["LocalBusiness", "EntertainmentBusiness"],
+        "@id": "https://mesquitedj.co/#business",
+        "name": "Mesquite DJ Co",
+        "alternateName": "Reformed Rocker Productions",
+        "url": "https://mesquitedj.co/",
+        "image": "https://mesquitedj.co/assets/images/og.jpg",
+        "email": "matt@mesquitedj.co",
+        "telephone": "+1-512-522-3386",
+        "address": { "@type": "PostalAddress", "addressLocality": "Austin", "addressRegion": "TX", "addressCountry": "US" },
+        "areaServed": [
+          { "@type": "City", "name": "Austin" },
+          { "@type": "AdministrativeArea", "name": "Texas Hill Country" },
+          { "@type": "City", "name": "San Antonio" },
+          { "@type": "City", "name": "Dallas" }
+        ],
+        "founder": { "@id": "https://mesquitedj.co/about/#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://mesquitedj.co/about/#person",
+        "name": "Matt Ward",
+        "jobTitle": "DJ and MC",
+        "worksFor": { "@id": "https://mesquitedj.co/#business" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Austin", "addressRegion": "TX", "addressCountry": "US" },
+        "email": "matt@mesquitedj.co",
+        "telephone": "+1-512-522-3386",
+        "url": "https://mesquitedj.co/about/"
+      }
+    ]
   }
   </script>
 </head>
@@ -78,7 +108,7 @@
         <div>
           <p class="eyebrow">Story</p>
           <h2>Country-leaning. Not country-only.</h2>
-          <p>Weddings are the heart of the work. Private parties and corporate nights sit right next to them. I play EDM, country, and music for West Coast Swing, and I match the room in front of me.</p>
+          <p><a href="../weddings/">Weddings</a> are the heart of the work. <a href="../parties/">Private parties</a> and corporate nights sit right next to them. I play EDM, country, and music for West Coast Swing, and I match the room in front of me.</p>
           <p>Premium but warm. Texas flavor without the costume shop. That is the standard I hold the booth to.</p>
           <p>Mesquite DJ Co was formerly Reformed Rocker Productions.</p>
         </div>
@@ -104,7 +134,7 @@
         <div>
           <p class="eyebrow">Dance</p>
           <h2>I used to run Austin Country Dancing.</h2>
-          <p>I am a competitive country and West Coast Swing dancer. That is not a slogan. It is how I watch a room.</p>
+          <p>I am a competitive country and West Coast Swing dancer. That is not a slogan. It is how I watch a room. <a href="../lessons/">First dance lessons</a> sit next to the DJ work.</p>
           <p>I can see who is actually dancing. I know when a two-step will fill the floor, when a West Coast Swing song will light up the dancers, and when the night wants a drop.</p>
           <p class="small-print">Atmospheric image. Not a portrait of Matt.</p>
         </div>
@@ -136,7 +166,7 @@
         <div>
           <p class="eyebrow">Work together</p>
           <h2>Check your date</h2>
-          <p class="lede">Austin and the Hill Country first. San Antonio and Dallas by request. I reply at [RESPONSE TIME].</p>
+          <p class="lede">Austin and the Hill Country first. San Antonio and Dallas by request. I reply within 24 hours.</p>
         </div>
         <div class="form-wrap">
           <form class="form" data-booking action="https://formspree.io/f/YOUR_FORM_ID" method="post" novalidate>
@@ -165,7 +195,7 @@
               <div class="field" style="grid-column: 1 / -1;"><label class="field-label" for="message">Message</label><textarea id="message" name="message" rows="4" required></textarea><p class="field-error">Please add a short note about the night.</p></div>
               <div style="grid-column: 1 / -1;"><button class="btn btn-gold" type="submit">Send inquiry</button><p class="small-print" data-form-status hidden></p></div>
             </div>
-            <div class="form-success" data-success tabindex="-1"><h3>I got it.</h3><p>I will write you back at [RESPONSE TIME] to talk through the date and the night you want.</p></div>
+            <div class="form-success" data-success tabindex="-1"><h3>I got it.</h3><p>I will write you back within 24 hours to talk through the date and the night you want.</p></div>
           </form>
         </div>
       </div>
@@ -180,8 +210,13 @@
         <p class="former-name">Mesquite DJ Co was formerly Reformed Rocker Productions.</p>
       </div>
       <div>
-        <p><strong>Austin, Texas</strong></p>
-        <p>[PHONE]<br>[EMAIL]<br>Reply time: [RESPONSE TIME]</p>
+        <address class="nap">
+          <p><strong>Mesquite DJ Co</strong></p>
+          <p>Austin, Texas</p>
+          <p><a href="tel:+15125223386">(512) 522-3386</a><br>
+          <a href="mailto:matt@mesquitedj.co">matt@mesquitedj.co</a><br>
+          I reply within 24 hours.</p>
+        </address>
       </div>
       <nav aria-label="Footer">
         <p><a href="../">Home</a><br>

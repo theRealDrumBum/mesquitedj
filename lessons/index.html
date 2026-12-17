@@ -3,20 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>First Dance Lessons | Mesquite DJ Co</title>
+  <title>First Dance Lessons in Austin | Mesquite DJ Co</title>
   <meta name="description" content="First dance lessons and choreography in Austin. Simple and elegant through a full routine. Wedding party and parent dance coaching.">
-  <link rel="canonical" href="https://www.mesquitedj.com/lessons/">
+  <link rel="canonical" href="https://mesquitedj.co/lessons/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mesquite DJ Co">
-  <meta property="og:title" content="First Dance Lessons | Mesquite DJ Co">
+  <meta property="og:title" content="First Dance Lessons in Austin | Mesquite DJ Co">
   <meta property="og:description" content="First dance lessons and choreography in Austin. Simple and elegant through a full routine.">
-  <meta property="og:url" content="https://www.mesquitedj.com/lessons/">
-  <meta property="og:image" content="https://www.mesquitedj.com/assets/images/og.jpg">
+  <meta property="og:url" content="https://mesquitedj.co/lessons/">
+  <meta property="og:image" content="https://mesquitedj.co/assets/images/og.jpg">
+  <meta property="og:image:alt" content="Bride in white rhinestone cowboy boots and groom in a first dance under string lights">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="First Dance Lessons | Mesquite DJ Co">
+  <meta name="twitter:title" content="First Dance Lessons in Austin | Mesquite DJ Co">
   <meta name="twitter:description" content="First dance lessons and choreography in Austin, plus wedding party coaching.">
-  <meta name="twitter:image" content="https://www.mesquitedj.com/assets/images/og.jpg">
+  <meta name="twitter:image" content="https://mesquitedj.co/assets/images/og.jpg">
+  <meta name="twitter:image:alt" content="Bride in white rhinestone cowboy boots and groom in a first dance under string lights">
   <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,11 +30,33 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Service",
-    "name": "First dance lessons and choreography",
-    "provider": { "@type": "ProfessionalService", "name": "Mesquite DJ Co", "alternateName": "Reformed Rocker Productions" },
-    "areaServed": "Austin, TX",
-    "url": "https://www.mesquitedj.com/lessons/"
+    "@graph": [
+      {
+        "@type": ["LocalBusiness", "EntertainmentBusiness"],
+        "@id": "https://mesquitedj.co/#business",
+        "name": "Mesquite DJ Co",
+        "alternateName": "Reformed Rocker Productions",
+        "url": "https://mesquitedj.co/",
+        "image": "https://mesquitedj.co/assets/images/og.jpg",
+        "email": "matt@mesquitedj.co",
+        "telephone": "+1-512-522-3386",
+        "address": { "@type": "PostalAddress", "addressLocality": "Austin", "addressRegion": "TX", "addressCountry": "US" },
+        "areaServed": [
+          { "@type": "City", "name": "Austin" },
+          { "@type": "AdministrativeArea", "name": "Texas Hill Country" }
+        ],
+        "founder": { "@type": "Person", "name": "Matt Ward" }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://mesquitedj.co/lessons/#service",
+        "name": "First dance lessons and choreography",
+        "provider": { "@id": "https://mesquitedj.co/#business" },
+        "areaServed": "Austin, TX",
+        "url": "https://mesquitedj.co/lessons/",
+        "description": "First dance lessons and choreography in Austin. Simple and elegant through a full routine. Wedding party and parent dance coaching."
+      }
+    ]
   }
   </script>
 </head>
@@ -119,7 +146,7 @@
         <div>
           <p class="eyebrow">Start with the date</p>
           <h2>Check your date</h2>
-          <p class="lede">Lessons can stand alone or sit next to DJ work. I reply at [RESPONSE TIME].</p>
+          <p class="lede">Lessons can stand alone or sit next to DJ work. I reply within 24 hours.</p>
         </div>
         <div class="form-wrap">
           <form class="form" data-booking action="https://formspree.io/f/YOUR_FORM_ID" method="post" novalidate>
@@ -148,7 +175,7 @@
               <div class="field" style="grid-column: 1 / -1;"><label class="field-label" for="message">Message</label><textarea id="message" name="message" rows="4" required placeholder="Tell me if you want a simple first dance, a full routine, or party coaching."></textarea><p class="field-error">Please add a short note about the night.</p></div>
               <div style="grid-column: 1 / -1;"><button class="btn btn-gold" type="submit">Send inquiry</button><p class="small-print" data-form-status hidden></p></div>
             </div>
-            <div class="form-success" data-success tabindex="-1"><h3>I got it.</h3><p>I will write you back at [RESPONSE TIME] to talk through the date and the night you want.</p></div>
+            <div class="form-success" data-success tabindex="-1"><h3>I got it.</h3><p>I will write you back within 24 hours to talk through the date and the night you want.</p></div>
           </form>
         </div>
       </div>
@@ -163,8 +190,13 @@
         <p class="former-name">Mesquite DJ Co was formerly Reformed Rocker Productions.</p>
       </div>
       <div>
-        <p><strong>Austin, Texas</strong></p>
-        <p>[PHONE]<br>[EMAIL]<br>Reply time: [RESPONSE TIME]</p>
+        <address class="nap">
+          <p><strong>Mesquite DJ Co</strong></p>
+          <p>Austin, Texas</p>
+          <p><a href="tel:+15125223386">(512) 522-3386</a><br>
+          <a href="mailto:matt@mesquitedj.co">matt@mesquitedj.co</a><br>
+          I reply within 24 hours.</p>
+        </address>
       </div>
       <nav aria-label="Footer">
         <p><a href="../">Home</a><br>
