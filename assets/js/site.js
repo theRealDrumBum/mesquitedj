@@ -152,4 +152,109 @@
       });
     });
   });
+
+  // WebMCP: register tools if the browser supports them. Must never throw on
+  // pages that do not. navigator.modelContext is the assignment API; document
+  // is the current Chrome surface. Forms also use toolname / tooldescription.
+  (function registerWebMcp() {
+    var webMcpContexts = function () {
+      var list = [];
+      try {
+        if (typeof navigator !== "undefined" && navigator.modelContext) {
+          list.push(navigator.modelContext);
+        }
+      } catch (err) {}
+      try {
+        if (typeof document !== "undefined" && document.modelContext && list.indexOf(document.modelContext) === -1) {
+          list.push(document.modelContext);
+        }
+      } catch (err) {}
+      return list;
+    };
+
+    var fillNamedFields = function (root, values) {
+      Object.keys(values).forEach(function (name) {
+        if (values[name] == null || values[name] === "") return;
+        root.querySelectorAll('[name="' + name + '"]').forEach(function (el) {
+          el.value = values[name];
+        });
+      });
+    };
+
+    var applyInquiry = function (values) {
+      values = values || {};
+      var booking = document.querySelector("form[data-booking]");
+      if (booking) {
+        fillNamedFields(booking, values);
+        var wrap = document.getElementById("booking-form") || booking;
+        if (wrap && wrap.scrollIntoView) {
+          wrap.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        var nameField = booking.querySelector('[name="name"]');
+        if (nameField) nameField.focus();
+        return "Filled the inquiry form on this page. It is not sent until a person submits it. Matt replies within 24 hours at matt@mesquitedj.co or (512) 522-3386.";
+      }
+      var params = new URLSearchParams();
+      ["event-date", "event-type", "venue", "name", "email", "phone", "guest-count", "message"].forEach(function (key) {
+        if (values[key]) params.set(key, String(values[key]));
+      });
+      var qs = params.toString();
+      window.location.href = "/contact/" + (qs ? "?" + qs : "");
+      return "Opening the contact page to start an inquiry. Matt replies within 24 hours at matt@mesquitedj.co or (512) 522-3386.";
+    };
+
+    var registerOne = function (ctx, tool) {
+      if (!ctx || typeof ctx.registerTool !== "function") return;
+      try {
+        var result = ctx.registerTool(tool);
+        if (result && typeof result.catch === "function") result.catch(function () {});
+      } catch (err) {}
+    };
+
+    try {
+      var checkDateTool = {
+        name: "check_date",
+        description: "Check a date with Mesquite DJ Co, an Austin wedding and party DJ. Use when someone wants to know if a night is open.",
+        inputSchema: {
+          type: "object",
+          properties: {
+            "event-date": { type: "string", description: "Event date as YYYY-MM-DD" },
+            "event-type": { type: "string", description: "Kind of event" },
+            venue: { type: "string", description: "Venue name or city" }
+          },
+          required: ["event-date"]
+        },
+        execute: function (input) {
+          return applyInquiry(input || {});
+        }
+      };
+
+      var sendInquiryTool = {
+        name: "send_inquiry",
+        description: "Start a booking inquiry for Mesquite DJ Co. Fills the form. Does not send until a person submits.",
+        inputSchema: {
+          type: "object",
+          properties: {
+            name: { type: "string", description: "Person inquiring" },
+            email: { type: "string", description: "Reply email" },
+            phone: { type: "string", description: "Phone number" },
+            "event-date": { type: "string", description: "Event date as YYYY-MM-DD" },
+            venue: { type: "string", description: "Venue or city" },
+            "event-type": { type: "string", description: "Kind of event" },
+            "guest-count": { type: "string", description: "Approximate guest count" },
+            message: { type: "string", description: "Note about the night" }
+          },
+          required: ["event-date"]
+        },
+        execute: function (input) {
+          return applyInquiry(input || {});
+        }
+      };
+
+      webMcpContexts().forEach(function (ctx) {
+        registerOne(ctx, checkDateTool);
+        registerOne(ctx, sendInquiryTool);
+      });
+    } catch (err) {}
+  })();
 })();

@@ -1202,6 +1202,34 @@ address.nap p {
   font-size: 0.82rem;
 }
 
+.legal-nav {
+  margin: 0 0 0.5rem;
+}
+
+.prose h2 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+  margin: 2rem 0 0.6rem;
+}
+
+.prose h2:first-child {
+  margin-top: 0;
+}
+
+.prose p,
+.prose li {
+  color: var(--ink);
+}
+
+.prose ul {
+  padding-left: 1.2rem;
+}
+
+.prose code {
+  font-size: 0.9em;
+}
+
 @media (min-width: 800px) {
   .footer-grid {
     grid-template-columns: 1.4fr 1fr 1fr;

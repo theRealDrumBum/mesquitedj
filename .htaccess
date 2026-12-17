@@ -1,15 +1,51 @@
 # Hostinger Apache. Canonical host is https://mesquitedj.co (no www).
-# Uncomment after SSL is on so HTTP and www both 301 to the apex.
+#
+# Upload this file into public_html. In hPanel File Manager, turn on
+# "Show hidden files" or the leading dot hides .htaccess and .well-known.
+# After SSL is on, uncomment the HTTPS / www-to-apex block below.
 
-# RewriteEngine On
-# RewriteCond %{HTTPS} !=on [OR]
-# RewriteCond %{HTTP_HOST} ^www\.mesquitedj\.co$ [NC]
-# RewriteRule ^ https://mesquitedj.co%{REQUEST_URI} [L,R=301]
+DirectoryIndex index.html index.md
+
+<IfModule mod_mime.c>
+  AddType text/markdown;charset=utf-8 .md
+  AddType application/json .json
+  AddType text/plain .txt
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Uncomment after SSL is on so HTTP and www both 301 to the apex.
+  # RewriteCond %{HTTPS} !=on [OR]
+  # RewriteCond %{HTTP_HOST} ^www\.mesquitedj\.co$ [NC]
+  # RewriteRule ^ https://mesquitedj.co%{REQUEST_URI} [L,R=301]
+
+  # Content negotiation: serve Markdown when Accept includes text/markdown.
+  # Homepage
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteRule ^$ /index.md [T=text/markdown,E=markdown:1,L]
+
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteRule ^index\.html$ /index.md [T=text/markdown,E=markdown:1,L]
+
+  # Directory pages (about/, contact/, terms/, ...)
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.md -f
+  RewriteRule ^(.*?)/?$ $1/index.md [T=text/markdown,E=markdown:1,L]
+
+  # Bare path with a sibling .md file
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteCond %{REQUEST_URI} !\.md$ [NC]
+  RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}.md -f
+  RewriteRule ^(.*)$ $1.md [T=text/markdown,E=markdown:1,L]
+</IfModule>
 
 ErrorDocument 404 /404.html
 
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json image/svg+xml
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/markdown application/javascript application/json image/svg+xml
 </IfModule>
 
 <IfModule mod_expires.c>
@@ -24,4 +60,32 @@ ErrorDocument 404 /404.html
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # RFC 8288 Link on the homepage: llms.txt and Markdown alternate.
+  SetEnvIf Request_URI "^/$" IS_HOME
+  SetEnvIf Request_URI "^/index\.html$" IS_HOME
+  SetEnvIf Request_URI "^/index\.md$" IS_HOME
+  Header set Link "<https://mesquitedj.co/llms.txt>; rel=\"alternate describedby\"; type=\"text/plain\"; title=\"llms.txt\", <https://mesquitedj.co/index.md>; rel=\"alternate\"; type=\"text/markdown\"; title=\"Markdown\"" env=IS_HOME
+  Header append Vary Accept env=IS_HOME
+  Header append Vary Accept env=markdown
+
+  <FilesMatch "\.md$">
+    Header set Content-Type "text/markdown; charset=utf-8"
+    Header append Vary Accept
+  </FilesMatch>
+
+  # SEP-1649 MCP server card. CORS so browser agents can read it.
+  SetEnvIf Request_URI "^/\.well-known/mcp/" MCP_CARD
+  Header set Access-Control-Allow-Origin "*" env=MCP_CARD
+  Header set Access-Control-Allow-Methods "GET, OPTIONS" env=MCP_CARD
+  Header set Access-Control-Allow-Headers "Content-Type, Accept" env=MCP_CARD
+  Header set Cache-Control "public, max-age=3600" env=MCP_CARD
+
+  <Files "server-card.json">
+    Header set Content-Type "application/json; charset=utf-8"
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET, OPTIONS"
+    Header set Access-Control-Allow-Headers "Content-Type, Accept"
+    Header set Cache-Control "public, max-age=3600"
+  </Files>
 </IfModule>

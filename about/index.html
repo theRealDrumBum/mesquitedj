@@ -6,6 +6,7 @@
   <title>About Matt Ward | Austin DJ | Mesquite DJ Co</title>
   <meta name="description" content="Matt Ward is the DJ behind Mesquite DJ Co in Austin, Texas. Competitive country and West Coast Swing dancer. Formerly Austin Country Dancing.">
   <link rel="canonical" href="https://mesquitedj.co/about/">
+  <link rel="alternate" type="text/markdown" href="index.md" title="Markdown">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mesquite DJ Co">
   <meta property="og:title" content="About Matt Ward | Austin DJ | Mesquite DJ Co">
@@ -47,7 +48,12 @@
           { "@type": "City", "name": "San Antonio" },
           { "@type": "City", "name": "Dallas" }
         ],
-        "founder": { "@id": "https://mesquitedj.co/about/#person" }
+        "founder": { "@id": "https://mesquitedj.co/about/#person" },
+        "sameAs": [
+          "PLACEHOLDER_NOT_LIVE: Instagram profile URL. See copy/social-profiles.txt.",
+          "PLACEHOLDER_NOT_LIVE: Facebook page URL. See copy/social-profiles.txt.",
+          "PLACEHOLDER_NOT_LIVE: Google Business Profile URL. See copy/social-profiles.txt."
+        ]
       },
       {
         "@type": "Person",
@@ -168,7 +174,7 @@
           <p class="lede">Austin and the Hill Country first. San Antonio and Dallas by request. I reply within 24 hours.</p>
         </div>
         <div class="form-wrap">
-          <form class="form" data-booking action="https://formspree.io/f/YOUR_FORM_ID" method="post" novalidate>
+          <form class="form" data-booking action="https://formspree.io/f/YOUR_FORM_ID" method="post" novalidate toolname="send_inquiry" tooldescription="Start a booking inquiry with Mesquite DJ Co. Fills the form. Does not send until a person submits.">
             <input type="hidden" name="_subject" value="Mesquite DJ Co inquiry">
             <p class="hp" aria-hidden="true"><label>Leave blank <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
             <div class="form-fields form-grid two">
@@ -223,10 +229,14 @@
         <a href="../parties/">Parties and corporate</a><br>
         <a href="../lessons/">Dance lessons</a><br>
         <a href="../gallery/">Gallery</a><br>
-        <a href="../contact/">Check your date</a></p>
+        <a href="../contact/">Contact</a><br>
+        <a href="../terms/">Terms</a></p>
       </nav>
     </div>
-    <div class="container legal"><p>Mesquite DJ Co, Austin, TX.</p></div>
+    <div class="container legal">
+      <p class="legal-nav"><a href="./">About</a> · <a href="../contact/">Contact</a> · <a href="../terms/">Terms</a></p>
+      <p>Mesquite DJ Co, Austin, TX.</p>
+    </div>
   </footer>
   <script src="../assets/js/site.js" defer></script>
 </body>

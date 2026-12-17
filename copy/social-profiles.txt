@@ -1,0 +1,45 @@
+SOCIAL AND DIRECTORY PROFILE URLS
+=================================
+
+JSON-LD sameAs on the live HTML pages is a placeholder until Matt pastes
+real, live profile URLs. The strings currently in schema are marked
+PLACEHOLDER_NOT_LIVE on purpose. They are not Instagram, Facebook, or
+Google listings. Do not invent profile URLs. Do not publish a guess.
+
+When you have a live URL:
+
+1. Paste it in the matching blank below.
+2. Replace the matching PLACEHOLDER_NOT_LIVE string in every page's
+   JSON-LD sameAs array (search the repo for PLACEHOLDER_NOT_LIVE).
+3. You can also add a visible footer icon later. Schema first is enough.
+
+Required if the profile exists (used in sameAs today as placeholders):
+
+  Instagram:
+    [INSTAGRAM_URL]
+    Example shape once live: https://www.instagram.com/yourhandle/
+
+  Facebook:
+    [FACEBOOK_URL]
+    Example shape once live: https://www.facebook.com/yourpage/
+
+  Google Business Profile:
+    [GOOGLE_BUSINESS_URL]
+    The public Maps / Business listing URL, not the editor.
+    Example shape once live: https://maps.app.goo.gl/... or a share URL
+    from the Google Business Profile.
+
+Optional directories (add to sameAs only when the listing is live):
+
+  TikTok:          [TIKTOK_URL]
+  YouTube:         [YOUTUBE_URL]
+  The Knot:        [THE_KNOT_URL]
+  WeddingWire:     [WEDDINGWIRE_URL]
+  Yelp:            [YELP_URL]
+  LinkedIn (Matt or the business): [LINKEDIN_URL]
+
+If a network is not used, leave the blank empty and delete that
+placeholder from sameAs. An empty sameAs entry is worse than omitting it.
+
+Do not copy competitor URLs. Do not use a personal profile that is not
+the business unless you mean it.

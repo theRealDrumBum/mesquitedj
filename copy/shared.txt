@@ -8,6 +8,10 @@ City: Austin, TX
 
 Nav: Home | Weddings | Parties | Lessons | Gallery | About | Check your date
 
+Footer also: Contact | Terms
+
+Social profile URLs: see copy/social-profiles.txt (placeholders until live)
+
 Former name (About and footer only, never the hero):
 Mesquite DJ Co was formerly Reformed Rocker Productions.
 

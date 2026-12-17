@@ -6,6 +6,8 @@
   <title>Mesquite DJ Co | Wedding and Party DJ in Austin, TX</title>
   <meta name="description" content="Austin wedding and party DJ. Country, EDM, and West Coast Swing. First dance lessons. Boots on the floor. Hands in the air.">
   <link rel="canonical" href="https://mesquitedj.co/">
+  <link rel="alternate" type="text/markdown" href="index.md" title="Markdown">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mesquite DJ Co">
   <meta property="og:title" content="Mesquite DJ Co | Wedding and Party DJ in Austin, TX">
@@ -65,7 +67,12 @@
           "contactType": "customer service",
           "areaServed": "US",
           "availableLanguage": "English"
-        }
+        },
+        "sameAs": [
+          "PLACEHOLDER_NOT_LIVE: Instagram profile URL. See copy/social-profiles.txt.",
+          "PLACEHOLDER_NOT_LIVE: Facebook page URL. See copy/social-profiles.txt.",
+          "PLACEHOLDER_NOT_LIVE: Google Business Profile URL. See copy/social-profiles.txt."
+        ]
       },
       {
         "@type": "WebSite",
@@ -154,7 +161,7 @@
             <a class="btn btn-ghost" href="lessons/">First dance coaching</a>
           </div>
         </div>
-        <form class="date-card" method="get" action="contact/" data-jump-form="#booking-form">
+        <form class="date-card" method="get" action="contact/" data-jump-form="#booking-form" toolname="check_date" tooldescription="Check whether a date is open with Mesquite DJ Co and start an inquiry.">
           <h2>Check your date</h2>
           <p class="card-note">Tell me the basics and I will start your inquiry.</p>
           <div class="form-fields">
@@ -383,9 +390,10 @@
           <h2>Check your date</h2>
           <p class="lede">Austin and the Hill Country first. San Antonio and Dallas by request. I reply within 24 hours.</p>
           <p>The main styles I DJ are EDM, country, and Top 40. Tell me which night you need.</p>
+          <p class="small-print">About Matt: <a href="about/">About</a>. Write or call: <a href="contact/">Contact</a>. Site terms: <a href="terms/">Terms</a>.</p>
         </div>
         <div class="form-wrap" id="booking-form">
-          <form class="form light-success" data-booking action="https://formspree.io/f/YOUR_FORM_ID" method="post" novalidate>
+          <form class="form light-success" data-booking action="https://formspree.io/f/YOUR_FORM_ID" method="post" novalidate toolname="send_inquiry" tooldescription="Start a booking inquiry with Mesquite DJ Co. Fills the form. Does not send until a person submits.">
             <input type="hidden" name="_subject" value="Mesquite DJ Co date inquiry">
             <p class="hp" aria-hidden="true"><label>Leave blank <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
             <div class="form-fields">
@@ -475,10 +483,12 @@
         <a href="lessons/">Dance lessons</a><br>
         <a href="gallery/">Gallery</a><br>
         <a href="about/">About</a><br>
-        <a href="contact/">Check your date</a></p>
+        <a href="contact/">Contact</a><br>
+        <a href="terms/">Terms</a></p>
       </nav>
     </div>
     <div class="container legal">
+      <p class="legal-nav"><a href="about/">About</a> · <a href="contact/">Contact</a> · <a href="terms/">Terms</a></p>
       <p>Mesquite DJ Co, Austin, TX. Atmospheric photos on this site are brand imagery, not a labeled portfolio of named clients.</p>
     </div>
   </footer>
