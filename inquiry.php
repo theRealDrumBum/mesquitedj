@@ -1,13 +1,18 @@
 <?php
 /**
- * Booking inquiry. Posts from the site forms land here and email matt@mesquitedj.co.
- * Mail for this domain is Google Workspace. Hostinger mail() can report success
- * while dropping messages addressed to the same domain, so delivery goes through
- * FormSubmit, which sends the note to that inbox.
+ * Booking inquiry. Posts from the site forms land here and deliver to
+ * matt@mesquitedj.co on Google Workspace.
+ *
+ * Hostinger mail() can report success while dropping mail for this domain,
+ * because the domain is on the Hostinger account and the real MX is Google.
+ * FormSubmit needs an Activate Form click and often takes longer than this
+ * host will wait. Delivery therefore speaks SMTP to the domain MX and only
+ * reports success after that server accepts the message.
  */
 
 const RECIPIENT = 'matt@mesquitedj.co';
-const DELIVER_URL = 'https://formsubmit.co/ajax/matt@mesquitedj.co';
+const MAIL_DOMAIN = 'mesquitedj.co';
+const FROM_ADDRESS = 'website@mesquitedj.co';
 
 const EVENT_TYPES = [
     'Country wedding',
@@ -40,53 +45,6 @@ function respond(int $status, array $body): void
     echo '<!doctype html><title>Inquiry sent</title><p>Got it. I will write you back within 24 hours. <a href="/contact/">Back</a></p>';
 }
 
-function deliver_inquiry(array $fields): bool
-{
-    $payload = json_encode($fields);
-    if ($payload === false) {
-        return false;
-    }
-
-    $headers = [
-        'Content-Type: application/json',
-        'Accept: application/json',
-        'Origin: https://mesquitedj.co',
-        'Referer: https://mesquitedj.co/contact/',
-    ];
-
-    $raw = false;
-    if (function_exists('curl_init')) {
-        $ch = curl_init(DELIVER_URL);
-        curl_setopt_array($ch, [
-            CURLOPT_POST => true,
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_HTTPHEADER => $headers,
-            CURLOPT_POSTFIELDS => $payload,
-            CURLOPT_TIMEOUT => 25,
-        ]);
-        $raw = curl_exec($ch);
-        curl_close($ch);
-    } else {
-        $context = stream_context_create([
-            'http' => [
-                'method' => 'POST',
-                'header' => implode("\r\n", $headers),
-                'content' => $payload,
-                'timeout' => 25,
-                'ignore_errors' => true,
-            ],
-        ]);
-        $raw = @file_get_contents(DELIVER_URL, false, $context);
-    }
-
-    if (!is_string($raw) || $raw === '') {
-        return false;
-    }
-
-    $data = json_decode($raw, true);
-    return is_array($data) && isset($data['success']) && (string) $data['success'] === 'true';
-}
-
 function line(string $key, int $max): string
 {
     $value = isset($_POST[$key]) ? (string) $_POST[$key] : '';
@@ -96,6 +54,152 @@ function line(string $key, int $max): string
         $value = substr($value, 0, $max);
     }
     return $value;
+}
+
+function header_safe(string $value): string
+{
+    return str_replace(["\r", "\n", '<', '>', '"'], '', $value);
+}
+
+function mx_hosts(): array
+{
+    $hosts = [];
+    $weights = [];
+    if (getmxrr(MAIL_DOMAIN, $hosts, $weights) && $hosts) {
+        array_multisort($weights, SORT_ASC, $hosts);
+        return $hosts;
+    }
+    return ['smtp.google.com'];
+}
+
+function smtp_read($fp): string
+{
+    $data = '';
+    while (!feof($fp)) {
+        $line = fgets($fp, 1024);
+        if ($line === false) {
+            break;
+        }
+        $data .= $line;
+        if (isset($line[3]) && $line[3] === ' ') {
+            break;
+        }
+    }
+    return $data;
+}
+
+function smtp_code(string $response): int
+{
+    return (int) substr($response, 0, 3);
+}
+
+function smtp_cmd($fp, string $command, array $ok): bool
+{
+    if ($command !== '') {
+        $written = fwrite($fp, $command . "\r\n");
+        if ($written === false) {
+            return false;
+        }
+    }
+    return in_array(smtp_code(smtp_read($fp)), $ok, true);
+}
+
+function smtp_deliver_one(string $host, string $subject, string $body, string $replyName, string $replyEmail): bool
+{
+    $errno = 0;
+    $errstr = '';
+    $fp = @stream_socket_client(
+        'tcp://' . $host . ':25',
+        $errno,
+        $errstr,
+        12,
+        STREAM_CLIENT_CONNECT
+    );
+    if ($fp === false) {
+        return false;
+    }
+
+    stream_set_timeout($fp, 12);
+
+    $fail = static function () use ($fp): bool {
+        fclose($fp);
+        return false;
+    };
+
+    if (!smtp_cmd($fp, '', [220])) {
+        return $fail();
+    }
+    if (!smtp_cmd($fp, 'EHLO ' . MAIL_DOMAIN, [250])) {
+        return $fail();
+    }
+
+    $crypto = STREAM_CRYPTO_METHOD_TLS_CLIENT;
+    if (defined('STREAM_CRYPTO_METHOD_TLSv1_2_CLIENT')) {
+        $crypto = STREAM_CRYPTO_METHOD_TLSv1_2_CLIENT;
+        if (defined('STREAM_CRYPTO_METHOD_TLSv1_3_CLIENT')) {
+            $crypto |= STREAM_CRYPTO_METHOD_TLSv1_3_CLIENT;
+        }
+    }
+
+    if (!smtp_cmd($fp, 'STARTTLS', [220])) {
+        return $fail();
+    }
+    if (!@stream_socket_enable_crypto($fp, true, $crypto)) {
+        return $fail();
+    }
+    if (!smtp_cmd($fp, 'EHLO ' . MAIL_DOMAIN, [250])) {
+        return $fail();
+    }
+    if (!smtp_cmd($fp, 'MAIL FROM:<' . FROM_ADDRESS . '>', [250])) {
+        return $fail();
+    }
+    if (!smtp_cmd($fp, 'RCPT TO:<' . RECIPIENT . '>', [250, 251])) {
+        return $fail();
+    }
+    if (!smtp_cmd($fp, 'DATA', [354])) {
+        return $fail();
+    }
+
+    $reply = header_safe($replyName) . ' <' . header_safe($replyEmail) . '>';
+    $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
+    $messageId = sprintf('<%s@%s>', bin2hex(random_bytes(12)), MAIL_DOMAIN);
+    $headers = [
+        'Date: ' . date('r'),
+        'Message-ID: ' . $messageId,
+        'From: Mesquite DJ Co <' . FROM_ADDRESS . '>',
+        'To: ' . RECIPIENT,
+        'Reply-To: ' . $reply,
+        'Subject: ' . $encodedSubject,
+        'MIME-Version: 1.0',
+        'Content-Type: text/plain; charset=UTF-8',
+        'Content-Transfer-Encoding: 8bit',
+    ];
+
+    $payload = implode("\r\n", $headers) . "\r\n\r\n" . str_replace(["\r\n", "\r", "\n"], "\r\n", $body);
+    $lines = explode("\r\n", $payload);
+    foreach ($lines as $i => $lineText) {
+        if (isset($lineText[0]) && $lineText[0] === '.') {
+            $lines[$i] = '.' . $lineText;
+        }
+    }
+    $written = fwrite($fp, implode("\r\n", $lines) . "\r\n.\r\n");
+    if ($written === false || !in_array(smtp_code(smtp_read($fp)), [250], true)) {
+        return $fail();
+    }
+
+    smtp_cmd($fp, 'QUIT', [221, 250]);
+    fclose($fp);
+    return true;
+}
+
+function deliver_inquiry(string $subject, string $body, string $replyName, string $replyEmail): bool
+{
+    foreach (mx_hosts() as $host) {
+        if (smtp_deliver_one($host, $subject, $body, $replyName, $replyEmail)) {
+            return true;
+        }
+    }
+    return false;
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
@@ -147,21 +251,19 @@ if ($subject === '') {
     $subject = 'Mesquite DJ Co date inquiry';
 }
 
-$sent = deliver_inquiry([
-    'name' => $name,
-    'email' => $email,
-    'phone' => $phone,
-    'event_date' => $date,
-    'venue' => $venue,
-    'event_type' => $type,
-    'guest_count' => $guests,
-    'message' => $message,
-    '_subject' => $subject,
-    '_replyto' => $email,
-    '_template' => 'table',
-    '_captcha' => 'false',
-]);
+$body = "New date inquiry from mesquitedj.co\n\n"
+    . "Name: {$name}\n"
+    . "Email: {$email}\n"
+    . "Phone: {$phone}\n"
+    . "Event date: {$date}\n"
+    . "Venue or city: {$venue}\n"
+    . "Event type: {$type}\n"
+    . "Guest count: {$guests}\n\n"
+    . "Message:\n{$message}\n";
 
+set_time_limit(40);
+
+$sent = deliver_inquiry($subject, $body, $name, $email);
 if (!$sent) {
     respond(502, ['ok' => false, 'error' => 'mail']);
     exit;

@@ -93,7 +93,7 @@ Men in cowboy boots should wear full-length jeans or dress pants, never shorts. 
 
 ## Booking form
 
-Every full form posts to `/inquiry.php`. That script delivers the note to `matt@mesquitedj.co`. Mail for this domain is Google Workspace, and Hostinger `mail()` can report success while dropping a message addressed to the same domain. Delivery therefore goes through FormSubmit. The first send asks `matt@` to click Activate Form. Until that click, the site shows an error instead of a fake success.
+Every full form posts to `/inquiry.php`. That script delivers the note to `matt@mesquitedj.co`. Mail for this domain is Google Workspace, and Hostinger `mail()` can report success while dropping a message addressed to the same domain. Delivery therefore sends the message to the domain MX (`SMTP.GOOGLE.COM`) and reports success only after Google accepts it.
 
 Fields: name, email, phone, event date, venue/city, event type, guest count, message. Native date picker. Client-side validation. Honeypot field `_gotcha`.
 
@@ -152,7 +152,7 @@ If File Manager still blocks the folder, create `.well-known/mcp/` by hand and u
 1. In hPanel, point **mesquitedj.co** at the site (apex). Add a `www` CNAME or alias only if you will 301 it to the apex.
 2. Upload everything in this folder into `public_html`, including `.htaccess` and `.well-known/`.
 3. Turn on SSL, then uncomment the HTTPS and www-to-apex rewrite in `.htaccess` (leave `RewriteEngine On` as it already is; that engine is also used for Markdown negotiation).
-4. Send a test from `/contact/`. If FormSubmit asks for activation, open that message at `matt@mesquitedj.co`, click Activate Form, then send the test again. Check the inbox and spam.
+4. Send a test from `/contact/`. Check `matt@mesquitedj.co`, including spam. The form shows success only after Google accepts the message.
 5. Paste live Instagram / Facebook / Google Business URLs into `copy/social-profiles.txt` and replace `PLACEHOLDER_NOT_LIVE` in JSON-LD. Do not invent profiles.
 6. Test in a browser: `/`, `/about/`, `/contact/`, `/terms/`.
 7. Test with curl (from your machine, after DNS and SSL):

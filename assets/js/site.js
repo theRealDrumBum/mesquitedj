@@ -117,8 +117,15 @@
       var action = form.getAttribute("action") || "";
       var submit = form.querySelector('[type="submit"]');
       var status = form.querySelector("[data-form-status]");
-      if (status) status.hidden = true;
-      if (submit) submit.disabled = true;
+      var submitLabel = submit ? submit.textContent : "";
+      if (status) {
+        status.hidden = false;
+        status.textContent = "Sending your inquiry…";
+      }
+      if (submit) {
+        submit.disabled = true;
+        submit.textContent = "Sending…";
+      }
 
       fetch(action, {
         method: "POST",
@@ -132,7 +139,10 @@
           });
         })
         .catch(function () {
-          if (submit) submit.disabled = false;
+          if (submit) {
+            submit.disabled = false;
+            submit.textContent = submitLabel || "Send inquiry";
+          }
           if (status) {
             status.hidden = false;
             status.textContent = "Something did not send. Email me at matt@mesquitedj.co or try again.";
