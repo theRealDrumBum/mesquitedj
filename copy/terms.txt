@@ -31,8 +31,8 @@ night is the one Matt sends you.
 
 Privacy:
 The inquiry form asks for name, email, phone, date, venue or city, event
-type, guest count, and a message so Matt can reply. The form emails that
-note to matt@mesquitedj.co. This site does not describe analytics,
+type, guest count, and a message so Matt can reply. FormSubmit delivers
+that note to matt@mesquitedj.co. This site does not describe analytics,
 accounts, or a cookie program it does not run.
 
 Use of the site:

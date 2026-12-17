@@ -126,8 +126,10 @@
         headers: { Accept: "application/json" },
       })
         .then(function (res) {
-          if (!res.ok) throw new Error("submit failed");
-          successBox(form);
+          return res.json().then(function (data) {
+            if (!res.ok || !data || data.ok !== true) throw new Error("submit failed");
+            successBox(form);
+          });
         })
         .catch(function () {
           if (submit) submit.disabled = false;

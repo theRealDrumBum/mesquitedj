@@ -1,11 +1,13 @@
 <?php
 /**
- * Booking inquiry. Posts from the site forms land here and mail matt@mesquitedj.co.
- * Hostinger shared hosting: the mailbox must exist so PHP mail() can send as that address.
+ * Booking inquiry. Posts from the site forms land here and email matt@mesquitedj.co.
+ * Mail for this domain is Google Workspace. Hostinger mail() can report success
+ * while dropping messages addressed to the same domain, so delivery goes through
+ * FormSubmit, which sends the note to that inbox.
  */
 
 const RECIPIENT = 'matt@mesquitedj.co';
-const FROM = 'Mesquite DJ Co <matt@mesquitedj.co>';
+const DELIVER_URL = 'https://formsubmit.co/ajax/matt@mesquitedj.co';
 
 const EVENT_TYPES = [
     'Country wedding',
@@ -36,6 +38,53 @@ function respond(int $status, array $body): void
         return;
     }
     echo '<!doctype html><title>Inquiry sent</title><p>Got it. I will write you back within 24 hours. <a href="/contact/">Back</a></p>';
+}
+
+function deliver_inquiry(array $fields): bool
+{
+    $payload = json_encode($fields);
+    if ($payload === false) {
+        return false;
+    }
+
+    $headers = [
+        'Content-Type: application/json',
+        'Accept: application/json',
+        'Origin: https://mesquitedj.co',
+        'Referer: https://mesquitedj.co/contact/',
+    ];
+
+    $raw = false;
+    if (function_exists('curl_init')) {
+        $ch = curl_init(DELIVER_URL);
+        curl_setopt_array($ch, [
+            CURLOPT_POST => true,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_HTTPHEADER => $headers,
+            CURLOPT_POSTFIELDS => $payload,
+            CURLOPT_TIMEOUT => 25,
+        ]);
+        $raw = curl_exec($ch);
+        curl_close($ch);
+    } else {
+        $context = stream_context_create([
+            'http' => [
+                'method' => 'POST',
+                'header' => implode("\r\n", $headers),
+                'content' => $payload,
+                'timeout' => 25,
+                'ignore_errors' => true,
+            ],
+        ]);
+        $raw = @file_get_contents(DELIVER_URL, false, $context);
+    }
+
+    if (!is_string($raw) || $raw === '') {
+        return false;
+    }
+
+    $data = json_decode($raw, true);
+    return is_array($data) && isset($data['success']) && (string) $data['success'] === 'true';
 }
 
 function line(string $key, int $max): string
@@ -98,27 +147,23 @@ if ($subject === '') {
     $subject = 'Mesquite DJ Co date inquiry';
 }
 
-$body = "New date inquiry from mesquitedj.co\n\n"
-    . "Name: {$name}\n"
-    . "Email: {$email}\n"
-    . "Phone: {$phone}\n"
-    . "Event date: {$date}\n"
-    . "Venue or city: {$venue}\n"
-    . "Event type: {$type}\n"
-    . "Guest count: {$guests}\n\n"
-    . "Message:\n{$message}\n";
-
-$safeName = str_replace(['<', '>', '"'], '', $name);
-$headers = implode("\r\n", [
-    'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=UTF-8',
-    'From: ' . FROM,
-    'Reply-To: ' . $safeName . ' <' . $email . '>',
+$sent = deliver_inquiry([
+    'name' => $name,
+    'email' => $email,
+    'phone' => $phone,
+    'event_date' => $date,
+    'venue' => $venue,
+    'event_type' => $type,
+    'guest_count' => $guests,
+    'message' => $message,
+    '_subject' => $subject,
+    '_replyto' => $email,
+    '_template' => 'table',
+    '_captcha' => 'false',
 ]);
 
-$sent = mail(RECIPIENT, $subject, $body, $headers, '-f ' . RECIPIENT);
 if (!$sent) {
-    respond(500, ['ok' => false, 'error' => 'mail']);
+    respond(502, ['ok' => false, 'error' => 'mail']);
     exit;
 }
 
