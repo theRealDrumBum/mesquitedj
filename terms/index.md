@@ -22,7 +22,7 @@ Package prices on the site may still be placeholders. A quote for your night is 
 
 ## Privacy
 
-The inquiry form asks for name, email, phone, date, venue or city, event type, guest count, and a message so Matt can reply. When the Formspree ID is set, that third party receives the submission. This site does not describe analytics, accounts, or a cookie program it does not run.
+The inquiry form asks for name, email, phone, date, venue or city, event type, guest count, and a message so Matt can reply. The form emails that note to matt@mesquitedj.co. This site does not describe analytics, accounts, or a cookie program it does not run.
 
 ## Use of the site
 

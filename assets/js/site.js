@@ -115,15 +115,14 @@
       }
 
       var action = form.getAttribute("action") || "";
-      if (action.indexOf("YOUR_FORM_ID") !== -1) {
-        successBox(form);
-        return;
-      }
+      var submit = form.querySelector('[type="submit"]');
+      var status = form.querySelector("[data-form-status]");
+      if (status) status.hidden = true;
+      if (submit) submit.disabled = true;
 
-      var data = new FormData(form);
       fetch(action, {
         method: "POST",
-        body: data,
+        body: new FormData(form),
         headers: { Accept: "application/json" },
       })
         .then(function (res) {
@@ -131,7 +130,7 @@
           successBox(form);
         })
         .catch(function () {
-          var status = form.querySelector("[data-form-status]");
+          if (submit) submit.disabled = false;
           if (status) {
             status.hidden = false;
             status.textContent = "Something did not send. Email me at matt@mesquitedj.co or try again.";

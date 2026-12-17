@@ -35,9 +35,11 @@ llms.txt                   Plain facts for AI / chat crawlers
 .well-known/mcp/server-card.json   SEP-1649 MCP server card
 .htaccess                  Cache, 404, Markdown negotiation, Link header, HTTPS (commented)
 assets/css/styles.css      All design tokens, layout, themes
-assets/js/site.js          Nav, date min, validation, Formspree, WebMCP tools
+assets/js/site.js          Nav, date min, validation, inquiry submit, WebMCP tools
 assets/images/             Atmospheric photos (jpg + webp)
-assets/icons/              Favicon and logo SVG
+assets/icons/              Favicon, apple touch icon, and avatars
+assets/logos/              Header lockup and source logo files
+inquiry.php                Booking form mailer to matt@mesquitedj.co
 copy/                      Editable copy source (plain text)
 copy/social-profiles.txt   Instagram / Facebook / Google Business URLs to fill
 ```
@@ -64,7 +66,7 @@ Never invent client names, venues, awards, or years.
 | `[PHOTO: MATT WARD]` `[PHOTO: GEAR]` | About |
 | `[PHOTO 1]` through `[PHOTO 14]` | Gallery |
 | `[EVENT TYPE]` `[VENUE / CITY]` | Gallery captions |
-| `YOUR_FORM_ID` | Every booking form `action` |
+| Inquiry mail | `inquiry.php` sends to `matt@mesquitedj.co` |
 | `PLACEHOLDER_NOT_LIVE` sameAs | JSON-LD social/directory URLs. Fill from `copy/social-profiles.txt`. Do not invent live profile URLs. |
 
 Live contact (already in footer, Contact, schema, and `llms.txt`):
@@ -91,21 +93,11 @@ Men in cowboy boots should wear full-length jeans or dress pants, never shorts. 
 
 ## Booking form
 
-Every full form posts to:
+Every full form posts to `/inquiry.php`. That script emails `matt@mesquitedj.co` through PHP `mail()` on Hostinger. The mailbox has to exist in hPanel or the send fails and the form shows an error instead of a fake success.
 
-```
-https://formspree.io/f/YOUR_FORM_ID
-```
-
-Swap `YOUR_FORM_ID` in every HTML file that contains a `data-booking` form (Home, Weddings, Parties, Lessons, Gallery, About, Contact). Search the repo for `YOUR_FORM_ID`.
-
-Until that ID is real, the site still validates the fields and shows the success state so you can demo the form.
-
-Fields: name, email, phone, event date, venue/city, event type, guest count, message. Native date picker. Client-side validation. Honeypot field `_gotcha` for Formspree.
+Fields: name, email, phone, event date, venue/city, event type, guest count, message. Native date picker. Client-side validation. Honeypot field `_gotcha`.
 
 The Home hero card is a short form (date, type, venue). It copies those values into the full form on the same page, or sends them to Contact if JavaScript is off.
-
-Any other Formspree-style endpoint that accepts POST + FormData will work the same way. Change the `action` URL.
 
 ## Domain and SEO
 
@@ -136,7 +128,7 @@ Paid ads are not required. Organic search and AI/chat discovery are the plan.
 
 ## Hostinger
 
-No Node, no npm, no database. Static files only. Hostinger still honors `.htaccess` for headers and content negotiation.
+No Node, no npm, no database. Static files plus `inquiry.php`. Hostinger still honors `.htaccess` for headers and content negotiation.
 
 ### Hidden files (required)
 
@@ -160,7 +152,7 @@ If File Manager still blocks the folder, create `.well-known/mcp/` by hand and u
 1. In hPanel, point **mesquitedj.co** at the site (apex). Add a `www` CNAME or alias only if you will 301 it to the apex.
 2. Upload everything in this folder into `public_html`, including `.htaccess` and `.well-known/`.
 3. Turn on SSL, then uncomment the HTTPS and www-to-apex rewrite in `.htaccess` (leave `RewriteEngine On` as it already is; that engine is also used for Markdown negotiation).
-4. Set the Formspree ID (`YOUR_FORM_ID`).
+4. Confirm the mailbox `matt@mesquitedj.co` exists, then send a test from `/contact/` and check that inbox and spam.
 5. Paste live Instagram / Facebook / Google Business URLs into `copy/social-profiles.txt` and replace `PLACEHOLDER_NOT_LIVE` in JSON-LD. Do not invent profiles.
 6. Test in a browser: `/`, `/about/`, `/contact/`, `/terms/`.
 7. Test with curl (from your machine, after DNS and SSL):
