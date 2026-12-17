@@ -228,6 +228,7 @@ p {
   z-index: 40;
   height: var(--header-h);
   color: var(--ivory);
+  overflow: visible;
 }
 
 .site-header.is-fixed {
@@ -248,11 +249,26 @@ p {
 }
 
 .logo {
-  display: flex;
-  flex-direction: column;
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  display: block;
+  width: 16.5rem;
+  height: var(--header-h);
   text-decoration: none;
   line-height: 1;
   color: inherit;
+}
+
+/* The lockup is taller than the bar. It hangs over the hero
+   without growing the header or pushing the hero down. */
+.logo-mark {
+  position: absolute;
+  left: 0;
+  top: 0.2rem;
+  width: 16.5rem;
+  height: auto;
+  filter: drop-shadow(0 10px 18px rgba(8, 6, 4, 0.45));
 }
 
 .logo:hover {
@@ -290,6 +306,11 @@ p {
 .nav-toggle[aria-expanded="true"] {
   border-color: var(--gold);
   color: var(--gold-bright);
+}
+
+.site-nav {
+  position: relative;
+  z-index: 3;
 }
 
 .site-nav ul {
@@ -1213,7 +1234,23 @@ address.nap p {
 
 /* Mobile nav */
 
+@media (max-width: 1100px) {
+  .logo,
+  .logo-mark {
+    width: 13.25rem;
+  }
+}
+
 @media (max-width: 879px) {
+  .logo,
+  .logo-mark {
+    width: 11.75rem;
+  }
+
+  .logo-mark {
+    top: 0.45rem;
+  }
+
   .nav-toggle {
     display: inline-flex;
   }
