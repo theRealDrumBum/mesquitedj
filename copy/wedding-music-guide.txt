@@ -1,0 +1,20 @@
+WEDDING MUSIC GUIDE
+===================
+
+Route: /wedding-music-guide/
+Title: Austin Wedding Music Guide | Mesquite DJ Co
+Meta: Plan your ceremony, first dance, parent dances, and reception flow with Austin wedding DJ Matt Ward of Mesquite DJ Co. Country weddings for all audiences.
+Canonical: https://mesquitedj.co/wedding-music-guide/
+Updated: December 18, 2026
+
+Guide registry (source of truth for cards and future routes):
+assets/data/wedding-music-guides.json
+
+All future guide routes stay planned until published. Hub cards link to in-page anchors, never to 404s.
+
+No Spotify URLs until Matt supplies real public playlist links.
+No custom arrangement prices until Matt defines tiers.
+No equipment brands, model numbers, or insurance claims until confirmed.
+
+Heard-from tracking tip for Matt:
+When reviewing inquiries, tag ChatGPT, Google, Bing, The Knot, WeddingWire, Zola, venue, planner, and referral in CRM or spreadsheet. The form field is free text.

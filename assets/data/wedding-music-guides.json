@@ -1,0 +1,138 @@
+{
+  "updated": "2026-12-18",
+  "hub": "/wedding-music-guide/",
+  "guides": [
+    {
+      "slug": "wedding-dj-timeline",
+      "title": "What a Wedding DJ Does All Day",
+      "description": "Load-in, ceremony sound, cocktail hour, MC cues, reception flow, backup gear, and what the DJ does not own.",
+      "category": "core",
+      "status": "planned",
+      "url": "/wedding-dj-timeline/",
+      "hubAnchor": "#wedding-day-flow",
+      "spotifyUrl": null,
+      "featured": true
+    },
+    {
+      "slug": "wedding-music-curation",
+      "title": "How I Build a Wedding Dance Floor",
+      "description": "Country two-step, waltz, line dance, West Coast Swing, Top 40, throwbacks, and EDM, sequenced for the room you actually have.",
+      "category": "core",
+      "status": "planned",
+      "url": "/wedding-music-curation/",
+      "hubAnchor": "#music-curation",
+      "spotifyUrl": null,
+      "featured": true
+    },
+    {
+      "slug": "wedding-dj-equipment",
+      "title": "Equipment, Sound, Lighting, and Backup Plan",
+      "description": "Ceremony microphones, separate setups, clean presentation, dance floor lighting, and what happens if gear fails.",
+      "category": "core",
+      "status": "planned",
+      "url": "/wedding-dj-equipment/",
+      "hubAnchor": "#equipment-and-presentation",
+      "spotifyUrl": null,
+      "featured": false
+    },
+    {
+      "slug": "wedding-mc",
+      "title": "Wedding MC and Timeline Hosting",
+      "description": "Introductions, pronunciations, toast cues, cake, dances, send-off, and keeping the night moving without a radio show.",
+      "category": "core",
+      "status": "planned",
+      "url": "/wedding-mc/",
+      "hubAnchor": "#mc-and-timeline",
+      "spotifyUrl": null,
+      "featured": false
+    },
+    {
+      "slug": "first-dance-and-parent-dances",
+      "title": "First Dance and Parent Dances",
+      "description": "Song choice, timing, length, lessons, choreography, custom edits, and family dance options that fit your people.",
+      "category": "core",
+      "status": "planned",
+      "url": "/first-dance-and-parent-dances/",
+      "hubAnchor": "#first-dance-and-parent-dances",
+      "spotifyUrl": null,
+      "featured": true
+    },
+    {
+      "slug": "ceremony-music",
+      "title": "Ceremony Music and Special Cues",
+      "description": "Prelude, processional, flower girl, beer bearer, special moments, recessional, and the cues behind each one.",
+      "category": "core",
+      "status": "planned",
+      "url": "/ceremony-music/",
+      "hubAnchor": "#ceremony-music",
+      "spotifyUrl": null,
+      "featured": true
+    },
+    {
+      "slug": "first-dance-songs",
+      "title": "First Dance Songs",
+      "description": "Ideas for first dance songs. Check lyrics, length, version, and danceability before you lock one in.",
+      "category": "song-list",
+      "status": "planned",
+      "url": "/first-dance-songs/",
+      "hubAnchor": "#song-planning-checklist",
+      "spotifyUrl": null,
+      "featured": false
+    },
+    {
+      "slug": "father-daughter-dance-songs",
+      "title": "Father-Daughter Dance Songs",
+      "description": "Father-daughter dance ideas with lyric and length checks before the wedding week.",
+      "category": "song-list",
+      "status": "planned",
+      "url": "/father-daughter-dance-songs/",
+      "hubAnchor": "#song-planning-checklist",
+      "spotifyUrl": null,
+      "featured": false
+    },
+    {
+      "slug": "mother-son-dance-songs",
+      "title": "Mother-Son Dance Songs",
+      "description": "Mother-son dance ideas that fit the moment without running too long.",
+      "category": "song-list",
+      "status": "planned",
+      "url": "/mother-son-dance-songs/",
+      "hubAnchor": "#song-planning-checklist",
+      "spotifyUrl": null,
+      "featured": false
+    },
+    {
+      "slug": "wedding-processional-songs",
+      "title": "Wedding Processional Songs",
+      "description": "Processional song ideas with start points and fade points for aisle length.",
+      "category": "song-list",
+      "status": "planned",
+      "url": "/wedding-processional-songs/",
+      "hubAnchor": "#song-planning-checklist",
+      "spotifyUrl": null,
+      "featured": false
+    },
+    {
+      "slug": "wedding-recessional-songs",
+      "title": "Wedding Recessional Songs",
+      "description": "Upbeat recessional ideas that turn relief into celebration.",
+      "category": "song-list",
+      "status": "planned",
+      "url": "/wedding-recessional-songs/",
+      "hubAnchor": "#song-planning-checklist",
+      "spotifyUrl": null,
+      "featured": false
+    },
+    {
+      "slug": "grand-entrance-songs",
+      "title": "Grand Entrance Songs",
+      "description": "Wedding party and couple entrance song ideas, paired with names and pronunciations.",
+      "category": "song-list",
+      "status": "planned",
+      "url": "/grand-entrance-songs/",
+      "hubAnchor": "#song-planning-checklist",
+      "spotifyUrl": null,
+      "featured": false
+    }
+  ]
+}

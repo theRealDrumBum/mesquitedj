@@ -22,6 +22,7 @@ Do not open files with `file://` if you can help it. Root-relative paths on `404
 index.html                 Home
 index.md                   Markdown twin (also about/, contact/, weddings/, ...)
 weddings/index.html
+wedding-music-guide/       Ceremony, first dance, parent dances, reception planning hub
 parties/index.html         Private parties, holiday, corporate
 lessons/index.html         First dance lessons
 gallery/index.html         Real past-event photos with filters
@@ -35,7 +36,8 @@ llms.txt                   Plain facts for AI / chat crawlers
 .well-known/mcp/server-card.json   SEP-1649 MCP server card
 .htaccess                  Cache, 404, Markdown negotiation, Link header, HTTPS (commented)
 assets/css/styles.css      All design tokens, layout, themes
-assets/js/site.js          Nav, date min, validation, inquiry submit, sticky mobile bar, WebMCP tools
+assets/js/site.js          Nav, date min, validation, inquiry submit, analytics events, sticky mobile bar, WebMCP tools
+assets/data/wedding-music-guides.json  Guide registry for hub cards and future routes
 assets/images/             Atmospheric photos (jpg + webp)
 assets/images/events/      Real event photos (jpg + webp)
 assets/images/heroes/      Lighter WebP copies of the hero images, plus phone sizes

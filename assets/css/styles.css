@@ -1584,6 +1584,234 @@ address.nap p {
   padding: calc(var(--header-h) + 3rem) 1rem 4rem;
 }
 
+/* Wedding music guide hub */
+
+.byline {
+  margin: 0.85rem 0 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.guide-intro .btn-row {
+  margin-top: 1.25rem;
+}
+
+.moment-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.5rem;
+}
+
+.moment-table th,
+.moment-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.85rem 0.75rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.moment-table th {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.moment-table td:first-child {
+  font-weight: 650;
+  min-width: 7.5rem;
+}
+
+.moment-cards {
+  display: none;
+  gap: 0.85rem;
+  margin-top: 1.5rem;
+}
+
+.moment-card {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  background: var(--white);
+}
+
+.moment-card h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.05rem;
+}
+
+.moment-card p {
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+}
+
+.moment-card .moment-label {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 0.15rem;
+}
+
+.guide-card-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.guide-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: var(--white);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.2rem 1.25rem;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.guide-card:hover,
+.guide-card:focus-visible {
+  border-color: var(--gold);
+  outline: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .guide-card:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.guide-card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.15rem;
+}
+
+.guide-card p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.guide-card .card-meta {
+  margin-top: 0.75rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  font-weight: 650;
+}
+
+.compare-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.compare-card {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.25rem;
+  background: var(--white);
+}
+
+.compare-card h3 {
+  margin: 0 0 0.75rem;
+}
+
+.compare-card ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.compare-card li + li {
+  margin-top: 0.45rem;
+}
+
+.checklist {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.checklist li {
+  position: relative;
+  padding: 0.7rem 0.85rem 0.7rem 2.4rem;
+  border: 1px solid var(--line-soft);
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--white);
+}
+
+.checklist li::before {
+  content: "";
+  position: absolute;
+  left: 0.85rem;
+  top: 0.85rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 1.5px solid var(--gold-deep);
+  border-radius: 2px;
+}
+
+.author-box {
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.band-dark .guide-card,
+.band-dark .compare-card,
+.band-dark .moment-card,
+.band-dark .checklist li {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: inherit;
+}
+
+.band-dark .guide-card p,
+.band-dark .moment-card p {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+@media (min-width: 700px) {
+  .guide-card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .compare-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .author-box.with-photo {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .guide-card-grid.three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 699px) {
+  .moment-table-wrap {
+    display: none;
+  }
+
+  .moment-cards {
+    display: grid;
+  }
+}
+
+@media (min-width: 700px) {
+  .moment-table-wrap {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
 /* Print */
 
 @media print {

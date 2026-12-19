@@ -1,6 +1,77 @@
 (function () {
   "use strict";
 
+  // GA4 / GTM events. gtag is defined as a dataLayer push on every page, so
+  // these never throw when a measurement ID is missing from the container.
+  function pagePath() {
+    return window.location.pathname || "/";
+  }
+
+  function trackEvent(name, params) {
+    try {
+      if (typeof window.gtag === "function") {
+        window.gtag("event", name, params || {});
+      }
+    } catch (err) {
+      /* no-op */
+    }
+  }
+
+  document.addEventListener("click", function (event) {
+    var el = event.target && event.target.closest
+      ? event.target.closest("a, button, [data-track]")
+      : null;
+    if (!el) return;
+
+    var trackName = el.getAttribute("data-track");
+    if (trackName === "guide_card_click") {
+      trackEvent("guide_card_click", {
+        page_path: pagePath(),
+        guide_slug: el.getAttribute("data-guide-slug") || "",
+        guide_status: el.getAttribute("data-guide-status") || "",
+        link_location: el.getAttribute("data-link-location") || "guide_card"
+      });
+      return;
+    }
+    if (trackName === "spotify_click") {
+      trackEvent("spotify_click", {
+        page_path: pagePath(),
+        playlist_name: el.getAttribute("data-playlist-name") || "",
+        link_location: el.getAttribute("data-link-location") || "spotify"
+      });
+      return;
+    }
+    if (trackName === "check_date_click") {
+      trackEvent("check_date_click", {
+        page_path: pagePath(),
+        link_location: el.getAttribute("data-link-location") || "check_date"
+      });
+      return;
+    }
+
+    var href = (el.getAttribute("href") || "").trim();
+    if (href.indexOf("tel:") === 0 || trackName === "click_call") {
+      trackEvent("click_call", {
+        page_path: pagePath(),
+        link_location: el.getAttribute("data-link-location") || "tel"
+      });
+      return;
+    }
+    if (href.indexOf("mailto:") === 0 || trackName === "click_email") {
+      trackEvent("click_email", {
+        page_path: pagePath(),
+        link_location: el.getAttribute("data-link-location") || "mailto"
+      });
+      return;
+    }
+    if (/instagram\.com/i.test(href) || trackName === "click_instagram") {
+      trackEvent("click_instagram", {
+        page_path: pagePath(),
+        link_location: el.getAttribute("data-link-location") || "instagram"
+      });
+    }
+  });
+
   var header = document.querySelector("[data-header]");
   var toggle = document.querySelector("[data-nav-toggle]");
   var nav = document.querySelector("[data-nav]");
@@ -217,6 +288,11 @@
             }
             if (timer) window.clearTimeout(timer);
             successBox(form);
+            // Fire only after confirmed delivery, never on click.
+            trackEvent("generate_lead", {
+              page_path: pagePath(),
+              link_location: "booking_form"
+            });
           });
         })
         .catch(function () {

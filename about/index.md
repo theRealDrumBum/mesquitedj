@@ -8,7 +8,7 @@ From the kit to the booth.
 
 I've been in music since I was 13, mostly as a drummer. I spent time touring professionally as a drummer and musician. I've been DJing for over a decade.
 
-Musicality and music flow are critical to me. Feeling where a song wants to go, when to hold energy, and when to let it go — those are the same skills that make a great DJ. I bring that ear to every floor.
+Musicality and music flow are critical to me. Feeling where a song wants to go, when to hold energy, and when to let it go - those are the same skills that make a great DJ. I bring that ear to every floor. [How Matt plans wedding music](https://mesquitedj.co/wedding-music-guide/).
 
 Country-leaning, not country-only. Weddings first, then private parties and corporate nights. I play country, EDM, West Coast Swing, Top 40, and party classics.
 
