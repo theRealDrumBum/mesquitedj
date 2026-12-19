@@ -37,8 +37,7 @@ Pro audio and lighting. The booth should sound clean and look warm, not like a r
 Wireless uplighting matched to your colors. Moving lights and a floor wash that follow the music. Wireless microphones for the vows and the toasts. Backup gear comes to every event.
 
 Photos (real, in assets/images/events/):
-Story: behind-the-booth. At the booth under blue and purple light. Caption: Real event photo from the booth.
+Story: matt-booth-portrait. Matt at the booth. Caption: Matt at the booth.
 Gear: booth-mid-night. Controller, laptop, and lighting pad.
 Dance: west-coast-swing is atmospheric. Caption: Atmospheric image. Not a portrait of Matt.
-A real portrait of Matt replaces the Story photo when the file is provided.
 Do not use a generated lookalike of Matt. Do not present an atmospheric image as Matt.

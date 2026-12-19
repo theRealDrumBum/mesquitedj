@@ -50,3 +50,36 @@ only when it is true and the couple or host is fine with it.
 
 Under the photos:
 More from recent nights on Instagram: @mesquitedjco
+
+matt-booth-portrait          Booth and gear
+  Matt at the booth
+  Ready before the room fills.
+
+matt-cowboy-hat-booth        Booth and gear
+  Country wedding ready
+  Hat on, booth set, room waiting.
+
+matt-cowboy-hat-dance-floor  Booth and gear
+  Working the floor
+  Reading the room while the floor moves.
+
+marquee-letters-booth        Booth and gear
+  Booth and lights
+  Clean presentation before guests arrive.
+
+lighting-totems-dance-floor  Booth and gear
+  Color on the room
+  Totems, wash, and a packed floor ready to go.
+
+heart-gobo-reception         Dance floor
+  Floor wash and gobo
+  Lighting that matches the room before open dancing.
+
+packed-floor-magenta         Dance floor
+  Floor full
+  Magenta wash, gobos on the ceiling, people moving.
+
+dinner-from-the-booth        Booth and gear
+  Dinner from the booth
+  Background music while the room eats and talks.
+

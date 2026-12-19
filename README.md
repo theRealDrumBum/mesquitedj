@@ -73,7 +73,7 @@ Never invent client names, venues, awards, years, counts, or reviews. There are 
 | Comment | Where | What it needs |
 | --- | --- | --- |
 | `<!-- PARTNER: ... -->` | Home (Why Matt, lessons), Weddings (lessons), Lessons (hero) | The partner's name and a photo. Do not invent a name. |
-| `<!-- PORTRAIT: ... -->` | Home "Why Matt", About story | A real portrait of Matt. Until then both frames are real event photos with an honest caption. Never present an atmospheric image as Matt. |
+| `<!-- PORTRAIT: ... -->` | Home "Why Matt", About story | Filled with real Matt booth portraits (`matt-booth-portrait`, `matt-cowboy-hat-dance-floor`). Never present an atmospheric image as Matt. |
 | `<!-- INSURANCE: ... -->` | Weddings and Contact booking blocks | One true line, only if a policy is in place. Nothing is published now. |
 
 JSON-LD `sameAs` lists Instagram only. Add Facebook and Google Business URLs from `copy/social-profiles.txt` when they are real. Do not invent live profile URLs.
@@ -111,7 +111,7 @@ Atmospheric images live in `assets/images/`. Real event photos live in `assets/i
 
 - Hero, dance floor, ceremony, cocktail, venue lights: lifestyle brand images. They are not labeled as named past clients.
 - Real photos are used in the Gallery, both About frames, the Gallery and Contact heroes, the Weddings MC section, and the Home "Why Matt" section.
-- About Matt: do not drop in a generated lookalike. A real portrait goes in the two `<!-- PORTRAIT -->` spots when the file exists.
+- About Matt: use the real booth portraits in assets/images/events/. Do not drop in a generated lookalike.
 - Hero images load from `assets/images/heroes/`: a lighter full-size WebP, an 800px WebP for phones, and for Home a portrait crop for phones. The `.jpg` next to the original is the fallback. If you replace a hero photo, re-export those files too.
 - Everything below the hero has `loading="lazy"`. Every `<img>` has `width` and `height` so the page does not jump while photos load.
 - Gallery: each photo is a `<figure class="shot">` with `data-event-kind` set to `floor`, `booth`, or `ceremony` for the filter buttons. To add one, copy a figure, point it at the new files, and set real `width` and `height`. Keep captions honest. File names and captions do not name clients or venues.

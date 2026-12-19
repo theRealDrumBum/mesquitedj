@@ -35,4 +35,4 @@ Wireless uplighting matched to your colors. Moving lights and a floor wash that 
 - Phone: (512) 522-3386
 - Instagram: [@mesquitedjco](https://www.instagram.com/mesquitedjco/)
 
-The booth photos on the HTML page are real. More are in the [Gallery](https://mesquitedj.co/gallery/).
+The About page uses a real portrait of Matt at the booth. More event photos are in the [Gallery](https://mesquitedj.co/gallery/).
