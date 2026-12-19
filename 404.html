@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Marcellus&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=launch-2">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=launch-3">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -37,7 +37,24 @@
           <img class="logo-mark" src="/assets/logos/header-lockup.png" width="1100" height="330" alt="Mesquite DJ Co">
         </picture>
       </a>
-      <a class="nav-cta" href="/contact/">Check your date</a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" data-nav aria-label="Primary">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/weddings/">Weddings</a></li>
+          <li><a href="/parties/">Parties</a></li>
+          <li><a href="/lessons/">Lessons</a></li>
+          <li><a href="/gallery/">Gallery</a></li>
+          <li><a href="/about/">About</a></li>
+          <li class="nav-drop" data-nav-drop>
+            <button class="nav-drop-toggle" type="button" data-nav-drop-toggle aria-expanded="false" aria-controls="nav-guides">Guides</button>
+            <ul class="nav-drop-menu" id="nav-guides">
+              <li><a href="/wedding-music-guide/">Music</a></li>
+            </ul>
+          </li>
+          <li><a class="nav-cta" href="/contact/">Check your date</a></li>
+        </ul>
+      </nav>
     </div>
   </header>
   <main id="main" class="page-404">
@@ -90,5 +107,6 @@
     <a class="btn btn-ghost" href="tel:+15125223386">Call</a>
     <a class="btn btn-gold" href="/contact/">Check your date</a>
   </nav>
+  <script src="/assets/js/site.js?v=launch-3" defer></script>
 </body>
 </html>
