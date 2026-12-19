@@ -358,9 +358,82 @@ p {
 }
 
 .site-nav a:hover,
-.site-nav a[aria-current="page"] {
+.site-nav a[aria-current="page"],
+.nav-drop-toggle:hover,
+.nav-drop-toggle[aria-current="true"],
+.nav-drop.is-current .nav-drop-toggle {
   color: var(--gold-bright);
   opacity: 1;
+}
+
+.nav-drop {
+  position: relative;
+}
+
+.nav-drop-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  opacity: 0.9;
+  cursor: pointer;
+}
+
+.nav-drop-toggle::after {
+  content: "";
+  width: 0.38rem;
+  height: 0.38rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-1px);
+}
+
+.nav-drop.is-open .nav-drop-toggle::after {
+  transform: rotate(225deg) translateY(-1px);
+}
+
+.nav-drop-menu {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-drop.is-open .nav-drop-menu {
+  display: block;
+}
+
+@media (min-width: 880px) {
+  .nav-drop:hover .nav-drop-menu,
+  .nav-drop:focus-within .nav-drop-menu {
+    display: block;
+  }
+
+  .nav-drop-menu {
+    position: absolute;
+    top: calc(100% - 0.15rem);
+    right: 0;
+    min-width: 13.5rem;
+    padding: 0.45rem 0;
+    background: #100e0c;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    z-index: 5;
+  }
+
+  .nav-drop-menu a {
+    display: block;
+    padding: 0.7rem 1rem;
+    min-height: 44px;
+  }
 }
 
 .nav-cta {
@@ -1481,9 +1554,21 @@ address.nap p {
     border-top: 1px solid rgba(246, 240, 228, 0.08);
   }
 
-  .site-nav a {
-    display: block;
+  .site-nav a,
+  .nav-drop-toggle {
+    display: flex;
+    width: 100%;
     padding: 0.85rem 0.2rem;
+    min-height: 44px;
+    justify-content: space-between;
+  }
+
+  .nav-drop-menu {
+    padding: 0 0 0.35rem 0.85rem;
+  }
+
+  .nav-drop-menu a {
+    padding: 0.75rem 0.2rem;
   }
 
   .nav-cta {
