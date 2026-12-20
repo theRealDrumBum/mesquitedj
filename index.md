@@ -2,7 +2,7 @@
 
 > Boots on the floor. Hands in the air.
 
-Country wedding DJ in Austin and the Hill Country. EDM, West Coast Swing, and party music for all audiences. First dance lessons.
+Country wedding DJ in Austin and the Hill Country. EDM and party music for all audiences. First dance lessons.
 
 - Website: <https://mesquitedj.co/>
 - Email: <matt@mesquitedj.co>
@@ -11,7 +11,7 @@ Country wedding DJ in Austin and the Hill Country. EDM, West Coast Swing, and pa
 - Owner: Matt Ward, who DJs as DJ Warden
 - Formerly: Reformed Rocker Productions
 
-I specialize in country weddings and I am glad to play for every crowd. Country, EDM, West Coast Swing, Top 40, and party classics are home base. I keep the floor full from the first dance to the last song.
+I specialize in country weddings and I am glad to play for every crowd. Country, EDM, Top 40, and party classics are home base. I keep the floor full from the first dance to the last song.
 
 ## Check a date
 
