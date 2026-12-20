@@ -64,7 +64,7 @@ Do not use em dashes in copy or UI text.
 
 First person, Matt: "I", not "we". "We" is fine only after his partner has been introduced in that section (the first dance lessons copy), or when a customer is speaking (FAQ questions, reviews).
 
-The genre list is the same everywhere, in this order: country, EDM, West Coast Swing, Top 40, and party classics.
+The genre list is the same everywhere, in this order: country, EDM, Top 40, and party classics. West Coast Swing is a dance style, not a music genre. Keep it with dancer, lessons, and floor-reading copy.
 
 ### Still waiting on real facts
 

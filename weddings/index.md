@@ -2,7 +2,7 @@
 
 Wedding DJ and MC in Austin and the Texas Hill Country. Ceremony sound, cocktail hour, and reception.
 
-I specialize in country weddings and I serve every audience. I play country, EDM, West Coast Swing, Top 40, and party classics. Ceremony through last song, with an MC who keeps the night on time.
+I specialize in country weddings and I serve every audience. I play country, EDM, Top 40, and party classics. Ceremony through last song, with an MC who keeps the night on time.
 
 ## The night
 

@@ -4,7 +4,7 @@ Private party, corporate, and holiday event DJ in Austin, Texas. Club energy whe
 
 ## Private / EDM
 
-Birthday, backyard, barn, or a dark rented room. I will play EDM when the floor wants it, country when it wants boots, West Coast Swing when dancers are in the mix, and Top 40 and party classics when the whole room wants to sing.
+Birthday, backyard, barn, or a dark rented room. I will play EDM when the floor wants it, country when it wants boots, music West Coast Swing dancers can use when they are in the mix, and Top 40 and party classics when the whole room wants to sing.
 
 ## Corporate
 

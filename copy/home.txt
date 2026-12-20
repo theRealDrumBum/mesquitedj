@@ -2,17 +2,17 @@ HOME
 ====
 
 Title: Mesquite DJ Co | Wedding and Party DJ in Austin, TX
-Meta: Country wedding DJ in Austin and the Hill Country. Country, EDM, West Coast Swing, Top 40, and party classics for every crowd. First dance lessons.
+Meta: Country wedding DJ in Austin and the Hill Country. Country, EDM, Top 40, and party classics for every crowd. First dance lessons.
 
 Eyebrow: Country weddings, done right
 
 Headline: Boots on the floor. Hands in the air.
 
 Keyword line (directly under the headline):
-Country wedding DJ in Austin and the Hill Country. EDM, West Coast Swing, and party music for all audiences.
+Country wedding DJ in Austin and the Hill Country. EDM and party music for all audiences.
 
 Lead:
-I specialize in country weddings and I am glad to play for every crowd. Country, EDM, West Coast Swing, Top 40, and party classics are home base. I keep the floor full from the first dance to the last song.
+I specialize in country weddings and I am glad to play for every crowd. Country, EDM, Top 40, and party classics are home base. I keep the floor full from the first dance to the last song.
 
 Pills:
 - Competitive country and West Coast Swing dancer
@@ -31,7 +31,7 @@ Trust:
 - Professional MC
 - Pro audio and lighting
 - First dance lessons
-- Country, EDM, West Coast Swing, Top 40, party classics
+- Country, EDM, Top 40, party classics
 
 Services intro:
 Weddings are the heart of the work. Private parties and corporate events sit right next to them.
@@ -43,7 +43,7 @@ My partner and I are competitive country and West Coast Swing dancers. I used to
 
 Dancers hear a song differently. A two-step needs a steady beat you can travel on. A waltz has to actually be a waltz. Swing needs some room to play, and a line dance needs the version everybody learned. I pick songs the serious dancers can use and everyone else already knows. When the room wants a drop, it gets one.
 
-I play country, EDM, West Coast Swing, Top 40, and party classics. I say that plainly because it is the job.
+I play country, EDM, Top 40, and party classics. I say that plainly because it is the job.
 
 Photo: matt-cowboy-hat-dance-floor. Caption: Matt at the booth, with the floor moving behind him.
 (A real portrait of Matt goes here when the file is provided. Partner name to add when provided. Do not invent one.)
@@ -84,6 +84,6 @@ FAQ teaser: see copy/faq.txt
 
 Check your date:
 Austin and the Hill Country first. San Antonio and Dallas by request. I reply within 24 hours.
-I play country, EDM, West Coast Swing, Top 40, and party classics. Tell me which night you need.
+I play country, EDM, Top 40, and party classics. Tell me which night you need.
 
 Also linked from home (body and footer): About, Contact, Terms.
