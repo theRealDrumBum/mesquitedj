@@ -107,7 +107,7 @@ Parties and corporate:
 - [Contact](https://mesquitedj.co/contact/): Check your date
 - [Terms](https://mesquitedj.co/terms/): Plain site terms, not a booking contract
 
-Played venues named on the site: Ranch Austin Wedding Venue (Austin), Bentwood Texas (Georgetown), The Hills Country Club (The Hills), Go Dance Studio (Austin), Cat Hollow Park (Round Rock), and Dance Life Studio (San Antonio). Couple names are not published. Quotes and inquiries that did not become events are left off.
+Played venues named on the site: Ranch Austin Wedding Venue (Austin), Bentwood Texas (Georgetown), The Hills Country Club (The Hills), Go Dance Studio (Austin), The Ranch at Bell Springs (Dripping Springs), Cat Hollow Park (Round Rock), and Dance Life Studio (San Antonio). Couple names are not published. Quotes and inquiries that did not become events are left off.
 
 Markdown versions of key pages: request `Accept: text/markdown`, or open the matching `index.md` beside each HTML page.
 
