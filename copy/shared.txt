@@ -8,7 +8,7 @@ City: Austin, TX
 
 Nav: Home | Weddings | Parties | Lessons | Gallery | About | Guides (Music, Venues) | Check your date
 Guides is a dropdown so later guides can sit under it. Music currently opens /wedding-music-guide/. Venues opens /venues/.
-The live menu is includes/site-nav.html. Change that one file. Every page loads it.
+The live menu is includes/site-nav.html. The live footer is includes/site-footer.html. Edit those files, then run python3 tools/stamp-includes.py.
 
 Footer also: Venues | Contact | Terms
 

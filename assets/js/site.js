@@ -99,153 +99,32 @@
     closeDrops();
   }
 
-  function siteBase() {
-    var script = document.querySelector('script[src*="assets/js/site.js"]');
-    var src = script ? script.getAttribute("src") || "" : "";
-    var idx = src.indexOf("assets/js/site.js");
-    if (idx === -1) return "/";
-    return src.slice(0, idx);
+  if (toggle && nav) {
+    toggle.addEventListener("click", function () {
+      var open = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!open));
+      nav.classList.toggle("is-open", !open);
+      if (open) closeDrops();
+    });
+
+    nav.addEventListener("click", function (event) {
+      if (event.target.closest("a")) closeMobileNav();
+    });
   }
 
-  function localHref(path) {
-    var base = siteBase();
-    if (path === "/") {
-      if (base === "/") return "/";
-      if (base === "") return "./";
-      return base;
-    }
-    var rest = path.replace(/^\//, "");
-    if (base === "/") return "/" + rest;
-    return base + rest;
-  }
-
-  function navPagePath() {
-    var path = window.location.pathname || "/";
-    var script = document.querySelector('script[src*="assets/js/site.js"]');
-    if (script && script.src) {
-      var root = script.src.split("?")[0];
-      var idx = root.indexOf("assets/js/site.js");
-      if (idx !== -1) {
-        var rootPath = root.slice(0, idx).replace(/^https?:\/\/[^/]+/, "");
-        if (rootPath && rootPath !== "/" && path.indexOf(rootPath) === 0) {
-          path = path.slice(rootPath.length) || "/";
-          if (path.charAt(0) !== "/") path = "/" + path;
-        }
+  document.querySelectorAll("[data-nav-drop]").forEach(function (drop) {
+    var btn = drop.querySelector("[data-nav-drop-toggle]");
+    if (!btn) return;
+    btn.addEventListener("click", function (event) {
+      event.preventDefault();
+      var open = drop.classList.contains("is-open");
+      closeDrops();
+      if (!open) {
+        drop.classList.add("is-open");
+        btn.setAttribute("aria-expanded", "true");
       }
-    }
-    path = path.replace(/\/index\.html$/i, "/");
-    if (path !== "/404.html" && path.length > 1 && path.charAt(path.length - 1) !== "/") path += "/";
-    return path;
-  }
-
-  function currentNavMatch() {
-    var path = navPagePath();
-    if (path === "/" || path === "/404.html") return path === "/" ? "home" : "";
-    if (
-      path === "/weddings/" ||
-      path === "/austin-wedding-dj/" ||
-      path === "/dripping-springs-wedding-dj/" ||
-      path === "/hill-country-wedding-dj/" ||
-      path === "/new-braunfels-wedding-dj/" ||
-      path === "/round-rock-wedding-dj/"
-    ) {
-      return "weddings";
-    }
-    if (path === "/parties/" || path === "/corporate-dj-austin/") return "parties";
-    if (path === "/lessons/") return "lessons";
-    if (path === "/gallery/") return "gallery";
-    if (path === "/about/") return "about";
-    if (path === "/contact/") return "contact";
-    if (path === "/venues/") return "venues";
-    if (
-      path === "/wedding-music-guide/" ||
-      path === "/first-dance-songs-austin-wedding/" ||
-      path === "/wedding-dj-timeline-austin/" ||
-      path === "/wedding-mc-and-timeline/" ||
-      path === "/wedding-processional-songs/" ||
-      path === "/wedding-recessional-songs/"
-    ) {
-      return "music";
-    }
-    return "";
-  }
-
-  function markCurrentNav(root) {
-    var match = currentNavMatch();
-    if (!match || !root) return;
-    var link = root.querySelector('[data-nav-match="' + match + '"]');
-    if (link) link.setAttribute("aria-current", "page");
-    if (navPagePath() === "/wedding-music-guide/") {
-      var drop = root.querySelector("[data-nav-drop]");
-      var btn = drop ? drop.querySelector("[data-nav-drop-toggle]") : null;
-      if (drop) drop.classList.add("is-current");
-      if (btn) btn.setAttribute("aria-current", "true");
-    }
-  }
-
-  function rewriteNavLinks(root) {
-    if (!root) return;
-    root.querySelectorAll("a[href]").forEach(function (link) {
-      var href = link.getAttribute("href") || "";
-      if (href.charAt(0) === "/") link.setAttribute("href", localHref(href));
     });
-  }
-
-  function bindNav() {
-    nav = document.querySelector("[data-nav]");
-    if (toggle && nav) {
-      toggle.addEventListener("click", function () {
-        var open = toggle.getAttribute("aria-expanded") === "true";
-        toggle.setAttribute("aria-expanded", String(!open));
-        nav.classList.toggle("is-open", !open);
-        if (open) closeDrops();
-      });
-
-      nav.addEventListener("click", function (event) {
-        if (event.target.closest("a")) closeMobileNav();
-      });
-    }
-
-    document.querySelectorAll("[data-nav-drop]").forEach(function (drop) {
-      var btn = drop.querySelector("[data-nav-drop-toggle]");
-      if (!btn) return;
-      btn.addEventListener("click", function (event) {
-        event.preventDefault();
-        var open = drop.classList.contains("is-open");
-        closeDrops();
-        if (!open) {
-          drop.classList.add("is-open");
-          btn.setAttribute("aria-expanded", "true");
-        }
-      });
-    });
-  }
-
-  function loadSharedNav(done) {
-    var host = document.querySelector("[data-nav][data-include-nav]");
-    if (!host) {
-      done();
-      return;
-    }
-    var script = document.querySelector('script[src*="assets/js/site.js"]');
-    var src = script ? script.getAttribute("src") || "" : "";
-    var q = src.indexOf("?");
-    var version = q === -1 ? "" : src.slice(q);
-    fetch(siteBase() + "includes/site-nav.html" + version, { credentials: "same-origin" })
-      .then(function (res) {
-        if (!res.ok) throw new Error("nav");
-        return res.text();
-      })
-      .then(function (html) {
-        host.innerHTML = html;
-        rewriteNavLinks(host);
-        markCurrentNav(host);
-      })
-      .catch(function () {})
-      .then(done);
-  }
-
-  loadSharedNav(bindNav);
+  });
 
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape") {

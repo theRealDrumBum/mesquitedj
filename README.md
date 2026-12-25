@@ -37,8 +37,10 @@ llms.txt                   Plain facts for AI / chat crawlers
 .well-known/mcp/server-card.json   SEP-1649 MCP server card
 .htaccess                  Cache, 404, Markdown negotiation, Link header, HTTPS (commented)
 assets/css/styles.css      All design tokens, layout, themes
-assets/js/site.js          Loads the shared menu, then nav, date min, validation, inquiry submit, analytics events, sticky mobile bar, WebMCP tools
-includes/site-nav.html     Single primary menu snippet used on every HTML page
+assets/js/site.js          Nav, date min, validation, inquiry submit, analytics events, sticky mobile bar, WebMCP tools
+includes/site-nav.html     Single primary menu snippet stamped into every HTML page
+includes/site-footer.html  Single footer snippet stamped into every HTML page
+tools/stamp-includes.py    Copies those snippets into every HTML page so the markup stays in sync
 assets/data/wedding-music-guides.json  Guide registry for hub cards and future routes
 assets/images/             Atmospheric photos (jpg + webp)
 assets/images/events/      Real event photos (jpg + webp)
@@ -53,7 +55,15 @@ copy/social-profiles.txt   Instagram (live), Facebook / Google Business URLs to 
 
 Nav: Home, Weddings, Parties, Lessons, Gallery, About, Guides (Music, Venues), Check your date. Footer also links Venues, Contact, and Terms.
 
-The primary menu lives in one file: `includes/site-nav.html`. Every HTML page, including `404.html`, leaves an empty `<nav class="site-nav" data-include-nav>` and `assets/js/site.js` fills it from that snippet. Edit the snippet to change labels or links. Do not paste a second copy of the menu into a page.
+The primary menu lives in one file: `includes/site-nav.html`. The footer lives in one file: `includes/site-footer.html`. Every HTML page, including `404.html`, already contains the stamped markup between `<!-- INCLUDE:start site-nav -->` and `<!-- INCLUDE:end site-nav -->`, and the same for the footer. The menu is in the HTML, so it works with JavaScript off and for crawlers. `assets/js/site.js` only opens the mobile Menu and the Guides dropdown.
+
+To change a label or link:
+
+1. Edit `includes/site-nav.html` or `includes/site-footer.html`.
+2. Run `python3 tools/stamp-includes.py`.
+3. Run `python3 tools/stamp-includes.py --check` to confirm every page matches.
+
+Do not edit the menu or footer by hand on a single page. The next stamp overwrites those regions.
 
 ## Where to edit copy
 
