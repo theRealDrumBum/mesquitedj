@@ -1907,6 +1907,48 @@ address.nap p {
   }
 }
 
+/* Venues I have played */
+
+.venue-list {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 1.5rem;
+}
+
+.venue-card {
+  background: var(--white);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.25rem 1.3rem;
+}
+
+.venue-card h3 {
+  margin: 0.15rem 0 0.45rem;
+}
+
+.venue-card p {
+  margin: 0.35rem 0 0;
+}
+
+.venue-place {
+  margin: 0;
+  color: var(--gold-deep);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.band-cream .venue-card {
+  background: var(--white);
+}
+
+@media (min-width: 800px) {
+  .venue-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 /* Print */
 
 @media print {

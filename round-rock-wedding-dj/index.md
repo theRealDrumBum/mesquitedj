@@ -8,3 +8,4 @@ Austin and the Hill Country are primary. Most Round Rock venues fall inside the 
 - [Check your date](https://mesquitedj.co/contact/)
 - [Gallery](https://mesquitedj.co/gallery/)
 - [First dance lessons](https://mesquitedj.co/lessons/)
+- [Venues](https://mesquitedj.co/venues/): I have already played Cat Hollow Park in Round Rock.

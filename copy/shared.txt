@@ -6,10 +6,10 @@ Owner: Matt Ward (DJs as DJ Warden)
 Tagline: Boots on the floor. Hands in the air.
 City: Austin, TX
 
-Nav: Home | Weddings | Parties | Lessons | Gallery | About | Guides (Music) | Check your date
-Guides is a dropdown so later guides can sit under it. Music currently opens /wedding-music-guide/.
+Nav: Home | Weddings | Parties | Lessons | Gallery | About | Guides (Music, Venues) | Check your date
+Guides is a dropdown so later guides can sit under it. Music currently opens /wedding-music-guide/. Venues opens /venues/.
 
-Footer also: Contact | Terms
+Footer also: Venues | Contact | Terms
 
 Social profile URLs: see copy/social-profiles.txt (Instagram is live, the rest are not live yet)
 

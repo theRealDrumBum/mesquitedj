@@ -48,6 +48,8 @@ behind-the-booth             Booth and gear
 Captions do not name clients or venues. Add a venue or city to a caption
 only when it is true and the couple or host is fine with it.
 
+Venues I have already played are listed on the venues page. Gallery captions still leave client and venue names off the photos.
+
 Under the photos:
 More from recent nights on Instagram: @mesquitedjco
 

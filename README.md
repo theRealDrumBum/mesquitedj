@@ -26,6 +26,7 @@ wedding-music-guide/       Ceremony, first dance, parent dances, reception plann
 parties/index.html         Private parties, holiday, corporate
 lessons/index.html         First dance lessons
 gallery/index.html         Real past-event photos with filters
+venues/index.html          Venues I have already played
 about/index.html
 contact/index.html         Full booking form
 terms/index.html           Plain site terms (not a booking contract)
@@ -49,7 +50,7 @@ copy/                      Editable copy source (plain text)
 copy/social-profiles.txt   Instagram (live), Facebook / Google Business URLs to fill
 ```
 
-Nav: Home, Weddings, Parties, Lessons, Gallery, About, Check your date. Footer also links Contact and Terms.
+Nav: Home, Weddings, Parties, Lessons, Gallery, About, Guides (Music, Venues), Check your date. Footer also links Venues, Contact, and Terms.
 
 ## Where to edit copy
 

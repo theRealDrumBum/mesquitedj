@@ -18,6 +18,8 @@ I specialize in country weddings and I serve every audience. I play country, EDM
 3. The music. A playlist built around your taste. I suggest songs that fit, read your do-not-play list, and lock the songs for the big moments.
 4. The day. I arrive early, set up, and sound check before guests walk in. Then I run the timeline you and I built.
 
+Rooms I have already played are on the [venues](https://mesquitedj.co/venues/) page.
+
 Book nine to twelve months out if you can. If a song is on your do-not-play list, I do not play it, even when a guest asks.
 
 ## Packages

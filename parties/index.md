@@ -25,4 +25,6 @@ Pro audio, lighting that fits the room, an MC when you need announcements, and a
 
 Friday and Sunday dates may price lower than peak Saturdays. Ask when you inquire.
 
+Party and dance nights I have already played are on the [venues](https://mesquitedj.co/venues/) page, including Cat Hollow Park and Dance Life Studio.
+
 [Contact](https://mesquitedj.co/contact/) · [About](https://mesquitedj.co/about/) · [Terms](https://mesquitedj.co/terms/) · [Home](https://mesquitedj.co/)

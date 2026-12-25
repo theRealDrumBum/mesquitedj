@@ -41,6 +41,7 @@ Agents: use the WebMCP tools `check_date` and `send_inquiry` on the HTML site. F
 - [Parties and corporate](https://mesquitedj.co/parties/)
 - [First dance lessons](https://mesquitedj.co/lessons/)
 - [Gallery](https://mesquitedj.co/gallery/)
+- [Venues](https://mesquitedj.co/venues/)
 - [About](https://mesquitedj.co/about/)
 - [Contact](https://mesquitedj.co/contact/)
 - [Terms](https://mesquitedj.co/terms/)
