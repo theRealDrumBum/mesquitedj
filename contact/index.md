@@ -10,6 +10,8 @@ Austin and the Hill Country first. San Antonio and Dallas by request. Wedding pa
 
 Home turf covers Round Rock, Cedar Park, Georgetown, Leander, Liberty Hill, Pflugerville, Hutto, Dripping Springs, Kyle, Buda, and New Braunfels.
 
+Wedding pages: [Austin](https://mesquitedj.co/austin-wedding-dj/), [Hill Country](https://mesquitedj.co/hill-country-wedding-dj/), [Round Rock](https://mesquitedj.co/round-rock-wedding-dj/), [Dripping Springs](https://mesquitedj.co/dripping-springs-wedding-dj/), and [New Braunfels](https://mesquitedj.co/new-braunfels-wedding-dj/). Corporate nights: [corporate DJ in Austin](https://mesquitedj.co/corporate-dj-austin/).
+
 ## Contact
 
 - Mesquite DJ Co

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-24",
   "hub": "/wedding-music-guide/",
   "guides": [
     {
@@ -7,8 +7,8 @@
       "title": "What a Wedding DJ Does All Day",
       "description": "Load-in, ceremony sound, cocktail hour, MC cues, reception flow, backup gear, and what the DJ does not own.",
       "category": "core",
-      "status": "planned",
-      "url": "/wedding-dj-timeline/",
+      "status": "published",
+      "url": "/wedding-dj-timeline-austin/",
       "hubAnchor": "#wedding-day-flow",
       "spotifyUrl": null,
       "featured": true
@@ -40,8 +40,8 @@
       "title": "Wedding MC and Timeline Hosting",
       "description": "Introductions, pronunciations, toast cues, cake, dances, send-off, and keeping the night moving without a radio show.",
       "category": "core",
-      "status": "planned",
-      "url": "/wedding-mc/",
+      "status": "published",
+      "url": "/wedding-mc-and-timeline/",
       "hubAnchor": "#mc-and-timeline",
       "spotifyUrl": null,
       "featured": false
@@ -73,8 +73,8 @@
       "title": "First Dance Songs",
       "description": "Ideas for first dance songs. Check lyrics, length, version, and danceability before you lock one in.",
       "category": "song-list",
-      "status": "planned",
-      "url": "/first-dance-songs/",
+      "status": "published",
+      "url": "/first-dance-songs-austin-wedding/",
       "hubAnchor": "#song-planning-checklist",
       "spotifyUrl": null,
       "featured": false
@@ -106,7 +106,7 @@
       "title": "Wedding Processional Songs",
       "description": "Processional song ideas with start points and fade points for aisle length.",
       "category": "song-list",
-      "status": "planned",
+      "status": "published",
       "url": "/wedding-processional-songs/",
       "hubAnchor": "#song-planning-checklist",
       "spotifyUrl": null,
@@ -117,7 +117,7 @@
       "title": "Wedding Recessional Songs",
       "description": "Upbeat recessional ideas that turn relief into celebration.",
       "category": "song-list",
-      "status": "planned",
+      "status": "published",
       "url": "/wedding-recessional-songs/",
       "hubAnchor": "#song-planning-checklist",
       "spotifyUrl": null,

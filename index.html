@@ -14,6 +14,10 @@
   <link rel="canonical" href="https://mesquitedj.co/">
   <link rel="alternate" type="text/markdown" href="index.md" title="Markdown">
   <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+  <link rel="preload" as="image" type="image/webp" href="assets/images/heroes/hero-portrait.webp" media="(max-width: 700px) and (orientation: portrait)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="assets/images/heroes/hero-800.webp" media="(max-width: 800px) and (not ((max-width: 700px) and (orientation: portrait)))" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="assets/images/heroes/hero.webp" media="(min-width: 801px)" fetchpriority="high">
+  <link rel="preload" as="style" href="assets/css/styles.css?v=launch-4">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mesquite DJ Co">
   <meta property="og:title" content="Mesquite DJ Co | Wedding and Party DJ in Austin, TX">
@@ -36,8 +40,10 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Marcellus&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=launch-3">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Marcellus&amp;display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Marcellus&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Marcellus&amp;display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="assets/css/styles.css?v=launch-4">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -191,9 +197,9 @@
     <section class="hero">
       <div class="hero-media">
         <picture>
-          <source type="image/webp" media="(max-width: 700px) and (orientation: portrait)" srcset="assets/images/heroes/hero-portrait.webp" width="540" height="720">
-          <source type="image/webp" srcset="assets/images/heroes/hero.webp">
-          <img src="assets/images/hero.jpg" width="1280" height="720" alt="Bride in white rhinestone cowboy boots dancing with a groom in a cowboy hat, jacket, and jeans that cover his boot shafts, under live oaks and string lights" fetchpriority="high">
+          <source type="image/webp" media="(max-width: 700px) and (orientation: portrait)" srcset="assets/images/heroes/hero-portrait.webp" width="540" height="720" sizes="100vw">
+          <source type="image/webp" srcset="assets/images/heroes/hero-800.webp 800w, assets/images/heroes/hero.webp 1280w" sizes="100vw" width="1280" height="720">
+          <img src="assets/images/hero.jpg" srcset="assets/images/hero.jpg 1280w" sizes="100vw" width="1280" height="720" alt="Bride in white rhinestone cowboy boots dancing with a groom in a cowboy hat, jacket, and jeans that cover his boot shafts, under live oaks and string lights" fetchpriority="high" decoding="async">
         </picture>
       </div>
       <div class="container hero-grid">
@@ -312,7 +318,7 @@
             <div class="card-body">
               <h3>Corporate</h3>
               <p>Clean, on time, and fitted to the room. Background through dinner, then a floor if you want one.</p>
-              <a class="more" href="parties/#corporate">Corporate details</a>
+              <a class="more" href="corporate-dj-austin/">Corporate details</a>
             </div>
           </article>
         </div>
@@ -581,6 +587,8 @@
         <p><a href="weddings/">Weddings</a><br>
         <a href="wedding-music-guide/">Wedding Music Guide</a><br>
         <a href="parties/">Parties and corporate</a><br>
+        <a href="austin-wedding-dj/">Austin wedding DJ</a><br>
+        <a href="corporate-dj-austin/">Corporate DJ</a><br>
         <a href="lessons/">Dance lessons</a><br>
         <a href="gallery/">Gallery</a><br>
         <a href="about/">About</a><br>
@@ -597,6 +605,6 @@
     <a class="btn btn-ghost" href="tel:+15125223386">Call</a>
     <a class="btn btn-gold" href="#check-date">Check your date</a>
   </nav>
-  <script src="assets/js/site.js?v=launch-3" defer></script>
+  <script src="assets/js/site.js?v=launch-4" defer></script>
 </body>
 </html>

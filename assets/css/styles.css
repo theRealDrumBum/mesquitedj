@@ -399,24 +399,25 @@ p {
   transform: rotate(225deg) translateY(-1px);
 }
 
-.nav-drop-menu {
+.site-nav ul.nav-drop-menu {
   display: none;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.nav-drop.is-open .nav-drop-menu {
+.nav-drop.is-open > .nav-drop-menu,
+.site-nav.is-open .nav-drop-menu {
   display: block;
 }
 
 @media (min-width: 880px) {
-  .nav-drop:hover .nav-drop-menu,
-  .nav-drop:focus-within .nav-drop-menu {
+  .nav-drop:hover > .nav-drop-menu,
+  .nav-drop:focus-within > .nav-drop-menu {
     display: block;
   }
 
-  .nav-drop-menu {
+  .site-nav ul.nav-drop-menu {
     position: absolute;
     top: calc(100% - 0.15rem);
     right: 0;
@@ -611,6 +612,14 @@ p {
   max-width: 14ch;
 }
 
+.page-hero h1.h1-wide {
+  max-width: 18ch;
+}
+
+.hero .byline {
+  color: var(--champagne);
+}
+
 /* Keyword line that sits directly under the slogan H1. */
 .hero-sub {
   margin: -0.3rem 0 0.9rem;
@@ -699,6 +708,7 @@ p {
   background: rgba(10, 8, 6, 0.45);
   color: var(--ivory);
   font: inherit;
+  font-size: 16px;
   margin-bottom: 0.9rem;
 }
 
