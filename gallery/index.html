@@ -38,7 +38,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Marcellus&amp;display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Marcellus&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Marcellus&amp;display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="../assets/css/styles.css?v=launch-5">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=launch-6">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -120,24 +120,26 @@
         </picture>
       </a>
       <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <!-- INCLUDE:start site-nav -->
       <nav class="site-nav" id="site-nav" data-nav aria-label="Primary">
         <ul>
-          <li><a href="../">Home</a></li>
-          <li><a href="../weddings/">Weddings</a></li>
-          <li><a href="../parties/">Parties</a></li>
-          <li><a href="../lessons/">Lessons</a></li>
-          <li><a href="../gallery/" aria-current="page">Gallery</a></li>
-          <li><a href="../about/">About</a></li>
+          <li><a href="../" data-nav-match="home">Home</a></li>
+          <li><a href="../weddings/" data-nav-match="weddings">Weddings</a></li>
+          <li><a href="../parties/" data-nav-match="parties">Parties</a></li>
+          <li><a href="../lessons/" data-nav-match="lessons">Lessons</a></li>
+          <li><a href="../gallery/" data-nav-match="gallery" aria-current="page">Gallery</a></li>
+          <li><a href="../about/" data-nav-match="about">About</a></li>
           <li class="nav-drop" data-nav-drop>
             <button class="nav-drop-toggle" type="button" data-nav-drop-toggle aria-expanded="false" aria-controls="nav-guides">Guides</button>
             <ul class="nav-drop-menu" id="nav-guides">
-              <li><a href="../wedding-music-guide/">Music</a></li>
-              <li><a href="../venues/">Venues</a></li>
+              <li><a href="../wedding-music-guide/" data-nav-match="music">Music</a></li>
+              <li><a href="../venues/" data-nav-match="venues">Venues</a></li>
             </ul>
           </li>
-          <li><a class="nav-cta" href="../contact/">Check your date</a></li>
+          <li><a class="nav-cta" href="../contact/" data-nav-match="contact">Check your date</a></li>
         </ul>
       </nav>
+      <!-- INCLUDE:end site-nav -->
     </div>
   </header>
 
@@ -345,6 +347,7 @@
     </section>
   </main>
 
+  <!-- INCLUDE:start site-footer -->
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
@@ -363,28 +366,30 @@
         </address>
       </div>
       <nav aria-label="Footer">
-        <p><a href="../">Home</a><br>
-        <a href="../weddings/">Weddings</a><br>
-        <a href="../wedding-music-guide/">Wedding Music Guide</a><br>
-        <a href="../parties/">Parties and corporate</a><br>
+        <p><a href="../" data-footer-match="home">Home</a><br>
+        <a href="../weddings/" data-footer-match="weddings">Weddings</a><br>
+        <a href="../wedding-music-guide/" data-footer-match="music">Wedding Music Guide</a><br>
+        <a href="../parties/" data-footer-match="parties">Parties and corporate</a><br>
         <a href="../austin-wedding-dj/">Austin wedding DJ</a><br>
         <a href="../corporate-dj-austin/">Corporate DJ</a><br>
-        <a href="../lessons/">Dance lessons</a><br>
-        <a href="../venues/">Venues</a><br>
-        <a href="../about/">About</a><br>
-        <a href="../contact/">Contact</a><br>
-        <a href="../terms/">Terms</a></p>
+        <a href="../lessons/" data-footer-match="lessons">Dance lessons</a><br>
+        <a href="../gallery/" data-footer-match="gallery" aria-current="page">Gallery</a><br>
+        <a href="../venues/" data-footer-match="venues">Venues</a><br>
+        <a href="../about/" data-footer-match="about">About</a><br>
+        <a href="../contact/" data-footer-match="contact">Contact</a><br>
+        <a href="../terms/" data-footer-match="terms">Terms</a></p>
       </nav>
     </div>
     <div class="container legal">
       <p class="legal-nav"><a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../terms/">Terms</a></p>
-      <p>Mesquite DJ Co, Austin, TX.</p>
+      <p>Mesquite DJ Co, Austin, TX. Atmospheric photos on this site are brand imagery, not a labeled portfolio of named clients. Real event photos are in the <a href="../gallery/">Gallery</a>.</p>
     </div>
   </footer>
+  <!-- INCLUDE:end site-footer -->
   <nav class="mobile-bar" data-mobile-bar aria-label="Quick actions">
     <a class="btn btn-ghost" href="tel:+15125223386">Call</a>
     <a class="btn btn-gold" href="#check-date">Check your date</a>
   </nav>
-  <script src="../assets/js/site.js?v=launch-5" defer></script>
+  <script src="../assets/js/site.js?v=launch-6" defer></script>
 </body>
 </html>
