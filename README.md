@@ -37,7 +37,8 @@ llms.txt                   Plain facts for AI / chat crawlers
 .well-known/mcp/server-card.json   SEP-1649 MCP server card
 .htaccess                  Cache, 404, Markdown negotiation, Link header, HTTPS (commented)
 assets/css/styles.css      All design tokens, layout, themes
-assets/js/site.js          Nav, date min, validation, inquiry submit, analytics events, sticky mobile bar, WebMCP tools
+assets/js/site.js          Loads the shared menu, then nav, date min, validation, inquiry submit, analytics events, sticky mobile bar, WebMCP tools
+includes/site-nav.html     Single primary menu snippet used on every HTML page
 assets/data/wedding-music-guides.json  Guide registry for hub cards and future routes
 assets/images/             Atmospheric photos (jpg + webp)
 assets/images/events/      Real event photos (jpg + webp)
@@ -51,6 +52,8 @@ copy/social-profiles.txt   Instagram (live), Facebook / Google Business URLs to 
 ```
 
 Nav: Home, Weddings, Parties, Lessons, Gallery, About, Guides (Music, Venues), Check your date. Footer also links Venues, Contact, and Terms.
+
+The primary menu lives in one file: `includes/site-nav.html`. Every HTML page, including `404.html`, leaves an empty `<nav class="site-nav" data-include-nav>` and `assets/js/site.js` fills it from that snippet. Edit the snippet to change labels or links. Do not paste a second copy of the menu into a page.
 
 ## Where to edit copy
 
