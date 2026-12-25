@@ -10,6 +10,8 @@ Birthday, backyard, barn, or a dark rented room. I will play EDM when the floor 
 
 Clean, professional, on a schedule. Background through dinner, then a floor if you want one. I will not turn your mixer into a nightclub unless you hired me for that.
 
+Dedicated page: [Corporate event DJ in Austin](https://mesquitedj.co/corporate-dj-austin/).
+
 ## Holiday
 
 Company parties, seasonal gatherings, the night your team finally dances.

@@ -87,15 +87,26 @@ Parties and corporate:
 
 - [Home](https://mesquitedj.co/): Overview, reviews, and date inquiry
 - [Weddings](https://mesquitedj.co/weddings/): Wedding packages, add-ons, booking terms, and wedding FAQ
+- [Austin wedding DJ](https://mesquitedj.co/austin-wedding-dj/): Austin wedding DJ and MC
+- [Hill Country wedding DJ](https://mesquitedj.co/hill-country-wedding-dj/): Hill Country wedding DJ and outdoor logistics
+- [Round Rock wedding DJ](https://mesquitedj.co/round-rock-wedding-dj/): Round Rock wedding coverage
+- [New Braunfels wedding DJ](https://mesquitedj.co/new-braunfels-wedding-dj/): New Braunfels wedding coverage and travel note
+- [Dripping Springs wedding DJ](https://mesquitedj.co/dripping-springs-wedding-dj/): Dripping Springs wedding coverage
 - [Wedding Music Guide](https://mesquitedj.co/wedding-music-guide/): Ceremony, first dance, parent dances, reception flow, and special-song checklist
+- [First dance songs](https://mesquitedj.co/first-dance-songs-austin-wedding/): How to choose a first dance song
+- [Processional songs](https://mesquitedj.co/wedding-processional-songs/): Aisle length, start points, and fade points
+- [Recessional songs](https://mesquitedj.co/wedding-recessional-songs/): Ceremony exit and cocktail handoff
+- [Wedding DJ timeline](https://mesquitedj.co/wedding-dj-timeline-austin/): What a wedding DJ does all day
+- [Wedding MC and timeline](https://mesquitedj.co/wedding-mc-and-timeline/): Introductions, cues, and hosting
 - [Parties](https://mesquitedj.co/parties/): Private parties, holiday, and corporate, with starting rates
+- [Corporate DJ Austin](https://mesquitedj.co/corporate-dj-austin/): Corporate and holiday event DJ, from $1,295
 - [Lessons](https://mesquitedj.co/lessons/): First dance lessons and lesson prices
 - [Gallery](https://mesquitedj.co/gallery/): Real photos from past weddings and events
 - [About](https://mesquitedj.co/about/): Matt Ward and former name
 - [Contact](https://mesquitedj.co/contact/): Check your date
 - [Terms](https://mesquitedj.co/terms/): Plain site terms, not a booking contract
 
-Markdown versions of key pages: request `Accept: text/markdown`, or open `/index.md`, `/weddings/index.md`, `/parties/index.md`, `/lessons/index.md`, `/gallery/index.md`, `/about/index.md`, `/contact/index.md`, `/terms/index.md`.
+Markdown versions of key pages: request `Accept: text/markdown`, or open the matching `index.md` beside each HTML page.
 
 WebMCP tools on the HTML pages: `check_date` and `send_inquiry`. Filling a form is not a booking.
 

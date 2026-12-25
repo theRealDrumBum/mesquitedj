@@ -35,8 +35,10 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Marcellus&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=launch-3">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Marcellus&amp;display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Marcellus&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Marcellus&amp;display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=launch-4">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -128,7 +130,7 @@
         "name": "Austin Wedding Music Guide",
         "description": "Plan your ceremony, first dance, parent dances, and reception flow with Austin wedding DJ Matt Ward of Mesquite DJ Co.",
         "inLanguage": "en-US",
-        "dateModified": "2026-12-18",
+        "dateModified": "2026-12-24",
         "isPartOf": {
           "@id": "https://mesquitedj.co/#website"
         },
@@ -170,7 +172,7 @@
             "@type": "ListItem",
             "position": 1,
             "name": "What a Wedding DJ Does All Day",
-            "url": "https://mesquitedj.co/wedding-music-guide/#wedding-day-flow"
+            "url": "https://mesquitedj.co/wedding-dj-timeline-austin/"
           },
           {
             "@type": "ListItem",
@@ -188,7 +190,7 @@
             "@type": "ListItem",
             "position": 4,
             "name": "Wedding MC and Timeline Hosting",
-            "url": "https://mesquitedj.co/wedding-music-guide/#mc-and-timeline"
+            "url": "https://mesquitedj.co/wedding-mc-and-timeline/"
           },
           {
             "@type": "ListItem",
@@ -206,7 +208,7 @@
             "@type": "ListItem",
             "position": 7,
             "name": "First Dance Songs",
-            "url": "https://mesquitedj.co/wedding-music-guide/#song-planning-checklist"
+            "url": "https://mesquitedj.co/first-dance-songs-austin-wedding/"
           },
           {
             "@type": "ListItem",
@@ -224,13 +226,13 @@
             "@type": "ListItem",
             "position": 10,
             "name": "Wedding Processional Songs",
-            "url": "https://mesquitedj.co/wedding-music-guide/#song-planning-checklist"
+            "url": "https://mesquitedj.co/wedding-processional-songs/"
           },
           {
             "@type": "ListItem",
             "position": 11,
             "name": "Wedding Recessional Songs",
-            "url": "https://mesquitedj.co/wedding-music-guide/#song-planning-checklist"
+            "url": "https://mesquitedj.co/wedding-recessional-songs/"
           },
           {
             "@type": "ListItem",
@@ -359,7 +361,7 @@
         <h1>Austin Wedding Music Guide</h1>
         <p class="hero-sub">Ceremony songs, first dance timing, parent dances, and reception flow, planned before the wedding day.</p>
         <p class="lede">Mesquite DJ Co is an Austin and Texas Hill Country wedding DJ company led by Matt Ward. I specialize in country weddings for all audiences, play country, EDM, Top 40, and party classics, serve as MC, and offer first dance lessons and choreography as an experienced competitive country and West Coast Swing dancer. This guide shows couples which songs and cues to decide in advance so the wedding day feels smooth instead of improvised.</p>
-        <p class="byline">By Matt Ward, Mesquite DJ Co. Updated December 18, 2026.</p>
+        <p class="byline">By Matt Ward, Mesquite DJ Co. Updated December 24, 2026.</p>
         <div class="btn-row">
           <a class="btn btn-gold" href="../contact/" data-track="check_date_click" data-link-location="guide_hero">Check your date</a>
           <a class="btn btn-ghost" href="../weddings/">See wedding packages</a>
@@ -466,12 +468,12 @@
       <div class="container">
         <p class="eyebrow">The guides</p>
         <h2>Core wedding music planning</h2>
-        <p class="lede">Each card jumps to the matching section on this page until the dedicated guide ships.</p>
+        <p class="lede">Open a dedicated guide when one is published. Other cards still jump to the matching section on this page.</p>
         <div class="guide-card-grid three">
-          <a class="guide-card" href="#wedding-day-flow" data-track="guide_card_click" data-guide-slug="wedding-dj-timeline" data-guide-status="planned" data-link-location="guide_cards">
+          <a class="guide-card" href="../wedding-dj-timeline-austin/" data-track="guide_card_click" data-guide-slug="wedding-dj-timeline" data-guide-status="published" data-link-location="guide_cards">
             <h3>What a Wedding DJ Does All Day</h3>
             <p>Load-in, ceremony sound, cocktail hour, MC cues, reception flow, backup gear, and what the DJ does not own.</p>
-            <p class="card-meta">Read on this page</p>
+            <p class="card-meta">Read the guide</p>
           </a>
           <a class="guide-card" href="#music-curation" data-track="guide_card_click" data-guide-slug="wedding-music-curation" data-guide-status="planned" data-link-location="guide_cards">
             <h3>How I Build a Wedding Dance Floor</h3>
@@ -483,10 +485,10 @@
             <p>Ceremony microphones, separate setups, clean presentation, dance floor lighting, and what happens if gear fails.</p>
             <p class="card-meta">Read on this page</p>
           </a>
-          <a class="guide-card" href="#mc-and-timeline" data-track="guide_card_click" data-guide-slug="wedding-mc" data-guide-status="planned" data-link-location="guide_cards">
+          <a class="guide-card" href="../wedding-mc-and-timeline/" data-track="guide_card_click" data-guide-slug="wedding-mc" data-guide-status="published" data-link-location="guide_cards">
             <h3>Wedding MC and Timeline Hosting</h3>
             <p>Introductions, pronunciations, toast cues, cake, dances, send-off, and keeping the night moving without a radio show.</p>
-            <p class="card-meta">Read on this page</p>
+            <p class="card-meta">Read the guide</p>
           </a>
           <a class="guide-card" href="#first-dance-and-parent-dances" data-track="guide_card_click" data-guide-slug="first-dance-and-parent-dances" data-guide-status="planned" data-link-location="guide_cards">
             <h3>First Dance and Parent Dances</h3>
@@ -509,10 +511,10 @@
         <p class="lede">Use these lists to get ideas flowing, then check the lyrics, length, version, and danceability before you lock a song. A great song can still be the wrong wedding moment if it runs five minutes, tells the wrong story, or gives dancers nothing to hold onto.</p>
         <!-- SPOTIFY: add a Spotify button only when Matt supplies a real public playlist URL. Do not invent URLs or embed players on this hub. -->
         <div class="guide-card-grid three">
-          <a class="guide-card" href="#song-planning-checklist" data-track="guide_card_click" data-guide-slug="first-dance-songs" data-guide-status="planned" data-link-location="song_list_cards">
+          <a class="guide-card" href="../first-dance-songs-austin-wedding/" data-track="guide_card_click" data-guide-slug="first-dance-songs" data-guide-status="published" data-link-location="song_list_cards">
             <h3>First Dance Songs</h3>
             <p>Ideas for first dance songs. Check lyrics, length, version, and danceability before you lock one in.</p>
-            <p class="card-meta">Read on this page</p>
+            <p class="card-meta">Read the guide</p>
           </a>
           <a class="guide-card" href="#song-planning-checklist" data-track="guide_card_click" data-guide-slug="father-daughter-dance-songs" data-guide-status="planned" data-link-location="song_list_cards">
             <h3>Father-Daughter Dance Songs</h3>
@@ -524,15 +526,15 @@
             <p>Mother-son dance ideas that fit the moment without running too long.</p>
             <p class="card-meta">Read on this page</p>
           </a>
-          <a class="guide-card" href="#song-planning-checklist" data-track="guide_card_click" data-guide-slug="wedding-processional-songs" data-guide-status="planned" data-link-location="song_list_cards">
+          <a class="guide-card" href="../wedding-processional-songs/" data-track="guide_card_click" data-guide-slug="wedding-processional-songs" data-guide-status="published" data-link-location="song_list_cards">
             <h3>Wedding Processional Songs</h3>
             <p>Processional song ideas with start points and fade points for aisle length.</p>
-            <p class="card-meta">Read on this page</p>
+            <p class="card-meta">Read the guide</p>
           </a>
-          <a class="guide-card" href="#song-planning-checklist" data-track="guide_card_click" data-guide-slug="wedding-recessional-songs" data-guide-status="planned" data-link-location="song_list_cards">
+          <a class="guide-card" href="../wedding-recessional-songs/" data-track="guide_card_click" data-guide-slug="wedding-recessional-songs" data-guide-status="published" data-link-location="song_list_cards">
             <h3>Wedding Recessional Songs</h3>
             <p>Upbeat recessional ideas that turn relief into celebration.</p>
-            <p class="card-meta">Read on this page</p>
+            <p class="card-meta">Read the guide</p>
           </a>
           <a class="guide-card" href="#song-planning-checklist" data-track="guide_card_click" data-guide-slug="grand-entrance-songs" data-guide-status="planned" data-link-location="song_list_cards">
             <h3>Grand Entrance Songs</h3>
@@ -819,6 +821,8 @@
         <a href="../weddings/">Weddings</a><br>
         <a href="./">Wedding Music Guide</a><br>
         <a href="../parties/">Parties and corporate</a><br>
+        <a href="../austin-wedding-dj/">Austin wedding DJ</a><br>
+        <a href="../corporate-dj-austin/">Corporate DJ</a><br>
         <a href="../lessons/">Dance lessons</a><br>
         <a href="../gallery/">Gallery</a><br>
         <a href="../contact/">Contact</a><br>
@@ -834,6 +838,6 @@
     <a class="btn btn-ghost" href="tel:+15125223386">Call</a>
     <a class="btn btn-gold" href="#check-date">Check your date</a>
   </nav>
-  <script src="../assets/js/site.js?v=launch-3" defer></script>
+  <script src="../assets/js/site.js?v=launch-4" defer></script>
 </body>
 </html>
