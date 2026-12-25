@@ -12,6 +12,7 @@ Couple names stay off this page.
 - Bentwood Texas, Georgetown, TX. Wedding, April 2022. [bentwoodtexas.com](https://www.bentwoodtexas.com/)
 - The Hills Country Club, The Hills, TX. Wedding reception in October 2025, and another wedding in November 2025.
 - Go Dance Studio, Austin, TX. Wedding, April 2024. [godancestudio.com](https://godancestudio.com/)
+- The Ranch at Bell Springs, Dripping Springs, TX. Wedding. Red Dirt Dancing taught line dance lessons for the guests that night. [theranchatbellsprings.com](https://www.theranchatbellsprings.com/)
 
 ## Parties and dance floors
 
