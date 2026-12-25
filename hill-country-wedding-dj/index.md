@@ -8,3 +8,4 @@ Austin and the Hill Country are primary. Travel within 50 miles of Austin is inc
 - [Check your date](https://mesquitedj.co/contact/)
 - [Gallery](https://mesquitedj.co/gallery/)
 - [First dance lessons](https://mesquitedj.co/lessons/)
+- [Venues](https://mesquitedj.co/venues/): I have already played Bentwood Texas in Georgetown and The Hills Country Club in The Hills.

@@ -31,6 +31,8 @@ Captions do not name clients or venues. Atmospheric brand images elsewhere on th
 
 More from recent nights on Instagram: [@mesquitedjco](https://www.instagram.com/mesquitedjco/)
 
+Venues I have already played are listed on the [venues](https://mesquitedj.co/venues/) page. Gallery captions still leave client and venue names off the photos.
+
 [Plan your own night](https://mesquitedj.co/contact/)
 
 [Home](https://mesquitedj.co/) · [Contact](https://mesquitedj.co/contact/) · [About](https://mesquitedj.co/about/)

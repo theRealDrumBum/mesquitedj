@@ -8,3 +8,4 @@ Wedding packages start at $1,795. Austin and the Hill Country are primary. San A
 - [Check your date](https://mesquitedj.co/contact/)
 - [Gallery](https://mesquitedj.co/gallery/)
 - [First dance lessons](https://mesquitedj.co/lessons/)
+- [Venues](https://mesquitedj.co/venues/): Austin rooms I have already played include Ranch Austin Wedding Venue and Go Dance Studio.
